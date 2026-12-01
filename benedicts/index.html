@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Benedict's Pizzeria — Ajax | Menu &amp; Ordering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --page:#f7f5f2; --surface:#ffffff; --surface2:#eef0ee; --ink:#3a2313; --muted:#6f6156;
+  --red:#d2400e; --red-dark:#a83208; --gold:#e9a319; --green:#2e6b34; --line:#e3ddd4;
+  --header:#ffffff; --header-ink:#3a2313; --cart-bg:#ffffff;
+  --deep:#2e1a0c; --deep-ink:#f7ecdd; --sel-bg:#fdeee7;
+  --shadow:0 6px 22px rgba(58,35,19,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#171310; --page:#100d0a; --surface:#221c17; --surface2:#2b2118; --ink:#f7ecdd; --muted:#c9b8a3; --line:#3d3226; --header:#1d1712; --header-ink:#f7ecdd; --cart-bg:#221c17; --sel-bg:#3a1f16; --shadow:0 6px 22px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-anchor:none}
+body{overflow-anchor:none}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--page);color:var(--ink);line-height:1.5}
+h1,h2,h3,.display{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button,[role="button"],select,summary,input:not([type=checkbox],[type=radio]){min-height:2.25rem}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+[hidden]{display:none !important}
+/* Header — slim bar */
+header{position:sticky;top:0;z-index:40;background:var(--header);color:var(--header-ink);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;padding-top:10px;padding-bottom:10px;min-height:64px}
+.logo{font-family:Archivo,sans-serif;font-weight:900;font-size:1.3rem;line-height:.9;text-decoration:none;color:var(--red);text-transform:uppercase;white-space:nowrap}
+.logo span{color:var(--ink);display:block;font-size:.66rem;letter-spacing:.22em;font-weight:800;margin-top:3px}
+nav.mainnav{display:flex;gap:2px;margin:0 auto}
+nav.mainnav a{text-decoration:none;font-weight:800;text-transform:uppercase;font-size:.86rem;letter-spacing:.02em;padding:10px 11px;border-radius:6px;white-space:nowrap}
+nav.mainnav a:hover{color:var(--red)}
+.callbtn{border:1.5px solid var(--ink);border-radius:5px;padding:9px 14px !important}
+.callbtn:hover{border-color:var(--red)}
+.head-cluster{display:flex;align-items:center;gap:16px;margin-left:auto}
+.store-chip{display:flex;align-items:center;gap:9px;text-decoration:none}
+.store-chip .home-ic{width:34px;height:34px;border-radius:6px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.store-chip .lines{line-height:1.25;font-size:.8rem}
+.store-chip .lines strong{display:block;font-size:.84rem}
+.store-chip .lines span{color:var(--muted)}
+.cartbtn{position:relative;background:transparent;color:var(--red);border:0;padding:8px;cursor:pointer;display:flex;align-items:center;min-height:44px}
+.cartcount{position:absolute;top:0;right:-4px;background:#fff;color:var(--red-dark);border:1.5px solid var(--red);min-width:22px;height:22px;border-radius:999px;font-size:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
+@media(max-width:1020px){ .store-chip .lines{display:none} }
+@media(max-width:860px){ nav.mainnav{display:none} .logo{font-size:1.12rem} }
+/* Delivery / Pickup order bar */
+.orderbar{background:var(--bg);border-bottom:1px solid var(--line)}
+.orderbar .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:7px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font-weight:800;text-transform:uppercase;font-size:.85rem;letter-spacing:.03em;border-radius:5px;padding:9px 22px;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:7px}
+.seg button.sel{background:var(--surface);color:var(--red);box-shadow:0 1px 5px rgba(58,35,19,.18)}
+.orderbar .store-line{font-size:.9rem;color:var(--muted)}
+.orderbar .store-line strong{color:var(--ink)}
+.orderbar .store-line a{font-weight:800;color:var(--red);text-decoration:none}
+.open-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:middle}
+.open-dot.closed{background:var(--red)}
+.orderbar .status{margin-left:auto;font-size:.9rem;font-weight:700}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;padding:12px 20px;font-weight:800;text-decoration:none;border:2px solid transparent;cursor:pointer;min-height:48px;font-size:1rem;text-transform:uppercase;letter-spacing:.02em}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark)}
+.btn-gold{background:var(--gold);color:#1d1710}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--red);color:var(--red)}
+.btn-white{background:#fff;color:var(--red-dark)}
+/* Section headings */
+section{padding:30px 0}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.sec-head h2{font-size:1.45rem;margin:0;text-transform:uppercase;font-weight:900;color:var(--ink)}
+.sec-sub{color:var(--muted);margin:-6px 0 14px;max-width:70ch;font-size:.94rem}
+.tag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px 8px;width:fit-content}
+.tag.hot{background:#fbe3df;border-color:#f0b8ae;color:var(--red-dark)}
+@media(prefers-color-scheme:dark){.tag.hot{background:#3d1d18;color:#ffb4a6}}
+/* Featured specials carousel */
+.carousel{position:relative;border-radius:8px;overflow:hidden;background:var(--surface);border:1px solid var(--line);overflow-anchor:none;contain:layout}
+.slide{display:grid;grid-template-columns:1.15fr .85fr;height:340px;min-height:340px;max-height:340px;overflow:hidden;transition:opacity .18s ease}
+.slide.fading{opacity:0}
+.slide-img{position:relative;min-height:0;height:100%;overflow:hidden}
+.slide-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide-panel{padding:30px 30px 26px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden;min-height:0}
+.slide-panel h3{margin:0;font-size:clamp(1.6rem,3.4vw,2.3rem);text-transform:uppercase;font-weight:900}
+.slide-panel p{margin:0;color:var(--muted);max-width:42ch}
+.slide-buy{display:flex;align-items:center;gap:16px;margin-top:8px;flex-wrap:wrap}
+.slide-buy .fprice{font-family:Archivo,sans-serif;font-weight:900;font-size:1.7rem;color:var(--red)}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.5rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);z-index:3;line-height:1}
+.car-btn:hover{color:var(--red);border-color:var(--red)}
+.car-btn.prev{left:12px}.car-btn.next{right:12px}
+.car-dots{display:flex;gap:7px;justify-content:center;padding:12px 0 2px}
+.car-dots button{width:11px;height:11px;min-height:0;border-radius:50%;border:1.5px solid var(--red);background:transparent;cursor:pointer;padding:0}
+.car-dots button.sel{background:var(--red)}
+@media(max-width:760px){.slide{grid-template-columns:1fr;grid-template-rows:158px 1fr;height:446px;min-height:446px;max-height:446px}.slide-img{height:158px;min-height:158px;max-height:158px}.slide-panel{padding:14px 16px;gap:6px;justify-content:flex-start}.slide-panel h3{font-size:1.45rem}.slide-panel p{font-size:.9rem;line-height:1.4}.slide-buy{margin-top:2px;gap:12px}.slide-buy .fprice{font-size:1.35rem}.slide-buy .btn{min-height:42px;padding:9px 16px;font-size:.9rem}.car-btn{top:57px;transform:none}.car-dots{padding:8px 0 0}}
+/* Grey info band + deep promo banner */
+.infoband{background:var(--surface2);border-radius:6px;padding:18px 20px;margin-top:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.infoband h3{margin:0;color:var(--red);font-size:1.25rem;font-weight:800;font-family:Inter,sans-serif;letter-spacing:0}
+.infoband p{margin:4px 0 0;color:var(--ink);font-size:.93rem}
+.infoband .btn{margin-left:auto}
+.callband{background:var(--deep);color:var(--deep-ink);border-radius:6px;padding:22px;margin-top:12px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.callband h3{margin:0;font-size:1.3rem;text-transform:uppercase;color:#fff}
+.callband p{margin:4px 0 0;color:#e8d9c3;font-size:.93rem}
+.callband .bigphone-sm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(1.5rem,4vw,2rem);color:var(--gold);text-decoration:none;margin-left:auto;white-space:nowrap}
+/* Menu category tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:960px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.tiles{grid-template-columns:1fr}}
+.tile{border-radius:6px;padding:16px;min-height:218px;display:flex;flex-direction:column;text-decoration:none;position:relative;overflow:hidden;border:0;cursor:pointer;text-align:left;font:inherit;width:100%}
+.tile h3{margin:0;font-size:1.15rem;text-transform:uppercase;font-weight:900;line-height:1.15;max-width:13ch;position:relative;z-index:2}
+.tile .from{margin-top:auto;font-weight:700;font-size:.92rem;opacity:.95;position:relative;z-index:2}
+.tile .go{position:absolute;right:14px;bottom:12px;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--red-dark);display:flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:900;font-size:1.25rem;z-index:2;box-shadow:0 2px 8px rgba(30,15,5,.25)}
+.tile .tile-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .tile-shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,10,4,.55) 0%,rgba(20,10,4,.05) 45%,rgba(20,10,4,.45) 100%)}
+.tile.has-img{color:#fff}
+.tile.t-light{background:#efe9df;color:#3a2313}
+.tile.t-deep{background:#2e1a0c;color:#f7ecdd;background-image:radial-gradient(ellipse at 85% 15%,rgba(210,64,14,.38) 0%,transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(233,163,25,.16) 0%,transparent 50%),linear-gradient(145deg,#3a2110 0%,#2e1a0c 55%,#1f1107 100%)}
+.tile.t-deep .from{color:#e9dcc3}
+.tile.t-navy{background:#26314b;color:#fff}
+.tile.t-taupe{background:#8a7364;color:#fff}
+.tile.t-grey{background:#e6e2db;color:#3a2313}
+.tile.t-rust{background:#b4552d;color:#fff}
+.tile.t-green{background:#476b4f;color:#fff}
+.tile.t-plum{background:#5b4453;color:#fff}
+.tile.t-sand{background:#e9dcc3;color:#3a2313}
+.tile .bigletter{position:absolute;right:6px;top:26px;font-family:Archivo,sans-serif;font-weight:900;font-size:6.2rem;line-height:1;opacity:.14;z-index:1}
+/* Category view */
+.cat-banner{background:var(--deep);color:var(--deep-ink);padding:20px 0 30px;position:relative}
+.cat-banner .backlink{background:transparent;border:0;color:var(--deep-ink);font-weight:800;cursor:pointer;padding:8px 0;min-height:40px;font-size:.95rem;display:inline-flex;align-items:center;gap:6px}
+.cat-banner .backlink:hover{color:var(--gold)}
+.cat-banner h2{margin:8px 0 4px;text-align:center;font-size:clamp(1.9rem,5vw,2.8rem);text-transform:uppercase;font-weight:900;color:#fff}
+.cat-banner .cat-note{text-align:center;color:#e8d9c3;margin:0;font-size:.95rem}
+.cat-list{max-width:950px;margin:0 auto;padding:0 18px}
+.cat-subhead{font-size:1.15rem;text-transform:uppercase;font-weight:900;margin:26px 0 4px}
+.crow{background:var(--surface);border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:1fr 2fr;overflow:hidden;margin-top:12px}
+.crow-vis{position:relative;min-height:170px;display:flex;align-items:center;justify-content:center}
+.crow-vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.crow-vis .vis-letter{font-family:Archivo,sans-serif;font-weight:900;font-size:4.6rem;line-height:1}
+.crow-body{padding:18px 20px;display:flex;flex-direction:column;gap:7px}
+.crow-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.crow-top h4{margin:0;font-size:1.12rem;text-transform:uppercase;line-height:1.2}
+.price{font-family:Archivo,sans-serif;font-weight:900;color:var(--red);font-size:1.2rem;white-space:nowrap}
+.crow-body p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.crow-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+.crow-actions .btn{min-height:44px;padding:10px 18px;font-size:.9rem}
+@media(max-width:640px){.crow{grid-template-columns:1fr}.crow-vis{min-height:130px}.crow-actions{justify-content:stretch}.crow-actions .btn{flex:1}}
+/* You may also like */
+.ymal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:760px){.ymal{grid-template-columns:1fr}}
+.ymal-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:15px;display:flex;flex-direction:column;gap:5px}
+.ymal-card h4{margin:0;font-size:.98rem;text-transform:uppercase}
+.ymal-card p{margin:0;color:var(--muted);font-size:.87rem;flex:1}
+.ymal-card .row{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.ymal-card .addbtn-s{background:var(--red);color:#fff;border:0;border-radius:5px;padding:9px 14px;font-weight:800;cursor:pointer;min-height:40px;text-transform:uppercase;font-size:.82rem}
+.ymal-card .addbtn-s:hover{background:var(--red-dark)}
+/* Product / customize view */
+.prod-head{padding-top:22px}
+.prod-head .backlink{background:transparent;border:0;color:var(--ink);font-weight:800;cursor:pointer;padding:8px 0;min-height:40px;font-size:.95rem;display:inline-flex;align-items:center;gap:6px}
+.prod-head .backlink:hover{color:var(--red)}
+.prod-head h2{margin:6px 0 0;text-align:center;font-size:clamp(1.7rem,4.5vw,2.5rem);text-transform:uppercase;font-weight:900}
+.prod-head .prod-sub{text-align:center;color:var(--muted);margin:6px 0 0}
+.prod-grid{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start;margin-top:22px}
+@media(max-width:860px){.prod-grid{grid-template-columns:1fr}}
+.step-block{margin-bottom:24px}
+.step-bar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.step-bar .stepnum{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-family:Archivo,sans-serif;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.step-bar h3{margin:0;font-size:1.08rem;text-transform:uppercase;font-weight:900}
+.step-bar .step-hint{color:var(--muted);font-size:.88rem;font-weight:500;text-transform:none}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opt{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:13px 14px;cursor:pointer;text-align:left;min-height:52px;display:flex;flex-direction:column;gap:2px}
+.opt strong{font-size:.95rem;line-height:1.25}
+.opt small{color:var(--muted);font-weight:600}
+.opt.sel{border-color:var(--red);background:var(--sel-bg);box-shadow:inset 0 0 0 1px var(--red)}
+.opt.sel small{color:var(--red-dark)}
+@media(prefers-color-scheme:dark){.opt.sel small{color:#ffb4a6}}
+.summary-panel{position:sticky;top:84px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;box-shadow:var(--shadow)}
+@media(max-width:860px){.summary-panel{position:static}}
+.summary-panel h3{margin:0 0 4px;font-size:1.15rem;text-transform:uppercase;font-weight:900}
+.summary-panel .sum-lines{font-size:.9rem;color:var(--muted);margin:0 0 14px}
+.summary-panel .sum-label{font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;margin:14px 0 7px}
+.size-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.size-box{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:9px 2px;cursor:pointer;text-align:center;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.size-box strong{font-size:.82rem;line-height:1.15}
+.size-box small{color:var(--muted);font-size:.74rem;font-weight:700}
+.size-box.sel{border-color:var(--red);background:var(--sel-bg);box-shadow:inset 0 0 0 1px var(--red)}
+.qty-row{display:flex;align-items:center;gap:12px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:38px;height:38px;border-radius:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:900;cursor:pointer;font-size:1.05rem}
+.qty span{min-width:24px;text-align:center;font-weight:800;font-size:1.05rem}
+.prod-price{font-family:Archivo,sans-serif;font-weight:900;font-size:2rem;color:var(--red);margin:14px 0 4px}
+.prod-price small{font-family:Inter,sans-serif;font-size:.82rem;color:var(--muted);font-weight:600;display:block}
+#prodAdd{width:100%}
+#prodAdd.added{background:var(--green)}
+/* Visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.visit{grid-template-columns:1fr}}
+.visit-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:22px}
+.visit-card h3{margin:0 0 10px;font-size:1.2rem;text-transform:uppercase;font-weight:900}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:7px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours tr.today td{color:var(--red);font-weight:800}
+.bigphone{font-family:Archivo,sans-serif;font-size:clamp(1.7rem,5vw,2.4rem);font-weight:900;color:var(--red);text-decoration:none;display:block;margin:6px 0}
+footer{background:var(--surface2);color:var(--ink);padding:34px 0 120px;margin-top:26px;border-top:1px solid var(--line)}
+footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:720px){footer .cols{grid-template-columns:1fr}}
+footer h4{margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;color:var(--red)}
+footer p,footer a{color:var(--ink);font-size:.95rem}
+footer a{font-weight:700}
+.concept-note{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;font-size:.85rem;color:var(--muted);max-width:75ch}
+.cal-note{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;font-size:.78rem;color:var(--muted);text-align:center}
+/* Cart dock — floating pill bottom-right expanding upward into a drawer */
+.cartdock{position:fixed;right:22px;bottom:0;z-index:60;width:min(430px,calc(100vw - 24px));display:flex;flex-direction:column}
+@media(max-width:560px){.cartdock{right:12px}}
+.cart-panel{display:none;background:var(--cart-bg);border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;box-shadow:var(--shadow);flex-direction:column;max-height:76dvh;overflow:hidden}
+.cart-panel.open{display:flex}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.panel-head h3{margin:0;font-size:1.05rem;text-transform:uppercase;font-weight:900}
+.panel-head .ph-total{font-family:Archivo,sans-serif;font-weight:900;color:var(--red);font-size:1.05rem}
+.panel-head .chevbtn{background:transparent;border:0;cursor:pointer;color:var(--muted);font-size:1.15rem;font-weight:900;padding:6px;min-height:36px}
+.panel-body{overflow-y:auto;overscroll-behavior:contain;padding:14px 16px}
+.panel-foot{padding:14px 16px;border-top:1px solid var(--line)}
+.panel-foot .btn{width:100%}
+.mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.mode-toggle button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:11px;font-weight:800;cursor:pointer;min-height:46px}
+.mode-toggle button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cline{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.cline .thumb{width:52px;height:52px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:900;font-size:1.35rem}
+.cline .info{flex:1;min-width:0}
+.cline .info strong{display:block;font-size:.92rem;text-transform:uppercase;line-height:1.25}
+.cline .info small{color:var(--muted);display:block;font-size:.8rem}
+.cline .actions{display:flex;gap:14px;margin-top:5px}
+.cline .actions button{background:none;border:0;color:var(--red);font-weight:700;font-size:.83rem;cursor:pointer;padding:2px 0;min-height:0}
+.cline .actions button:hover{text-decoration:underline}
+.cline .right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.line-price{font-weight:900;white-space:nowrap}
+.cline .qty button{width:32px;height:32px}
+.cline .qty span{min-width:18px;font-size:.95rem}
+.empty-cart{text-align:center;color:var(--muted);padding:30px 10px}
+.total-row{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;border-top:2px solid var(--ink);margin-top:12px;padding:13px 0 4px;cursor:pointer;color:var(--ink);font-family:Archivo,sans-serif;font-size:1.12rem;font-weight:900;min-height:44px}
+.total-row .tr-chev{color:var(--muted);font-size:1rem}
+.breakdown{font-size:.93rem;padding-bottom:6px}
+.breakdown .row{display:flex;justify-content:space-between;padding:4px 0}
+.breakdown .grand{border-top:1px solid var(--line);margin-top:6px;padding-top:9px;font-family:Archivo,sans-serif;font-size:1.12rem;font-weight:900}
+.totals{margin-top:14px;font-size:.95rem}
+.totals .row{display:flex;justify-content:space-between;padding:4px 0}
+.totals .grand{border-top:2px solid var(--ink);margin-top:8px;padding-top:10px;font-family:Archivo,sans-serif;font-size:1.25rem;font-weight:900}
+.cart-fab{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--red);border-bottom:0;border-radius:10px 10px 0 0;padding:13px 18px calc(13px + env(safe-area-inset-bottom,0px));font-weight:800;box-shadow:var(--shadow);cursor:pointer;font-size:.98rem;display:flex;min-height:54px;align-items:center;gap:10px;width:100%;justify-content:space-between}
+.cart-fab .cart-ic{color:var(--red);display:inline-flex}
+.cart-fab .fab-total{color:var(--red);font-family:Archivo,sans-serif;font-weight:900}
+.cart-fab .chev{color:var(--muted);font-weight:900;transition:transform .2s}
+.cart-fab .chev.up{transform:rotate(180deg)}
+/* Checkout / confirmation inside panel */
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:6px;padding:11px;background:var(--bg);color:var(--ink);min-height:46px}
+.field .err{color:var(--red);font-size:.82rem;display:none;margin-top:4px}
+.field.invalid input{border-color:var(--red)}
+.field.invalid .err{display:block}
+.demo-banner{background:#fdf3d7;border:1.5px dashed var(--gold);color:#5c4300;border-radius:8px;padding:11px 13px;font-size:.88rem;font-weight:600;margin-bottom:14px}
+@media(prefers-color-scheme:dark){.demo-banner{background:#33270c;color:#ffd97a}}
+.confirm{text-align:center;padding:6px 0}
+.confirm .check{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;font-size:1.8rem;display:flex;align-items:center;justify-content:center;margin:8px auto 12px;font-weight:900}
+.confirm h3{font-size:1.35rem;margin:0 0 6px;text-transform:uppercase}
+.orderno{font-family:Archivo,sans-serif;font-weight:900;font-size:1.15rem;color:var(--red)}
+.receipt{text-align:left;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:14px;margin:14px 0;font-size:.9rem}
+.receipt .row{display:flex;justify-content:space-between;padding:3px 0;gap:10px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:700;font-size:.95rem;line-height:1.35;z-index:90;transition:transform .25s ease,opacity .25s ease,visibility .25s;box-shadow:var(--shadow);max-width:min(92vw,430px);text-align:center;opacity:0;visibility:hidden;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#" data-nav="home">Benedict's<span>Pizzeria · Ajax</span></a>
+  <nav class="mainnav" aria-label="Main">
+    <a href="#" data-nav="menu">Menu</a>
+    <a href="#" data-nav="specials">Specials</a>
+    <a href="#" data-nav="custom">Create Your Own</a>
+    <a href="#" data-nav="visit">Hours &amp; Location</a>
+    <a class="callbtn" href="tel:+19052394992">Call to Order</a>
+  </nav>
+  <div class="head-cluster">
+    <a class="store-chip" href="#" data-nav="visit" aria-label="Benedict's Pizzeria, 61 Bayly St W, Ajax — delivery and pickup">
+      <span class="home-ic" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>
+      <span class="lines"><strong>Delivery $4.99 · in Ajax</strong><span>Pickup free · 61 Bayly St W</span></span>
+    </a>
+    <button class="cartbtn" id="cartBtnTop" aria-label="Open your order">
+      <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
+      <span class="cartcount" id="cartCount">0</span>
+    </button>
+  </div>
+</div></header>
+
+<div class="orderbar"><div class="wrap">
+  <div class="seg" role="group" aria-label="Choose delivery or pickup">
+    <button id="modeDeliveryPage">Delivery</button>
+    <button id="modePickupPage" class="sel">Pickup</button>
+  </div>
+  <span class="store-line" id="orderbarLine"><strong>Benedict's Pizzeria — Ajax</strong> · 61 Bayly St W · <a href="tel:+19052394992">905-239-4992</a></span>
+  <span class="status"><span class="open-dot" id="openDot"></span><span id="openStatusTop">See hours below</span></span>
+</div></div>
+
+<main id="top">
+
+<!-- ================= HOME VIEW ================= -->
+<div id="homeView">
+<section id="featured" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-head"><h2>Featured Specials</h2></div>
+    <div class="carousel" id="carousel">
+      <article class="slide" id="slideCard">
+        <div class="slide-img"><img id="slideImg" src="img/photo-d46737164e58.jpg" alt="Benedict's Sweet Heat Pepperoni pizza — cup-and-char pepperoni with hot honey and chili flakes, photographed at the restaurant"></div>
+        <div class="slide-panel">
+          <span class="tag hot" id="slideTag">House favourite</span>
+          <h3 id="slideTitle">Sweet Heat Pepperoni</h3>
+          <p id="slideDesc">Double cup-and-char pepperoni, hot honey drizzle and chili flakes. The one Ajax keeps talking about. ★ 4.5 · 430+ reviews</p>
+          <div class="slide-buy"><span class="fprice" id="slidePrice">$28.99</span><button class="btn btn-red" id="slideAdd" data-add="Sweet Heat Pepperoni" data-price="28.99" data-cat="meat">Order now</button></div>
+        </div>
+      </article>
+      <button class="car-btn prev" id="carPrev" aria-label="Previous special">‹</button>
+      <button class="car-btn next" id="carNext" aria-label="Next special">›</button>
+    </div>
+    <div class="car-dots" id="carDots" role="tablist" aria-label="Featured specials"></div>
+    <p style="font-size:.78rem;color:var(--muted);margin:8px 0 0">Real photos of our food and our shop, from our public listings — no stock, no AI.</p>
+
+    <div class="infoband">
+      <div>
+        <h3>Order Pizza Online for Delivery or Pickup</h3>
+        <p>Menu and pricing for our Ajax location — 61 Bayly St W. Order direct on this page, or call <strong>905-239-4992</strong>. No app, no middleman markup. <span id="openStatus">—</span> · <span id="todayHours">—</span></p>
+      </div>
+      <a class="btn btn-red" href="#" data-nav="menu">Start an order</a>
+    </div>
+  </div>
+</section>
+
+<section id="menu" style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head"><h2>Menu</h2></div>
+    <div class="tiles" id="menuTiles">
+      <button class="tile t-deep" data-open-custom><h3>Create Your Own</h3><span class="bigletter" aria-hidden="true">C</span><span class="from">Pizzas from $18.99</span><span class="go" aria-hidden="true">→</span></button>
+      <button class="tile has-img" data-open-cat="meat"><img class="tile-img" src="img/photo-d46737164e58.jpg" alt="" loading="lazy"><span class="tile-shade"></span><h3>Meat Favourites</h3><span class="from">Pizzas from $23.99</span><span class="go" aria-hidden="true">→</span></button>
+      <button class="tile has-img" data-open-cat="veggie"><img class="tile-img" src="img/photo-a08702365835.jpg" alt="" loading="lazy"><span class="tile-shade"></span><h3>Veggie Favourites</h3><span class="from">Pizzas from $20.99</span><span class="go" aria-hidden="true">→</span></button>
+      <button class="tile has-img" data-nav="specials"><img class="tile-img" src="img/photo-a01d2de73fad.jpg" alt="" loading="lazy"><span class="tile-shade"></span><h3>Specials</h3><span class="from">Sweet Heat · $28.99</span><span class="go" aria-hidden="true">→</span></button>
+      <button class="tile t-rust" data-open-cat="detroit"><h3>Detroit Style</h3><span class="bigletter" aria-hidden="true">D</span><span class="from">Squares from $41.99</span><span class="go" aria-hidden="true">→</span></button>
+      <button class="tile t-green" data-open-cat="vegan"><h3>Vegan</h3><span class="bigletter" aria-hidden="true">V</span><span class="from">Pizzas from $28.99</span><span class="go" aria-hidden="true">→</span></button>
+      <button class="tile t-plum" data-open-cat="wings,salads"><h3>Wings &amp; Sides</h3><span class="bigletter" aria-hidden="true">W</span><span class="from">Wings from $16.99</span><span class="go" aria-hidden="true">→</span></button>
+      <button class="tile t-sand" data-open-cat="drinks"><h3>Drinks &amp; Dips</h3><span class="bigletter" aria-hidden="true">D</span><span class="from">Dips from $1.99</span><span class="go" aria-hidden="true">→</span></button>
+    </div>
+
+    <div class="callband">
+      <div>
+        <h3>Prefer to order by phone?</h3>
+        <p>Call the shop and we'll take it from there — pickup at 61 Bayly St W, or delivery across Ajax.</p>
+      </div>
+      <a class="bigphone-sm" href="tel:+19052394992">905-239-4992</a>
+    </div>
+  </div>
+</section>
+
+<section id="visit" style="padding-top:6px"><div class="wrap">
+  <div class="sec-head"><h2>Store Info — Ajax</h2></div>
+  <div class="visit">
+    <div class="visit-card">
+      <h3>Call or drop in</h3>
+      <a class="bigphone" href="tel:+19052394992">905-239-4992</a>
+      <p style="margin:4px 0"><strong>Benedict's Pizzeria</strong><br>61 Bayly St W<br>Ajax, ON L1S 0G6</p>
+      <p style="color:var(--muted)">Family-run, dough made fresh daily. Dine-in, takeout and delivery.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <a class="btn btn-red" href="tel:+19052394992">Call now</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Benedict%27s+Pizzeria+61+Bayly+St+W+Ajax+ON" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+    <div class="visit-card">
+      <h3>Opening hours</h3>
+      <table class="hours" id="hoursTable">
+        <tr data-day="1"><td>Monday</td><td>11:00 AM – 10:00 PM</td></tr>
+        <tr data-day="2"><td>Tuesday</td><td>11:00 AM – 10:00 PM</td></tr>
+        <tr data-day="3"><td>Wednesday</td><td>11:00 AM – 10:00 PM</td></tr>
+        <tr data-day="4"><td>Thursday</td><td>11:00 AM – 10:00 PM</td></tr>
+        <tr data-day="5"><td>Friday</td><td>11:00 AM – 11:00 PM</td></tr>
+        <tr data-day="6"><td>Saturday</td><td>11:00 AM – 11:00 PM</td></tr>
+        <tr data-day="0"><td>Sunday</td><td>12:00 PM – 10:00 PM</td></tr>
+      </table>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:0">Kitchen closes at closing time — for late orders, call ahead and we'll do our best.</p>
+    </div>
+  </div>
+  <p class="cal-note">Adults and youth (ages 13 and older) need an average of 2,000 calories a day, and children (ages 4 to 12) need an average of 1,500 calories a day. However, individual needs vary.</p>
+</div></section>
+</div>
+
+<!-- ================= CATEGORY VIEW ================= -->
+<div id="categoryView" hidden>
+  <div class="cat-banner"><div class="wrap">
+    <button class="backlink" id="catBack">‹ Back to menu</button>
+    <h2 id="catTitle">Menu</h2>
+    <p class="cat-note" id="catNote"></p>
+  </div></div>
+  <section style="padding-top:10px"><div class="cat-list" id="catRoot"></div>
+  <div class="cat-list">
+    <h3 class="cat-subhead">You may also like</h3>
+    <div class="ymal" id="ymalRoot"></div>
+  </div></section>
+</div>
+
+<!-- ================= PRODUCT / CUSTOMIZE VIEW ================= -->
+<div id="productView" hidden>
+  <div class="wrap prod-head">
+    <button class="backlink" id="prodBack">‹ Back</button>
+    <h2 id="prodTitle">Pizza</h2>
+    <p class="prod-sub" id="prodSub"></p>
+  </div>
+  <section style="padding-top:4px"><div class="wrap">
+    <div class="prod-grid">
+      <div id="prodSteps"></div>
+      <aside class="summary-panel" aria-label="Your pizza summary">
+        <h3 id="sumName">Your pizza</h3>
+        <p class="sum-lines" id="sumLines"></p>
+        <div id="sumSizeBlock">
+          <div class="sum-label">Size</div>
+          <div class="size-row" id="sizeRow"></div>
+        </div>
+        <div class="sum-label">Quantity</div>
+        <div class="qty-row"><div class="qty">
+          <button id="qtyMinus" aria-label="One less">−</button><span id="qtyVal">1</span><button id="qtyPlus" aria-label="One more">+</button>
+        </div></div>
+        <div class="prod-price"><span id="prodPrice">$0.00</span><small id="prodUnit"></small></div>
+        <button class="btn btn-red" id="prodAdd">Add to cart</button>
+      </aside>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h4>Benedict's Pizzeria</h4><p>61 Bayly St W<br>Ajax, ON L1S 0G6<br><a href="tel:+19052394992">905-239-4992</a></p></div>
+    <div><h4>Hours</h4><p>Mon–Thu · 11 AM – 10 PM<br>Fri–Sat · 11 AM – 11 PM<br>Sunday · 12 PM – 10 PM</p></div>
+    <div><h4>Good to know</h4><p>Gluten-free, cauliflower and keto-chicken crusts available. Vegan pizzas on the menu. Halal options — ask when you call.</p></div>
+  </div>
+  <p class="concept-note">Concept website — a design mock-up built to show what Benedict's Pizzeria's own site could look like. It is not the restaurant's official website, and the ordering flow is a demonstration: no real order is sent and no payment is taken. Menu and prices are from the restaurant's public listings (Dec 2026) and may differ in store. To order for real today, call <a href="tel:+19052394992">905-239-4992</a>.</p>
+</div></footer>
+
+<!-- ================= CART DOCK ================= -->
+<div class="cartdock">
+  <div class="cart-panel" id="cartPanel">
+    <!-- CART VIEW -->
+    <div id="cartView" style="display:flex;flex-direction:column;min-height:0;flex:1">
+      <div class="panel-head"><h3 id="panelTitle">Your order</h3><span style="display:flex;align-items:center;gap:8px"><span class="ph-total" id="panelTotal"></span><button class="chevbtn" id="collapseBtn" aria-label="Collapse cart">⌄</button></span></div>
+      <div class="panel-body">
+        <div class="mode-toggle" role="group" aria-label="Pickup or delivery">
+          <button id="modePickup" class="sel">Pickup — free</button>
+          <button id="modeDelivery">Delivery — $4.99</button>
+        </div>
+        <div id="cartLines"></div>
+        <div id="cartTotalsWrap">
+          <button class="total-row" id="totalRow" aria-expanded="false"><span>Total Amount</span><span style="display:flex;gap:10px;align-items:center"><span id="totalRowAmt"></span><span class="tr-chev" id="totalRowChev">⌄</span></span></button>
+          <div class="breakdown" id="breakdown" hidden></div>
+        </div>
+      </div>
+      <div class="panel-foot"><button class="btn btn-red" id="toCheckout">Checkout</button></div>
+    </div>
+    <!-- CHECKOUT VIEW -->
+    <div id="checkoutView" style="display:none;flex-direction:column;min-height:0;flex:1">
+      <div class="panel-head"><h3>Checkout</h3><button class="chevbtn" id="collapseBtn2" aria-label="Collapse cart">⌄</button></div>
+      <div class="panel-body">
+        <div class="demo-banner">Concept demo — this checkout shows how ordering on Benedict's own site would work. No real order is sent and no payment is taken.</div>
+        <form id="checkoutForm" novalidate>
+          <div class="field" id="f-name"><label for="inName">Your name</label><input id="inName" autocomplete="name" placeholder="e.g. Alex Smith"><div class="err">Please add your name.</div></div>
+          <div class="field" id="f-phone"><label for="inPhone">Phone number</label><input id="inPhone" type="tel" autocomplete="tel" placeholder="e.g. 905-555-0123"><div class="err">Please add a phone number so we can reach you about your order.</div></div>
+          <div class="field" id="deliveryFields" style="display:none">
+            <label for="inAddress">Delivery address (Ajax)</label><input id="inAddress" autocomplete="street-address" placeholder="Street address">
+            <div class="err">Please add your delivery address.</div>
+          </div>
+          <div class="field"><label for="inTime">When?</label>
+            <select id="inTime"><option>As soon as possible (~25–35 min)</option><option>In about 1 hour</option><option>In about 2 hours</option></select></div>
+          <div class="field"><label for="inNotes">Notes for the kitchen (optional)</label><textarea id="inNotes" rows="2" placeholder="Extra napkins, well done, allergies…"></textarea></div>
+          <div class="field"><label>Payment</label>
+            <select id="inPay"><option>Pay at pickup / on delivery</option><option>Card (demo — not charged)</option></select></div>
+          <div class="totals" id="checkoutTotals"></div>
+        </form>
+      </div>
+      <div class="panel-foot">
+        <button class="btn btn-red" id="placeOrder">Place order (demo)</button>
+        <button class="btn btn-ghost" id="backToCart" style="width:100%;margin-top:8px">← Back to your order</button>
+      </div>
+    </div>
+    <!-- CONFIRMATION VIEW -->
+    <div id="confirmView" style="display:none;flex-direction:column;min-height:0;flex:1">
+      <div class="panel-head"><h3>Order placed</h3><button class="chevbtn" id="collapseBtn3" aria-label="Collapse cart">⌄</button></div>
+      <div class="panel-body"><div class="confirm">
+        <div class="check">✓</div>
+        <h3>Thanks — order received!</h3>
+        <p class="orderno" id="confirmNo">Order #B-0000</p>
+        <p style="color:var(--muted)" id="confirmMsg"></p>
+        <div class="demo-banner" style="text-align:left">Concept demo — no real order was sent to the kitchen and no payment was taken. To order for real, call Benedict's at <a href="tel:+19052394992" style="font-weight:800">905-239-4992</a>.</div>
+        <div class="receipt" id="confirmReceipt"></div>
+        <button class="btn btn-dark" id="confirmDone" style="width:100%">Done</button>
+      </div></div>
+    </div>
+  </div>
+  <button class="cart-fab" id="cartFab" aria-expanded="false"><span style="display:inline-flex;align-items:center;gap:10px"><span class="cart-ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg></span><span id="fabLabel">Empty Cart</span></span><span style="display:inline-flex;align-items:center;gap:10px"><span class="fab-total" id="fabTotal"></span><span class="chev" id="fabChev" aria-hidden="true">⌃</span></span></button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============ MENU DATA (CAD, from the restaurant's public listing) ============ */
+var MENU = [
+ {id:'create', title:'Create Your Own Pizza', note:'Start with cheese — add toppings in the builder below', items:[
+   ['Medium Pizza','12″ · our classic hand-stretched dough, cheese included',18.99],
+   ['Large Pizza','14″ · feeds 3–4, cheese included',22.99],
+   ['X-Large Pizza','16″ · for a hungry table, cheese included',26.99],
+   ['Party Pizza','Our biggest — built for a crowd, cheese included',29.99],
+   ['Gluten-Free Pizza','Gluten-free crust, cheese included',19.99],
+   ['Cauliflower Crust Pizza','Lighter cauliflower crust, cheese included',25.99],
+   ['Keto-Chicken Crust Pizza','Chicken-based keto crust, cheese included',25.99]]},
+ {id:'meat', title:'Gourmet Meat Pizzas', note:'House pizzas — price is for the pizza as listed', items:[
+   ['Doppio Pepperoni','Double pepperoni, double cheese — the classic, doubled',23.99],
+   ['Triple Pepperoni Blast','Three layers of pepperoni for serious pepperoni people',27.99],
+   ['Deluxe','Pepperoni, mushrooms, green peppers, onions and bacon',27.99],
+   ['Bell Roma','An Italian-inspired house combination',27.99],
+   ['Canadian','Pepperoni, mushrooms and bacon — a Canadian staple',27.99],
+   ['Hawaiian','Ham and pineapple. Yes, it belongs on pizza.',27.99],
+   ['Carmine','Pepperoni, Italian sausage, onions and mushrooms',27.99],
+   ['Supremo Delight','A loaded supreme-style house pizza',28.99],
+   ['Sweet Heat Pepperoni','Double cup-and-char pepperoni, hot honey drizzle, chili flakes',28.99,'House favourite'],
+   ['Bacon Crunch','Bacon-forward with a crunchy finish',28.99],
+   ['Donnie Supreme','The Don\u2019s supreme combination',28.99],
+   ['Butter Chicken','Butter chicken sauce, chicken and mozzarella',29.99],
+   ['Spicy Tropical Chicken','Spicy chicken with a tropical twist',29.99],
+   ['Eelam Pizza','Bold, spiced Eelam-style flavours',29.99],
+   ['Capone','Pesto, chicken, mushrooms, sun-dried tomatoes and parmesan',31.99],
+   ['BBQ Chicken Delight','BBQ base with seasoned chicken',31.99],
+   ['Manzzo','A hearty meat-and-cheese house special',32.99],
+   ['Meat Delight "Deep Dish"','Deep-dish style, piled with meats',34.99],
+   ['Meat Lovers','Pepperoni, sausage, bacon and ham — all of them',36.99]]},
+ {id:'veggie', title:'Gourmet Veggie Pizzas', note:'Meat-free favourites', items:[
+   ['Margherita','Tomato sauce, mozzarella, olive oil, garlic and fresh basil',20.99],
+   ['Green Garden','A garden of fresh vegetables on cheese',25.99],
+   ['Triple Cheese','Three cheeses, no distractions',25.99],
+   ['Verde Bella','Green peppers, greens and mozzarella',25.99],
+   ['Olivia Goodness','Olives and garden vegetables',25.99],
+   ['Spicy Red','A spicy red-sauce veggie pizza',28.99],
+   ['Olive Blast','Loaded with olives for olive lovers',28.99],
+   ['Spinach Pizza','Spinach, cheese and garlic',29.99],
+   ['Sunshine Pizza','Bright vegetables and a sunny mix of toppings',29.99],
+   ['Spicy Verde Pesto','Spicy green pesto base with vegetables',29.99],
+   ['Pesto Paradise','Pesto base with garden toppings',29.99],
+   ['Elvira\u2019s Garden','Our biggest garden combination',32.99],
+   ['Mediterranean Madness','Mediterranean vegetables, olives and feta-style flavours',32.99],
+   ['Greek Pizza','Tomatoes, olives, onions, peppers and feta-style flavours',32.99]]},
+ {id:'vegan', title:'Gourmet Vegan Pizzas', note:'Plant-based, full flavour', items:[
+   ['Saucy Vegan Pizza','Extra-saucy vegan pizza with vegetables',28.99],
+   ['Spring Pizza','Fresh spring vegetables, vegan cheese',29.99]]},
+ {id:'detroit', title:'Detroit Style', note:'Thick, airy squares with crispy, cheesy edges — baked in the pan', items:[
+   ['Detroit Margherita','The Detroit treatment on a margherita',41.99],
+   ['Detroit Canadian','Pepperoni, mushrooms and bacon, Detroit style',42.99],
+   ['Harmonic Heatwave','A sweet-heat Detroit combination',42.99],
+   ['Tropical Inferno','Tropical toppings with real heat, Detroit style',42.99],
+   ['Detroit Sweet Heat','Our Sweet Heat, Detroit style',44.99],
+   ['Pesto Bliss','Pesto Detroit square',48.99],
+   ['The "Don\u2019s Feast"','A feast-sized Detroit combination',48.99],
+   ['Pepperoni Overload','Maximum pepperoni, Detroit style',49.99],
+   ['Mystic Garden','Garden vegetables, Detroit style',49.99]]},
+ {id:'wings', title:'Wings, Sides & Calzone', note:'The supporting cast', items:[
+   ['1 lb Wings','One pound of wings, sauced your way',16.99],
+   ['2 lb Wings','Two pounds — for sharing (or not)',25.99],
+   ['Garlic Bread','Baked fresh, garlic-buttered',11.99],
+   ['Baked Calzone','Folded, stuffed and baked golden',12.99]]},
+ {id:'salads', title:'Salads', note:'Fresh, made to order', items:[
+   ['Greek Salad','Crisp greens, olives, feta and Greek dressing',10.99],
+   ['Garden Salad','Fresh garden vegetables and house dressing',10.99],
+   ['Caesar Salad','Romaine, croutons, parmesan and Caesar dressing',10.99]]},
+ {id:'drinks', title:'Drinks & Dips', note:'Finish the order', items:[
+   ['Faygo','Assorted flavours',2.50],
+   ['Canned Pop','Coke, Pepsi, Canada Dry and more',2.75],
+   ['Exotic Drinks','Ask what\u2019s in the cooler',3.00],
+   ['2L Bottle','For the table',4.50],
+   ['Creamy Garlic Dip','Our house creamy garlic',1.99],
+   ['Ancho Chipotle Cheddar Dip','Smoky with a little kick',1.99],
+   ['House Marinara','For dunking crusts',1.99],
+   ['Hot Honey Dip','Sweet heat for your crust',1.99],
+   ['Honey Garlic Dip','Sweet and garlicky',1.99],
+   ['Hot Sauce Dip','Straight-up heat',1.99]]}
+];
+var money=function(n){return '$'+n.toFixed(2);};
+function catById(id){ for(var i=0;i<MENU.length;i++) if(MENU[i].id===id) return MENU[i]; return null; }
+function findItem(catId,name){ var c=catById(catId); if(!c)return null; for(var i=0;i<c.items.length;i++) if(c.items[i][0]===name) return c.items[i]; return null; }
+var THUMB={create:['#efe9df','#3a2313'],meat:['#26314b','#ffffff'],veggie:['#8a7364','#ffffff'],vegan:['#476b4f','#ffffff'],detroit:['#b4552d','#ffffff'],wings:['#5b4453','#ffffff'],salads:['#476b4f','#ffffff'],drinks:['#e9dcc3','#3a2313'],custom:['#d2400e','#ffffff']};
+var ITEM_PHOTO={'Sweet Heat Pepperoni':'img/photo-d46737164e58.jpg','Margherita':'img/photo-a08702365835.jpg'};
+var PIZZA_CATS={create:1,meat:1,veggie:1,vegan:1,detroit:1};
+
+/* ============ VIEW ROUTING ============ */
+var homeView=document.getElementById('homeView'), categoryView=document.getElementById('categoryView'), productView=document.getElementById('productView');
+var lastCatIds=null, lastCatTitle='';
+function showView(which){
+  homeView.hidden = which!=='home';
+  categoryView.hidden = which!=='category';
+  productView.hidden = which!=='product';
+  window.scrollTo({top:0,behavior:'instant' in window?'instant':'auto'});
+}
+function showHome(scrollToId){
+  showView('home');
+  if(scrollToId){ var el=document.getElementById(scrollToId); if(el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); },30); }
+}
+document.querySelectorAll('[data-nav]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var t=a.getAttribute('data-nav');
+    if(t==='custom'){ openCustom(); return; }
+    showHome(t==='menu'?'menu':(t==='specials'?'featured':(t==='visit'?'visit':null)));
+  });
+});
+
+/* ============ CAROUSEL (one rendered slide, content swaps) ============ */
+(function(){
+  var SLIDES=[
+    {img:'img/photo-d46737164e58.jpg', alt:'Benedict\u2019s Sweet Heat Pepperoni pizza — cup-and-char pepperoni with hot honey and chili flakes, photographed at the restaurant', tag:'House favourite', hot:true, title:'Sweet Heat Pepperoni', desc:'Double cup-and-char pepperoni, hot honey drizzle and chili flakes. The one Ajax keeps talking about. ★ 4.5 · 430+ reviews', price:28.99, name:'Sweet Heat Pepperoni', cat:'meat'},
+    {img:'img/photo-a01d2de73fad.jpg', alt:'Five Benedict\u2019s pizzas photographed from above, with the Sweet Heat Pepperoni in the centre', tag:'Feeds a crowd', hot:false, title:'Party Pizza', desc:'Our biggest pizza, built for a crowd — hand-stretched dough, cheese included, ready for whatever toppings the table argues for.', price:29.99, name:'Party Pizza', cat:'create'},
+    {img:'img/photo-a08702365835.jpg', alt:'Benedict\u2019s Margherita pizza with fresh basil leaves', tag:'Classic', hot:false, title:'Margherita', desc:'Tomato sauce, mozzarella, olive oil, garlic and fresh basil. Simple, and done properly.', price:20.99, name:'Margherita', cat:'veggie'},
+    {img:'img/photo-d82b9743771e.jpg', alt:'Inside Benedict\u2019s Pizzeria in Ajax — the counter with the Benedict\u2019s sign, tables and blue chairs', tag:'Detroit style', hot:false, title:'Detroit Sweet Heat', desc:'Our Sweet Heat, Detroit style — thick, airy squares with crispy, cheesy edges, baked in the pan at our Bayly St shop.', price:44.99, name:'Detroit Sweet Heat', cat:'detroit'}
+  ];
+  var card=document.getElementById('slideCard'), idx=0, timer=null, swapTimer=null;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dots=document.getElementById('carDots');
+  var autoStopped=false;
+  function stopAuto(){ autoStopped=true; if(timer){ clearInterval(timer); timer=null; } if(swapTimer){ /* keep pending swap, do not cancel visual update */ } }
+  SLIDES.forEach(function(s,i){
+    var d=document.createElement('button'); d.setAttribute('aria-label','Show special '+(i+1)); d.setAttribute('type','button');
+    d.addEventListener('click',function(){ stopAuto(); go(i); });
+    dots.appendChild(d);
+    var pre=new Image(); pre.src=s.img;
+  });
+  function render(){
+    var s=SLIDES[idx];
+    var img=document.getElementById('slideImg'); img.src=s.img; img.alt=s.alt;
+    var tag=document.getElementById('slideTag'); tag.textContent=s.tag; tag.classList.toggle('hot',!!s.hot);
+    document.getElementById('slideTitle').textContent=s.title;
+    document.getElementById('slideDesc').textContent=s.desc;
+    document.getElementById('slidePrice').textContent=money(s.price);
+    var add=document.getElementById('slideAdd');
+    add.setAttribute('data-add',s.name); add.setAttribute('data-price',s.price); add.setAttribute('data-cat',s.cat);
+    for(var j=0;j<dots.children.length;j++) dots.children[j].classList.toggle('sel', j===idx);
+  }
+  function go(i){
+    idx=(i+SLIDES.length)%SLIDES.length;
+    if(reduced){ render(); return; }
+    card.classList.add('fading');
+    clearTimeout(swapTimer);
+    swapTimer=setTimeout(function(){ render(); card.classList.remove('fading'); },180);
+  }
+  function startAuto(){ if(autoStopped||reduced) return; if(timer)clearInterval(timer); timer=setInterval(function(){ if(autoStopped) return; if(window.scrollY>60){ stopAuto(); return; } go(idx+1); },6000); }
+  function restart(){ startAuto(); }
+  document.getElementById('carPrev').addEventListener('click',function(){ stopAuto(); go(idx-1); });
+  document.getElementById('carNext').addEventListener('click',function(){ stopAuto(); go(idx+1); });
+  var carouselEl=document.getElementById('carousel');
+  carouselEl.addEventListener('mouseenter',function(){ stopAuto(); });
+  carouselEl.addEventListener('pointerdown',function(){ stopAuto(); },{passive:true});
+  carouselEl.addEventListener('touchstart',function(){ stopAuto(); },{passive:true});
+  window.addEventListener('scroll',function(){ if(window.scrollY>60) stopAuto(); },{passive:true});
+  window.addEventListener('wheel',function(){ if(window.scrollY>10) stopAuto(); },{passive:true});
+  document.addEventListener('keydown',function(){ if(document.activeElement && carouselEl.contains(document.activeElement)) stopAuto(); });
+  render(); startAuto();
+})();
+
+/* ============ CATEGORY VIEW ============ */
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;'); }
+function itemCard(catId,it){
+  var photo=ITEM_PHOTO[it[0]];
+  var th=THUMB[catId]||THUMB.custom;
+  var vis = photo
+    ? '<div class="crow-vis"><img src="'+photo+'" alt="" loading="lazy"></div>'
+    : '<div class="crow-vis" style="background:'+th[0]+'"><span class="vis-letter" style="color:'+th[1]+';opacity:.55" aria-hidden="true">'+esc(it[0].charAt(0))+'</span></div>';
+  return '<article class="crow">'+vis+'<div class="crow-body">'
+    +'<div class="crow-top"><h4>'+esc(it[0])+'</h4><span class="price">'+money(it[2])+'</span></div>'
+    +(it[3]?'<span class="tag hot">'+esc(it[3])+'</span>':'')
+    +'<p>'+esc(it[1])+'</p>'
+    +'<div class="crow-actions"><button class="btn btn-ghost" data-cust="'+catId+'" data-name="'+esc(it[0])+'">Customize</button>'
+    +'<button class="btn btn-red" data-add="'+esc(it[0])+'" data-price="'+it[2]+'" data-cat="'+catId+'">Quick add</button></div>'
+    +'</div></article>';
+}
+function openCategory(ids,title){
+  lastCatIds=ids; lastCatTitle=title;
+  document.getElementById('catTitle').textContent=title;
+  var cats=ids.map(catById).filter(Boolean);
+  document.getElementById('catNote').textContent=cats.map(function(c){return c.note;}).join(' · ');
+  var html='';
+  cats.forEach(function(c){
+    if(cats.length>1) html+='<h3 class="cat-subhead">'+esc(c.title)+'</h3>';
+    c.items.forEach(function(it){ html+=itemCard(c.id,it); });
+  });
+  document.getElementById('catRoot').innerHTML=html;
+  /* You may also like — first item of three categories not on this page */
+  var picks=[];
+  MENU.forEach(function(c){ if(ids.indexOf(c.id)===-1 && c.id!=='create' && picks.length<3) picks.push([c,c.items[0]]); });
+  document.getElementById('ymalRoot').innerHTML=picks.map(function(p){
+    return '<article class="ymal-card"><h4>'+esc(p[1][0])+'</h4><p>'+esc(p[1][1])+'</p>'
+      +'<div class="row"><span class="price">'+money(p[1][2])+'</span><button class="addbtn-s" data-add="'+esc(p[1][0])+'" data-price="'+p[1][2]+'" data-cat="'+p[0].id+'">Add</button></div></article>';
+  }).join('');
+  showView('category');
+}
+document.querySelectorAll('[data-open-cat]').forEach(function(t){
+  t.addEventListener('click',function(){
+    var ids=t.getAttribute('data-open-cat').split(',');
+    var title=t.querySelector('h3').textContent;
+    openCategory(ids,title);
+  });
+});
+document.querySelectorAll('[data-open-custom]').forEach(function(t){ t.addEventListener('click',function(){ openCustom(); }); });
+document.getElementById('catBack').addEventListener('click',function(){ showHome('menu'); });
+
+/* ============ PRODUCT / CUSTOMIZE VIEW ============ */
+var SIZES=[['Medium',0],['Large',4],['X-Large',8],['Party',11]];
+var CRUSTS=[['Classic Hand-Stretched','Included',0],['Gluten-Free','+$1.00',1],['Cauliflower','+$7.00',7],['Keto-Chicken','+$7.00',7]];
+var SAUCES=['Benedict\u2019s Tomato','Pesto','BBQ','Butter Chicken','White Garlic','No Sauce'];
+var WING_SAUCES=['Mild','Medium','Hot','Honey Garlic','BBQ','Salt & Pepper (Dry)'];
+var DRESSINGS=['House','Greek','Caesar','Balsamic','Ranch'];
+var TOPPINGS=['Pepperoni','Bacon','Italian Sausage','Ham','Chicken','Mushrooms','Onions','Green Peppers','Pineapple','Black Olives','Jalape\u00f1os','Sun-Dried Tomatoes','Fresh Basil','Extra Cheese','Hot Honey Drizzle'];
+var CREATE_SIZE_BASE={'Medium Pizza':'Medium','Large Pizza':'Large','X-Large Pizza':'X-Large','Party Pizza':'Party'};
+var CREATE_CRUST_BASE={'Gluten-Free Pizza':'Gluten-Free','Cauliflower Crust Pizza':'Cauliflower','Keto-Chicken Crust Pizza':'Keto-Chicken'};
+var P=null; /* product state */
+
+function newProduct(o){
+  P={ name:o.name, base:o.base, catId:o.catId, kind:o.kind, custom:!!o.custom,
+      size:o.size||'Medium', crust:o.crust||'Classic Hand-Stretched',
+      sauce:o.sauce||(o.kind==='pizza'?SAUCES[0]:(o.kind==='wings'?WING_SAUCES[1]:(o.kind==='salad'?DRESSINGS[0]:''))),
+      tops:o.tops?o.tops.slice():[], qty:1 };
+  renderProduct();
+  showView('product');
+}
+function openCustom(sizeName,crustName,base){
+  newProduct({name:'Create Your Own Pizza', base:base||18.99, catId:'create', kind:'pizza', custom:true, size:sizeName||'Medium', crust:crustName||'Classic Hand-Stretched'});
+}
+function openItem(catId,name){
+  var it=findItem(catId,name); if(!it)return;
+  if(catId==='create'){
+    if(CREATE_SIZE_BASE[name]){ openCustom(CREATE_SIZE_BASE[name]); return; }
+    if(CREATE_CRUST_BASE[name]){ openCustom('Medium',CREATE_CRUST_BASE[name]); return; }
+    openCustom(); return;
+  }
+  var kind = PIZZA_CATS[catId] ? 'pizza' : (catId==='wings' && /Wings/.test(name) ? 'wings' : (catId==='salads' ? 'salad' : 'plain'));
+  newProduct({name:name, base:it[2], catId:catId, kind:kind});
+}
+function sizeDelta(){ for(var i=0;i<SIZES.length;i++) if(SIZES[i][0]===P.size) return SIZES[i][1]; return 0; }
+function crustDelta(){ for(var i=0;i<CRUSTS.length;i++) if(CRUSTS[i][0]===P.crust) return CRUSTS[i][2]; return 0; }
+function unitPrice(){ return P.base + (P.kind==='pizza' ? sizeDelta()+crustDelta()+P.tops.length*2.50 : 0); }
+function prodDetail(){
+  if(P.kind==='pizza') return P.size+' · '+P.crust+' crust · '+P.sauce+' sauce'+(P.tops.length?' · + '+P.tops.join(', '):' · Cheese only');
+  if(P.kind==='wings') return P.sauce+' sauce';
+  if(P.kind==='salad') return P.sauce+' dressing';
+  return '';
+}
+function cartName(){ return P.custom ? 'Custom Pizza ('+P.size+')' : P.name; }
+function optCard(label,sub,sel,attr){
+  return '<button class="opt'+(sel?' sel':'')+'" '+attr+'><strong>'+esc(label)+'</strong>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>';
+}
+function renderProduct(){
+  document.getElementById('prodTitle').textContent=P.name;
+  document.getElementById('prodSub').textContent = P.custom
+    ? 'Build it your way — cheese is always included, toppings are $2.50 each.'
+    : (findItem(P.catId,P.name)?findItem(P.catId,P.name)[1]:'');
+  var steps='', n=0;
+  if(P.kind==='pizza'){
+    n++; steps+='<div class="step-block"><div class="step-bar"><span class="stepnum">'+n+'</span><h3>Crust</h3></div><div class="opt-grid">'
+      +CRUSTS.map(function(c){ return optCard(c[0],c[1],P.crust===c[0],'data-crust="'+esc(c[0])+'"'); }).join('')+'</div></div>';
+    n++; steps+='<div class="step-block"><div class="step-bar"><span class="stepnum">'+n+'</span><h3>Sauce</h3></div><div class="opt-grid">'
+      +SAUCES.map(function(s){ return optCard(s,'',P.sauce===s,'data-sauce="'+esc(s)+'"'); }).join('')+'</div></div>';
+    n++; steps+='<div class="step-block"><div class="step-bar"><span class="stepnum">'+n+'</span><h3>Extra toppings <span class="step-hint">— $2.50 each</span></h3></div><div class="opt-grid">'
+      +TOPPINGS.map(function(t){ return optCard(t,'+$2.50',P.tops.indexOf(t)>-1,'data-top="'+esc(t)+'"'); }).join('')+'</div></div>';
+  } else if(P.kind==='wings'){
+    n++; steps+='<div class="step-block"><div class="step-bar"><span class="stepnum">'+n+'</span><h3>Wing sauce</h3></div><div class="opt-grid">'
+      +WING_SAUCES.map(function(s){ return optCard(s,'',P.sauce===s,'data-sauce="'+esc(s)+'"'); }).join('')+'</div></div>';
+  } else if(P.kind==='salad'){
+    n++; steps+='<div class="step-block"><div class="step-bar"><span class="stepnum">'+n+'</span><h3>Dressing</h3></div><div class="opt-grid">'
+      +DRESSINGS.map(function(s){ return optCard(s,'',P.sauce===s,'data-sauce="'+esc(s)+'"'); }).join('')+'</div></div>';
+  } else {
+    steps+='<div class="step-block"><p style="color:var(--muted)">No options needed for this one — pick a quantity and add it to your order.</p></div>';
+  }
+  document.getElementById('prodSteps').innerHTML=steps;
+  document.getElementById('sumSizeBlock').style.display = P.kind==='pizza' ? 'block':'none';
+  document.getElementById('sizeRow').innerHTML = SIZES.map(function(s){
+    return '<button class="size-box'+(P.size===s[0]?' sel':'')+'" data-size="'+s[0]+'"><strong>'+s[0]+'</strong><small>'+money(P.base+s[1]+crustDelta()+P.tops.length*2.50)+'</small></button>';
+  }).join('');
+  document.getElementById('sumName').textContent=P.name;
+  document.getElementById('sumLines').textContent=prodDetail();
+  document.getElementById('qtyVal').textContent=P.qty;
+  document.getElementById('prodPrice').textContent=money(unitPrice()*P.qty);
+  document.getElementById('prodUnit').textContent=money(unitPrice())+' each';
+  var add=document.getElementById('prodAdd'); add.textContent='Add to cart'; add.classList.remove('added');
+}
+document.getElementById('prodSteps').addEventListener('click',function(e){
+  var b=e.target.closest('[data-crust],[data-sauce],[data-top]'); if(!b)return;
+  if(b.hasAttribute('data-crust')) P.crust=b.getAttribute('data-crust');
+  if(b.hasAttribute('data-sauce')) P.sauce=b.getAttribute('data-sauce');
+  if(b.hasAttribute('data-top')){ var t=b.getAttribute('data-top'), i=P.tops.indexOf(t); if(i>-1)P.tops.splice(i,1); else P.tops.push(t); }
+  renderProduct();
+});
+document.getElementById('sizeRow').addEventListener('click',function(e){
+  var b=e.target.closest('[data-size]'); if(!b)return; P.size=b.getAttribute('data-size'); renderProduct();
+});
+document.getElementById('qtyMinus').addEventListener('click',function(){ if(P.qty>1)P.qty--; renderProduct(); });
+document.getElementById('qtyPlus').addEventListener('click',function(){ if(P.qty<20)P.qty++; renderProduct(); });
+document.getElementById('prodBack').addEventListener('click',function(){
+  if(lastCatIds) openCategory(lastCatIds,lastCatTitle); else showHome('menu');
+});
+document.getElementById('prodAdd').addEventListener('click',function(){
+  var cfg=JSON.parse(JSON.stringify(P));
+  addToCart(cartName(), unitPrice(), prodDetail(), P.catId, cfg, P.qty);
+  var add=document.getElementById('prodAdd'); add.textContent='✓ Added to cart'; add.classList.add('added');
+  toast('Added '+cartName()+' — '+money(unitPrice()*P.qty));
+  setTimeout(function(){ add.textContent='Add to cart'; add.classList.remove('added'); },1600);
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-cust]'); if(!b)return;
+  openItem(b.getAttribute('data-cust'), b.getAttribute('data-name'));
+});
+
+/* ============ CART ============ */
+var cart=[], mode='pickup', DELIVERY_FEE=4.99, TAX=0.13, panelOpen=false, breakdownOpen=false;
+/* Cart persistence: the cart must survive photo reloads, carousel re-renders and full page refreshes,
+   so it is saved on every change and restored on load. Storage failures (private mode etc.) are
+   non-fatal — the cart simply falls back to in-memory only. */
+var CART_KEY='benedicts-cart-v1';
+function saveCart(){ try{ localStorage.setItem(CART_KEY, JSON.stringify({cart:cart, mode:mode})); }catch(e){} }
+function loadCart(){
+  try{
+    var raw=localStorage.getItem(CART_KEY); if(!raw) return;
+    var data=JSON.parse(raw); if(!data) return;
+    if(Array.isArray(data.cart)){
+      cart=data.cart.filter(function(it){ return it && typeof it.name==='string' && isFinite(it.price) && isFinite(it.qty) && it.qty>0; })
+        .map(function(it){ return {name:it.name, price:+it.price, detail:typeof it.detail==='string'?it.detail:'', qty:Math.max(1,Math.floor(it.qty)), catId:typeof it.catId==='string'?it.catId:'custom', cfg:it.cfg?JSON.parse(JSON.stringify(it.cfg)):null}; });
+    }
+    if(data.mode==='delivery'||data.mode==='pickup') mode=data.mode;
+  }catch(e){}
+}
+function snapshotOf(cfg){ return cfg?JSON.parse(JSON.stringify(cfg)):null; }
+function addToCart(name,price,detail,catId,cfg,qty){
+  qty=qty||1; detail=detail||'';
+  for(var i=0;i<cart.length;i++){ if(cart[i].name===name && cart[i].detail===detail){ cart[i].qty+=qty; renderCart(); pulse(); return; } }
+  cart.push({name:name,price:price,detail:detail,qty:qty,catId:catId||'custom',cfg:snapshotOf(cfg)}); renderCart(); pulse();
+}
+function pulse(){ var c=document.getElementById('cartCount'); c.style.transform='scale(1.35)'; setTimeout(function(){c.style.transform='';},180); }
+function cartCountTotal(){ return cart.reduce(function(s,i){return s+i.qty;},0); }
+function cartSubtotal(){ return cart.reduce(function(s,i){return s+i.qty*i.price;},0); }
+function grandTotal(){ var sub=cartSubtotal(), fee=(mode==='delivery'&&sub>0)?DELIVERY_FEE:0; return sub+fee+(sub+fee)*TAX; }
+function totalsHTML(){
+  var sub=cartSubtotal(), fee=(mode==='delivery'&&sub>0)?DELIVERY_FEE:0, tax=(sub+fee)*TAX, grand=sub+fee+tax;
+  return '<div class="row"><span>Subtotal</span><span>'+money(sub)+'</span></div>'
+    +'<div class="row"><span>'+(mode==='delivery'?'Delivery fee':'Pickup')+'</span><span>'+(fee?money(fee):'Free')+'</span></div>'
+    +'<div class="row"><span>HST (13%)</span><span>'+money(tax)+'</span></div>'
+    +'<div class="row grand"><span>Total</span><span>'+money(grand)+'</span></div>';
+}
+function breakdownHTML(){
+  var sub=cartSubtotal(), fee=(mode==='delivery'&&sub>0)?DELIVERY_FEE:0, tax=(sub+fee)*TAX;
+  return '<div class="row"><span>Subtotal</span><span>'+money(sub)+'</span></div>'
+    +'<div class="row"><span>Delivery Charge</span><span>'+(fee?money(fee):'Free (pickup)')+'</span></div>'
+    +'<div class="row"><span>HST (13%)</span><span>'+money(tax)+'</span></div>'
+    +'<div class="row grand"><span>Total</span><span>'+money(sub+fee+tax)+'</span></div>';
+}
+function renderCart(){
+  saveCart();
+  var n=cartCountTotal();
+  document.getElementById('cartCount').textContent=n;
+  document.getElementById('fabLabel').textContent=n?('Your order · '+n+' item'+(n>1?'s':'')):'Empty Cart';
+  document.getElementById('fabTotal').textContent=n?money(cartSubtotal()):'';
+  document.getElementById('panelTitle').textContent='Your order'+(n?' ('+n+')':'');
+  document.getElementById('panelTotal').textContent=n?money(grandTotal()):'';
+  document.getElementById('totalRowAmt').textContent=n?money(grandTotal()):money(0);
+  document.getElementById('cartTotalsWrap').style.display=cart.length?'block':'none';
+  var lines=document.getElementById('cartLines');
+  if(!cart.length){ lines.innerHTML='<div class="empty-cart">Your order is empty.<br>Add something tasty from the menu.</div>'; }
+  else{
+    lines.innerHTML='';
+    cart.forEach(function(it,idx){
+      var th=THUMB[it.catId]||THUMB.custom;
+      var d=document.createElement('div'); d.className='cline';
+      var left='<div class="thumb" style="background:'+th[0]+';color:'+th[1]+'" aria-hidden="true">'+esc(it.name.charAt(0))+'</div>'
+        +'<div class="info"><strong>'+esc(it.name)+'</strong>'+(it.detail?'<small>'+esc(it.detail)+'</small>':'')+'<small>'+money(it.price)+' each</small>'
+        +'<div class="actions"><button data-act="remove">Remove</button>'+(it.cfg?'<button data-act="edit">Edit</button>':'')+'</div></div>';
+      d.innerHTML=left;
+      var right=document.createElement('div'); right.className='right';
+      var q=document.createElement('div'); q.className='qty';
+      var minus=document.createElement('button'); minus.textContent='−'; minus.setAttribute('aria-label','Remove one '+it.name);
+      minus.addEventListener('click',function(){ it.qty--; if(it.qty<1)cart.splice(idx,1); renderCart(); });
+      var span=document.createElement('span'); span.textContent=it.qty;
+      var plus=document.createElement('button'); plus.textContent='+'; plus.setAttribute('aria-label','Add one '+it.name);
+      plus.addEventListener('click',function(){ it.qty++; renderCart(); });
+      q.appendChild(minus); q.appendChild(span); q.appendChild(plus);
+      var lp=document.createElement('div'); lp.className='line-price'; lp.textContent=money(it.price*it.qty);
+      right.appendChild(q); right.appendChild(lp); d.appendChild(right);
+      d.querySelector('[data-act="remove"]').addEventListener('click',function(){ cart.splice(idx,1); renderCart(); });
+      var ed=d.querySelector('[data-act="edit"]');
+      if(ed) ed.addEventListener('click',function(){ var cfg=it.cfg, q=it.qty; cart.splice(idx,1); renderCart(); P=JSON.parse(JSON.stringify(cfg)); P.qty=q; renderProduct(); showView('product'); setPanel(false); });
+      lines.appendChild(d);
+    });
+  }
+  document.getElementById('breakdown').innerHTML=cart.length?breakdownHTML():'';
+  document.getElementById('checkoutTotals').innerHTML=cart.length?totalsHTML():'';
+  document.getElementById('toCheckout').style.opacity=cart.length?'1':'.45';
+}
+function setMode(m){ mode=m;
+  document.getElementById('modePickup').classList.toggle('sel',m==='pickup');
+  document.getElementById('modeDelivery').classList.toggle('sel',m==='delivery');
+  document.getElementById('modePickupPage').classList.toggle('sel',m==='pickup');
+  document.getElementById('modeDeliveryPage').classList.toggle('sel',m==='delivery');
+  document.getElementById('deliveryFields').style.display=(m==='delivery')?'block':'none';
+  document.getElementById('orderbarLine').innerHTML = m==='delivery'
+    ? '<strong>Delivering from Benedict\u2019s — Ajax</strong> · Delivery $4.99 · <a href="tel:+19052394992">905-239-4992</a>'
+    : '<strong>Benedict\u2019s Pizzeria — Ajax</strong> · 61 Bayly St W · <a href="tel:+19052394992">905-239-4992</a>';
+  renderCart();
+}
+document.getElementById('modePickup').addEventListener('click',function(){setMode('pickup');});
+document.getElementById('modeDelivery').addEventListener('click',function(){setMode('delivery');});
+document.getElementById('modePickupPage').addEventListener('click',function(){setMode('pickup');});
+document.getElementById('modeDeliveryPage').addEventListener('click',function(){setMode('delivery');});
+
+/* Quick-add buttons (delegated, covers carousel + category cards + also-like) */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-add]'); if(!b)return;
+  addToCart(b.getAttribute('data-add'), parseFloat(b.getAttribute('data-price')), '', b.getAttribute('data-cat')||'custom', null, 1);
+  toast('Added '+b.getAttribute('data-add')+' — '+money(parseFloat(b.getAttribute('data-price'))));
+});
+
+/* ============ CART PANEL ============ */
+var panel=document.getElementById('cartPanel'), fab=document.getElementById('cartFab');
+function showPanelView(v){
+  ['cartView','checkoutView','confirmView'].forEach(function(id){ document.getElementById(id).style.display='none'; });
+  document.getElementById(v).style.display='flex';
+}
+function setPanel(open){
+  if(open){ var tt=document.getElementById('toast'); if(tt) tt.classList.remove('show'); if(typeof toastTimer!=='undefined') clearTimeout(toastTimer); }
+  panelOpen=open; panel.classList.toggle('open',open);
+  /* Lock the page behind the drawer: no background scrolling while the cart is open */
+  document.documentElement.style.overflow=open?'hidden':'';
+  document.body.style.overflow=open?'hidden':'';
+  fab.setAttribute('aria-expanded',open?'true':'false');
+  document.getElementById('fabChev').classList.toggle('up',open);
+  document.getElementById('fabChev').textContent=open?'⌄':'⌃';
+}
+fab.addEventListener('click',function(){ if(!panelOpen) showPanelView('cartView'); setPanel(!panelOpen); });
+document.getElementById('cartBtnTop').addEventListener('click',function(){ if(!panelOpen){ showPanelView('cartView'); setPanel(true); } else setPanel(false); });
+['collapseBtn','collapseBtn2','collapseBtn3'].forEach(function(id){ document.getElementById(id).addEventListener('click',function(){ setPanel(false); }); });
+document.getElementById('confirmDone').addEventListener('click',function(){ setPanel(false); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') setPanel(false); });
+/* While the cart is open, touches anywhere except inside the panel's own scroll area must not scroll the page behind it */
+document.addEventListener('touchmove',function(e){
+  if(!panelOpen) return;
+  if(e.target.closest && e.target.closest('.panel-body')) return;
+  e.preventDefault();
+},{passive:false});
+document.getElementById('totalRow').addEventListener('click',function(){
+  breakdownOpen=!breakdownOpen;
+  document.getElementById('breakdown').hidden=!breakdownOpen;
+  document.getElementById('totalRow').setAttribute('aria-expanded',breakdownOpen?'true':'false');
+  document.getElementById('totalRowChev').textContent=breakdownOpen?'⌃':'⌄';
+});
+document.getElementById('toCheckout').addEventListener('click',function(){ if(!cart.length){ toast('Your order is empty — add something from the menu first.'); return; } showPanelView('checkoutView'); renderCart(); });
+document.getElementById('backToCart').addEventListener('click',function(){ showPanelView('cartView'); });
+
+/* ============ CHECKOUT ============ */
+document.getElementById('placeOrder').addEventListener('click',function(){
+  var ok=true;
+  function check(fieldId, valid){ var f=document.getElementById(fieldId); f.classList.toggle('invalid',!valid); if(!valid)ok=false; }
+  var name=document.getElementById('inName').value.trim();
+  var phone=document.getElementById('inPhone').value.trim();
+  check('f-name', name.length>1);
+  check('f-phone', phone.replace(/\D/g,'').length>=10);
+  var addr='';
+  if(mode==='delivery'){ addr=document.getElementById('inAddress').value.trim(); var df=document.getElementById('deliveryFields'); df.classList.toggle('invalid', addr.length<6); if(addr.length<6)ok=false; }
+  if(!ok){ toast('A couple of details are missing — check the highlighted fields.'); return; }
+  var num='B-'+Math.floor(1000+Math.random()*9000);
+  document.getElementById('confirmNo').textContent='Order #'+num;
+  var when=document.getElementById('inTime').value;
+  document.getElementById('confirmMsg').textContent = mode==='pickup'
+    ? 'For pickup at 61 Bayly St W, Ajax — '+when.charAt(0).toLowerCase()+when.slice(1)+'. We\u2019ll have it hot and ready, '+name.split(' ')[0]+'.'
+    : 'For delivery to '+addr+' — '+when.charAt(0).toLowerCase()+when.slice(1)+'. We\u2019ll call '+phone+' if anything comes up.';
+  var r='<div class="row"><strong>'+(mode==='pickup'?'Pickup':'Delivery')+'</strong><span>'+when+'</span></div>';
+  cart.forEach(function(it){ r+='<div class="row"><span>'+it.qty+' × '+esc(it.name)+'</span><span>'+money(it.qty*it.price)+'</span></div>'; });
+  var sub=cartSubtotal(), fee=(mode==='delivery')?DELIVERY_FEE:0, tax=(sub+fee)*TAX;
+  r+='<div class="row"><span>Subtotal</span><span>'+money(sub)+'</span></div>'
+   +'<div class="row"><span>'+(fee?'Delivery fee':'Pickup')+'</span><span>'+(fee?money(fee):'Free')+'</span></div>'
+   +'<div class="row"><span>HST (13%)</span><span>'+money(tax)+'</span></div>'
+   +'<div class="row" style="font-weight:900;border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>Total</span><span>'+money(sub+fee+tax)+'</span></div>'
+   +'<div class="row"><span>Payment</span><span>'+document.getElementById('inPay').value+'</span></div>';
+  document.getElementById('confirmReceipt').innerHTML=r;
+  cart=[]; renderCart(); showPanelView('confirmView');
+});
+
+/* ============ TOAST ============ */
+var toastTimer;
+function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('show');},2200); }
+document.getElementById('toast').addEventListener('click',function(){ this.classList.remove('show'); clearTimeout(toastTimer); });
+
+/* ============ OPEN / CLOSED (America/Toronto) ============ */
+(function(){
+  var HOURS={0:[12,22],1:[11,22],2:[11,22],3:[11,22],4:[11,22],5:[11,23],6:[11,23]};
+  var NAMES={0:'12:00 PM – 10:00 PM',1:'11:00 AM – 10:00 PM',2:'11:00 AM – 10:00 PM',3:'11:00 AM – 10:00 PM',4:'11:00 AM – 10:00 PM',5:'11:00 AM – 11:00 PM',6:'11:00 AM – 11:00 PM'};
+  try{
+    var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Toronto'}));
+    var day=now.getDay(), h=now.getHours()+now.getMinutes()/60, range=HOURS[day];
+    var open=h>=range[0]&&h<range[1];
+    function fmtHr(hr){ return hr===12?'12:00 PM':'11:00 AM'; }
+    var txt;
+    if(open){ txt='Open now · closes '+(range[1]===23?'11:00 PM':'10:00 PM'); }
+    else if(h<range[0]){ txt='Closed · opens '+fmtHr(range[0])+' today'; }
+    else{ var nd=(day+1)%7; txt='Closed · opens '+fmtHr(HOURS[nd][0])+' tomorrow'; }
+    document.getElementById('openStatus').textContent=txt;
+    document.getElementById('openStatusTop').textContent=open?'Open now':'Currently closed';
+    document.getElementById('todayHours').textContent='Today: '+NAMES[day];
+    if(!open)document.getElementById('openDot').classList.add('closed');
+    document.querySelectorAll('#hoursTable tr').forEach(function(tr){ if(parseInt(tr.getAttribute('data-day'),10)===day)tr.classList.add('today'); });
+  }catch(e){ document.getElementById('todayHours').textContent='See hours below'; }
+})();
+/* Restore any saved cart before the first render, so a page/photo reload never empties the order */
+loadCart();
+setMode(mode);
+renderCart();
+</script>
+</body>
+</html>
