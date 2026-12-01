@@ -205,6 +205,16 @@ section{padding:30px 0}
 .hours td:last-child{text-align:right;font-weight:700}
 .hours tr.today td{color:var(--red);font-weight:800}
 .bigphone{font-family:Archivo,sans-serif;font-size:clamp(1.7rem,5vw,2.4rem);font-weight:900;color:var(--red);text-decoration:none;display:block;margin:6px 0}
+/* Socials — Follow us */
+.social-block{margin-top:16px}
+.social-label{font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+.social-links{display:flex;flex-wrap:wrap;gap:10px}
+.social-btn{display:inline-flex;align-items:center;gap:9px;background:var(--deep);color:var(--deep-ink);text-decoration:none;padding:8px 15px 8px 11px;border-radius:999px;font-weight:700;font-size:.9rem;line-height:1;min-height:44px;border:1px solid var(--deep)}
+.social-btn svg{flex:none;display:block}
+.social-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.social-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.social-btn .handle{font-weight:600;opacity:.92;font-size:.86rem}
+.visit-social{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
 footer{background:var(--surface2);color:var(--ink);padding:34px 0 120px;margin-top:26px;border-top:1px solid var(--line)}
 footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 @media(max-width:720px){footer .cols{grid-template-columns:1fr}}
@@ -374,6 +384,13 @@ footer a{font-weight:700}
         <a class="btn btn-red" href="tel:+19052394992">Call now</a>
         <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Benedict%27s+Pizzeria+61+Bayly+St+W+Ajax+ON" target="_blank" rel="noopener">Get directions</a>
       </div>
+      <div class="social-block visit-social">
+        <p class="social-label">Follow us</p>
+        <div class="social-links">
+          <a class="social-btn" href="https://www.instagram.com/benedictspizzeria/" target="_blank" rel="noopener" aria-label="Benedict's Pizzeria on Instagram — @benedictspizzeria (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg><span>Instagram</span><span class="handle">@benedictspizzeria</span></a>
+          <a class="social-btn" href="https://www.facebook.com/p/Benedicts-Pizzeria-61567163889120/" target="_blank" rel="noopener" aria-label="Benedict's Pizzeria on Facebook (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21.5v-7.2h2.42l.36-2.8H13.6V9.7c0-.81.23-1.36 1.4-1.36h1.5V5.85c-.26-.03-1.15-.11-2.19-.11-2.17 0-3.65 1.32-3.65 3.75v2.01H8.22v2.8h2.44v7.2h2.94z"/></svg><span>Facebook</span></a>
+        </div>
+      </div>
     </div>
     <div class="visit-card">
       <h3>Opening hours</h3>
@@ -438,7 +455,7 @@ footer a{font-weight:700}
 
 <footer><div class="wrap">
   <div class="cols">
-    <div><img class="footer-logo" src="img/photo-ed095f734fd3.png" alt="Benedict's Pizzeria"><h4>Benedict's Pizzeria</h4><p>61 Bayly St W<br>Ajax, ON L1S 0G6<br><a href="tel:+19052394992">905-239-4992</a></p></div>
+    <div><img class="footer-logo" src="img/photo-ed095f734fd3.png" alt="Benedict's Pizzeria"><h4>Benedict's Pizzeria</h4><p>61 Bayly St W<br>Ajax, ON L1S 0G6<br><a href="tel:+19052394992">905-239-4992</a></p><div class="social-block"><p class="social-label">Follow us</p><div class="social-links"><a class="social-btn" href="https://www.instagram.com/benedictspizzeria/" target="_blank" rel="noopener" aria-label="Benedict's Pizzeria on Instagram — @benedictspizzeria (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg><span>Instagram</span><span class="handle">@benedictspizzeria</span></a><a class="social-btn" href="https://www.facebook.com/p/Benedicts-Pizzeria-61567163889120/" target="_blank" rel="noopener" aria-label="Benedict's Pizzeria on Facebook (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21.5v-7.2h2.42l.36-2.8H13.6V9.7c0-.81.23-1.36 1.4-1.36h1.5V5.85c-.26-.03-1.15-.11-2.19-.11-2.17 0-3.65 1.32-3.65 3.75v2.01H8.22v2.8h2.44v7.2h2.94z"/></svg><span>Facebook</span></a></div></div></div>
     <div><h4>Hours</h4><p>Mon–Thu · 11 AM – 10 PM<br>Fri–Sat · 11 AM – 11 PM<br>Sunday · 12 PM – 10 PM</p></div>
     <div><h4>Good to know</h4><p>Gluten-free, cauliflower and keto-chicken crusts available. Vegan pizzas on the menu. Halal options — ask when you call.</p></div>
   </div>
