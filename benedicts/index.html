@@ -63,6 +63,15 @@ nav.mainnav a:hover{color:var(--red)}
 .open-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:middle}
 .open-dot.closed{background:var(--red)}
 .orderbar .status{margin-left:auto;font-size:.9rem;font-weight:700}
+.closed-banner{background:#fdf3d7;border-bottom:1.5px solid var(--gold);color:#5c4300}
+@media(prefers-color-scheme:dark){.closed-banner{background:#33270c;color:#ffd97a;border-color:#6b5410}}
+.closed-banner .wrap{display:flex;gap:12px;align-items:flex-start;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.closed-banner strong{font-family:Archivo,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.closed-banner p{margin:2px 0 0;font-size:.93rem;line-height:1.45;flex:1;min-width:220px}
+.closed-banner .cb-actions{display:flex;gap:8px;flex-wrap:wrap}
+.preorder-notice{background:#fdf3d7;border:1.5px dashed var(--gold);color:#5c4300;border-radius:8px;padding:11px 13px;font-size:.88rem;font-weight:600;margin-bottom:14px;line-height:1.45}
+@media(prefers-color-scheme:dark){.preorder-notice{background:#33270c;color:#ffd97a}}
+.preorder-notice strong{text-transform:uppercase;letter-spacing:.02em}
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;padding:12px 20px;font-weight:800;text-decoration:none;border:2px solid transparent;cursor:pointer;min-height:48px;font-size:1rem;text-transform:uppercase;letter-spacing:.02em}
 .btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark)}
@@ -316,6 +325,17 @@ footer a{font-weight:700}
   <span class="status"><span class="open-dot" id="openDot"></span><span id="openStatusTop">See hours below</span></span>
 </div></div>
 
+<div class="closed-banner" id="closedBanner" hidden><div class="wrap">
+  <div style="flex:1;min-width:220px">
+    <strong>We're closed right now</strong>
+    <p id="closedBannerText">You can still build your order — at checkout you'll schedule it as a pre-order for when we open. No ASAP orders while we're closed.</p>
+  </div>
+  <div class="cb-actions">
+    <a class="btn btn-gold" href="#" data-nav="menu" style="min-height:42px;padding:9px 16px;font-size:.88rem">Browse menu &amp; pre-order</a>
+    <a class="btn btn-ghost" href="tel:+19052394992" style="min-height:42px;padding:9px 16px;font-size:.88rem;background:var(--surface)">Call 905-239-4992</a>
+  </div>
+</div></div>
+
 <main id="top">
 
 <!-- ================= HOME VIEW ================= -->
@@ -343,7 +363,7 @@ footer a{font-weight:700}
         <h3>Order Pizza Online for Delivery or Pickup</h3>
         <p>Menu and pricing for our Ajax location — 61 Bayly St W. Order direct on this page, or call <strong>905-239-4992</strong>. <span id="openStatus">—</span> · <span id="todayHours">—</span></p>
       </div>
-      <a class="btn btn-red" href="#" data-nav="menu">Start an order</a>
+      <a class="btn btn-red" href="#" data-nav="menu" id="startOrderBtn">Start an order</a>
     </div>
   </div>
 </section>
@@ -470,6 +490,7 @@ footer a{font-weight:700}
     <div id="cartView" style="display:flex;flex-direction:column;min-height:0;flex:1">
       <div class="panel-head"><h3 id="panelTitle">Your order</h3><span style="display:flex;align-items:center;gap:8px"><span class="ph-total" id="panelTotal"></span><button class="chevbtn" id="collapseBtn" aria-label="Collapse cart">⌄</button></span></div>
       <div class="panel-body">
+        <div class="preorder-notice" id="cartClosedNotice" hidden><strong>Pre-order only — we're closed.</strong> <span id="cartClosedText">Add items now and schedule pickup / delivery for when we open at checkout.</span></div>
         <div class="mode-toggle" role="group" aria-label="Pickup or delivery">
           <button id="modePickup" class="sel">Pickup — free</button>
           <button id="modeDelivery">Delivery — $4.99</button>
@@ -487,6 +508,7 @@ footer a{font-weight:700}
       <div class="panel-head"><h3>Checkout</h3><button class="chevbtn" id="collapseBtn2" aria-label="Collapse cart">⌄</button></div>
       <div class="panel-body">
         <div class="demo-banner">Concept demo — this checkout shows how ordering on Benedict's own site would work. No real order is sent and no payment is taken.</div>
+        <div class="preorder-notice" id="checkoutClosedNotice" hidden><strong id="checkoutClosedTitle">We're closed — this will be a pre-order</strong><br><span id="checkoutClosedText">Choose a time after we open below. We won't start making it until we open, so it will be fresh for your chosen time.</span></div>
         <form id="checkoutForm" novalidate>
           <div class="field" id="f-name"><label for="inName">Your name</label><input id="inName" autocomplete="name" placeholder="e.g. Alex Smith"><div class="err">Please add your name.</div></div>
           <div class="field" id="f-phone"><label for="inPhone">Phone number</label><input id="inPhone" type="tel" autocomplete="tel" placeholder="e.g. 905-555-0123"><div class="err">Please add a phone number so we can reach you about your order.</div></div>
@@ -494,8 +516,8 @@ footer a{font-weight:700}
             <label for="inAddress">Delivery address (Ajax)</label><input id="inAddress" autocomplete="street-address" placeholder="Street address">
             <div class="err">Please add your delivery address.</div>
           </div>
-          <div class="field"><label for="inTime">When?</label>
-            <select id="inTime"><option>As soon as possible (~25–35 min)</option><option>In about 1 hour</option><option>In about 2 hours</option></select></div>
+          <div class="field" id="f-time"><label for="inTime" id="inTimeLabel">When?</label>
+            <select id="inTime"><option>As soon as possible (~25–35 min)</option><option>In about 1 hour</option><option>In about 2 hours</option></select><div class="err" id="timeErr">Please choose a time when we're open.</div><p id="timeHelp" style="margin:6px 0 0;font-size:.84rem;color:var(--muted)"></p></div>
           <div class="field"><label for="inNotes">Notes for the kitchen (optional)</label><textarea id="inNotes" rows="2" placeholder="Extra napkins, well done, allergies…"></textarea></div>
           <div class="field"><label>Payment</label>
             <select id="inPay"><option>Pay at pickup / on delivery</option><option>Card (demo — not charged)</option></select></div>
@@ -509,10 +531,10 @@ footer a{font-weight:700}
     </div>
     <!-- CONFIRMATION VIEW -->
     <div id="confirmView" style="display:none;flex-direction:column;min-height:0;flex:1">
-      <div class="panel-head"><h3>Order placed</h3><button class="chevbtn" id="collapseBtn3" aria-label="Collapse cart">⌄</button></div>
+      <div class="panel-head"><h3 id="confirmHead">Order placed</h3><button class="chevbtn" id="collapseBtn3" aria-label="Collapse cart">⌄</button></div>
       <div class="panel-body"><div class="confirm">
         <div class="check">✓</div>
-        <h3>Thanks — order received!</h3>
+        <h3 id="confirmTitle">Thanks — order received!</h3>
         <p class="orderno" id="confirmNo">Order #B-0000</p>
         <p style="color:var(--muted)" id="confirmMsg"></p>
         <div class="demo-banner" style="text-align:left">Concept demo — no real order was sent to the kitchen and no payment was taken. To order for real, call Benedict's at <a href="tel:+19052394992" style="font-weight:800">905-239-4992</a>.</div>
@@ -920,6 +942,7 @@ function renderCart(){
   document.getElementById('breakdown').innerHTML=cart.length?breakdownHTML():'';
   document.getElementById('checkoutTotals').innerHTML=cart.length?totalsHTML():'';
   document.getElementById('toCheckout').style.opacity=cart.length?'1':'.45';
+  try{ document.getElementById('toCheckout').textContent=(typeof getStoreStatus==='function' && !getStoreStatus().isOpen && cart.length)?'Checkout — pre-order':'Checkout'; }catch(e){}
 }
 function setMode(m){ mode=m;
   document.getElementById('modePickup').classList.toggle('sel',m==='pickup');
@@ -931,6 +954,7 @@ function setMode(m){ mode=m;
     ? '<strong>Delivering from Benedict\u2019s — Ajax</strong> · Delivery $4.99 · <a href="tel:+19052394992">905-239-4992</a>'
     : '<strong>Benedict\u2019s Pizzeria — Ajax</strong> · 61 Bayly St W · <a href="tel:+19052394992">905-239-4992</a>';
   renderCart();
+  try{ if(typeof refreshStoreUI==='function') refreshStoreUI(getStoreStatus()); }catch(e){}
 }
 document.getElementById('modePickup').addEventListener('click',function(){setMode('pickup');});
 document.getElementById('modeDelivery').addEventListener('click',function(){setMode('delivery');});
@@ -977,8 +1001,106 @@ document.getElementById('totalRow').addEventListener('click',function(){
   document.getElementById('totalRow').setAttribute('aria-expanded',breakdownOpen?'true':'false');
   document.getElementById('totalRowChev').textContent=breakdownOpen?'⌃':'⌄';
 });
-document.getElementById('toCheckout').addEventListener('click',function(){ if(!cart.length){ toast('Your order is empty — add something from the menu first.'); return; } showPanelView('checkoutView'); renderCart(); });
+document.getElementById('toCheckout').addEventListener('click',function(){ if(!cart.length){ toast('Your order is empty — add something from the menu first.'); return; } refreshStoreUI(getStoreStatus()); showPanelView('checkoutView'); renderCart(); });
 document.getElementById('backToCart').addEventListener('click',function(){ showPanelView('cartView'); });
+
+/* ============ STORE HOURS / OPEN-CLOSED + PRE-ORDER (America/Toronto) ============ */
+var STORE_HOURS={0:[12,22],1:[11,22],2:[11,22],3:[11,22],4:[11,22],5:[11,23],6:[11,23]};
+var STORE_NAMES={0:'12:00 PM – 10:00 PM',1:'11:00 AM – 10:00 PM',2:'11:00 AM – 10:00 PM',3:'11:00 AM – 10:00 PM',4:'11:00 AM – 10:00 PM',5:'11:00 AM – 11:00 PM',6:'11:00 AM – 11:00 PM'};
+var WEEKDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function torontoNow(){ try{ return new Date(new Date().toLocaleString('en-US',{timeZone:'America/Toronto'})); }catch(e){ return new Date(); } }
+function fmtClock(d){ var h=d.getHours(), m=d.getMinutes(), ap=h>=12?'PM':'AM', h12=h%12===0?12:h%12, mm=m<10?'0'+m:''+m; return h12+':'+mm+' '+ap; }
+function fmtHourNum(hr){ if(hr===12) return '12:00 PM'; if(hr===11) return '11:00 AM'; var h12=hr%12===0?12:hr%12; return h12+':00 '+(hr<12||hr===24?'AM':'PM'); }
+function sameDay(a,b){ return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate(); }
+function dayWordFor(target, ref){
+  if(sameDay(target,ref)) return 'Today';
+  var tom=new Date(ref.getTime()); tom.setDate(tom.getDate()+1);
+  if(sameDay(target,tom)) return 'Tomorrow';
+  return WEEKDAYS[target.getDay()];
+}
+function getStoreStatus(at){
+  at=at||torontoNow();
+  var day=at.getDay(), mins=at.getHours()*60+at.getMinutes(), range=STORE_HOURS[day];
+  var openMin=range[0]*60, closeMin=range[1]*60;
+  var isOpen=mins>=openMin&&mins<closeMin;
+  var nextOpen=null;
+  if(!isOpen){
+    if(mins<openMin){ nextOpen=new Date(at.getTime()); nextOpen.setHours(range[0],0,0,0); }
+    else{ nextOpen=new Date(at.getTime()); nextOpen.setDate(nextOpen.getDate()+1); nextOpen.setHours(STORE_HOURS[nextOpen.getDay()][0],0,0,0); }
+  }
+  var closesAt=new Date(at.getTime()); closesAt.setHours(range[1],0,0,0);
+  return {now:at, day:day, range:range, isOpen:isOpen, nextOpen:nextOpen, closesAt:closesAt};
+}
+function nextOpenSentence(st){
+  if(st.isOpen) return '';
+  return 'Opens '+dayWordFor(st.nextOpen, st.now).toLowerCase()+' at '+fmtClock(st.nextOpen);
+}
+function buildTimeOptions(st){
+  var sel=document.getElementById('inTime'); if(!sel) return;
+  var prev=sel.value;
+  sel.innerHTML='';
+  if(st.isOpen){
+    ['As soon as possible (~25–35 min)','In about 1 hour','In about 2 hours'].forEach(function(t){ var o=document.createElement('option'); o.textContent=t; o.value=t; sel.appendChild(o); });
+    document.getElementById('inTimeLabel').textContent='When?';
+    document.getElementById('timeHelp').textContent='We\u2019re open now — closes '+fmtClock(st.closesAt)+' today.';
+  } else {
+    /* Pre-order slots only — no ASAP while closed. First slot is opening time itself. */
+    var base=st.nextOpen;
+    var closeThatDay=new Date(base.getTime()); closeThatDay.setHours(STORE_HOURS[base.getDay()][1],0,0,0);
+    for(var i=0;i<6;i++){
+      var slot=new Date(base.getTime()+i*30*60000);
+      if(slot>=closeThatDay) break;
+      var label=dayWordFor(slot, st.now)+' at '+fmtClock(slot)+(i===0?' (opening)':'')+' — pre-order';
+      var o=document.createElement('option'); o.textContent=label; o.value=label; sel.appendChild(o);
+    }
+    document.getElementById('inTimeLabel').textContent='When should we make your pre-order?';
+    document.getElementById('timeHelp').textContent='We\u2019re closed right now. Pick a time after we open — '+nextOpenSentence(st)+'. Your order will be made fresh for that time, not now.';
+  }
+  /* Restore previous choice if it still exists (e.g. after a mode toggle re-render) */
+  for(var j=0;j<sel.options.length;j++){ if(sel.options[j].value===prev){ sel.selectedIndex=j; break; } }
+  var tf=document.getElementById('f-time'); if(tf) tf.classList.remove('invalid');
+}
+function refreshStoreUI(st){
+  st=st||getStoreStatus();
+  try{
+    var open=st.isOpen;
+    var txt;
+    if(open){ txt='Open now · closes '+fmtClock(st.closesAt); }
+    else{ var dw=dayWordFor(st.nextOpen,st.now); txt='Closed · opens '+fmtClock(st.nextOpen)+' '+(dw==='Today'?'today':(dw==='Tomorrow'?'tomorrow':dw)); }
+    var os=document.getElementById('openStatus'); if(os) os.textContent=txt;
+    var ost=document.getElementById('openStatusTop'); if(ost) ost.textContent=open?'Open now':'Closed · pre-orders only';
+    var th=document.getElementById('todayHours'); if(th) th.textContent='Today: '+STORE_NAMES[st.day];
+    var dot=document.getElementById('openDot'); if(dot) dot.classList.toggle('closed',!open);
+    document.querySelectorAll('#hoursTable tr').forEach(function(tr){ tr.classList.toggle('today', parseInt(tr.getAttribute('data-day'),10)===st.day); });
+    var banner=document.getElementById('closedBanner');
+    if(banner){
+      banner.hidden=open;
+      if(!open){
+        document.getElementById('closedBannerText').textContent='We open '+dayWordFor(st.nextOpen,st.now).toLowerCase()+' at '+fmtClock(st.nextOpen)+'. You can still build your order — at checkout you\u2019ll schedule it as a pre-order for when we open. No ASAP orders while we\u2019re closed.';
+      }
+    }
+    var cartNotice=document.getElementById('cartClosedNotice');
+    if(cartNotice){
+      cartNotice.hidden=open;
+      if(!open) document.getElementById('cartClosedText').textContent='Add items now and schedule '+(mode==='delivery'?'delivery':'pickup')+' for when we open — '+dayWordFor(st.nextOpen,st.now).toLowerCase()+' at '+fmtClock(st.nextOpen)+'.';
+    }
+    var coNotice=document.getElementById('checkoutClosedNotice');
+    if(coNotice){
+      coNotice.hidden=open;
+      if(!open){
+        document.getElementById('checkoutClosedTitle').textContent='We\u2019re closed — this will be a pre-order for '+dayWordFor(st.nextOpen,st.now).toLowerCase()+' at '+fmtClock(st.nextOpen);
+        document.getElementById('checkoutClosedText').textContent='Choose a time after we open below. We won\u2019t start making it until we open, so it will be fresh for your chosen time.';
+      }
+    }
+    var po=document.getElementById('placeOrder'); if(po) po.textContent=open?'Place order (demo)':'Place pre-order (demo)';
+    var tc=document.getElementById('toCheckout'); if(tc && cart.length) tc.textContent=open?'Checkout':'Checkout — pre-order';
+    var sa=document.getElementById('slideAdd'); if(sa) sa.textContent=open?'Order now':'Pre-order now';
+    var sb=document.getElementById('startOrderBtn'); if(sb) sb.textContent=open?'Start an order':'Pre-order for opening';
+    buildTimeOptions(st);
+  }catch(e){}
+  return st;
+}
+function isClosedNow(){ return !getStoreStatus().isOpen; }
 
 /* ============ CHECKOUT ============ */
 document.getElementById('placeOrder').addEventListener('click',function(){
@@ -990,14 +1112,41 @@ document.getElementById('placeOrder').addEventListener('click',function(){
   check('f-phone', phone.replace(/\D/g,'').length>=10);
   var addr='';
   if(mode==='delivery'){ addr=document.getElementById('inAddress').value.trim(); var df=document.getElementById('deliveryFields'); df.classList.toggle('invalid', addr.length<6); if(addr.length<6)ok=false; }
-  if(!ok){ toast('A couple of details are missing — check the highlighted fields.'); return; }
+  /* Closed-store guard — re-checked at the moment of ordering, not just on page load.
+     While closed, an ASAP / immediate order is never accepted; only a scheduled
+     pre-order slot at or after the next opening can go through. */
+  var when=document.getElementById('inTime').value;
+  var fresh=getStoreStatus();
+  var isPreorder=!fresh.isOpen;
+  var timeField=document.getElementById('f-time');
+  var timeValid=true;
+  if(!fresh.isOpen){
+    if(!when || /as soon as possible/i.test(when) || /in about/i.test(when)) timeValid=false;
+    if(timeField) timeField.classList.toggle('invalid',!timeValid);
+    if(!timeValid) ok=false;
+  } else {
+    if(timeField) timeField.classList.remove('invalid');
+  }
+  if(!ok){
+    if(!fresh.isOpen && !timeValid){ toast('We\u2019re closed right now — please choose a pre-order time for when we open.'); }
+    else{ toast('A couple of details are missing — check the highlighted fields.'); }
+    return;
+  }
   var num='B-'+Math.floor(1000+Math.random()*9000);
   document.getElementById('confirmNo').textContent='Order #'+num;
-  var when=document.getElementById('inTime').value;
-  document.getElementById('confirmMsg').textContent = mode==='pickup'
-    ? 'For pickup at 61 Bayly St W, Ajax — '+when.charAt(0).toLowerCase()+when.slice(1)+'. We\u2019ll have it hot and ready, '+name.split(' ')[0]+'.'
-    : 'For delivery to '+addr+' — '+when.charAt(0).toLowerCase()+when.slice(1)+'. We\u2019ll call '+phone+' if anything comes up.';
-  var r='<div class="row"><strong>'+(mode==='pickup'?'Pickup':'Delivery')+'</strong><span>'+when+'</span></div>';
+  document.getElementById('confirmHead').textContent=isPreorder?'Pre-order placed':'Order placed';
+  document.getElementById('confirmTitle').textContent=isPreorder?'Thanks — pre-order received!':'Thanks — order received!';
+  if(isPreorder){
+    var whenClean=when.replace(/\s*—\s*pre-order\s*$/i,'');
+    document.getElementById('confirmMsg').textContent = mode==='pickup'
+      ? 'Pre-order for pickup at 61 Bayly St W, Ajax — scheduled for '+whenClean.charAt(0).toLowerCase()+whenClean.slice(1)+'. We\u2019ll start making it when we open so it\u2019s hot and ready, '+name.split(' ')[0]+'.'
+      : 'Pre-order for delivery to '+addr+' — scheduled for '+whenClean.charAt(0).toLowerCase()+whenClean.slice(1)+'. We\u2019ll start making it when we open and call '+phone+' if anything comes up.';
+  } else {
+    document.getElementById('confirmMsg').textContent = mode==='pickup'
+      ? 'For pickup at 61 Bayly St W, Ajax — '+when.charAt(0).toLowerCase()+when.slice(1)+'. We\u2019ll have it hot and ready, '+name.split(' ')[0]+'.'
+      : 'For delivery to '+addr+' — '+when.charAt(0).toLowerCase()+when.slice(1)+'. We\u2019ll call '+phone+' if anything comes up.';
+  }
+  var r='<div class="row"><strong>'+(isPreorder?'Pre-order · ':'')+(mode==='pickup'?'Pickup':'Delivery')+'</strong><span>'+when+'</span></div>'+(isPreorder?'<div class="row"><span>Type</span><span>Pre-order — made when we open</span></div>':'');
   cart.forEach(function(it){ r+='<div class="row"><span>'+it.qty+' × '+esc(it.name)+'</span><span>'+money(it.qty*it.price)+'</span></div>'; });
   var sub=cartSubtotal(), fee=(mode==='delivery')?DELIVERY_FEE:0, tax=(sub+fee)*TAX;
   r+='<div class="row"><span>Subtotal</span><span>'+money(sub)+'</span></div>'
@@ -1014,30 +1163,12 @@ var toastTimer;
 function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('show');},2200); }
 document.getElementById('toast').addEventListener('click',function(){ this.classList.remove('show'); clearTimeout(toastTimer); });
 
-/* ============ OPEN / CLOSED (America/Toronto) ============ */
-(function(){
-  var HOURS={0:[12,22],1:[11,22],2:[11,22],3:[11,22],4:[11,22],5:[11,23],6:[11,23]};
-  var NAMES={0:'12:00 PM – 10:00 PM',1:'11:00 AM – 10:00 PM',2:'11:00 AM – 10:00 PM',3:'11:00 AM – 10:00 PM',4:'11:00 AM – 10:00 PM',5:'11:00 AM – 11:00 PM',6:'11:00 AM – 11:00 PM'};
-  try{
-    var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Toronto'}));
-    var day=now.getDay(), h=now.getHours()+now.getMinutes()/60, range=HOURS[day];
-    var open=h>=range[0]&&h<range[1];
-    function fmtHr(hr){ return hr===12?'12:00 PM':'11:00 AM'; }
-    var txt;
-    if(open){ txt='Open now · closes '+(range[1]===23?'11:00 PM':'10:00 PM'); }
-    else if(h<range[0]){ txt='Closed · opens '+fmtHr(range[0])+' today'; }
-    else{ var nd=(day+1)%7; txt='Closed · opens '+fmtHr(HOURS[nd][0])+' tomorrow'; }
-    document.getElementById('openStatus').textContent=txt;
-    document.getElementById('openStatusTop').textContent=open?'Open now':'Currently closed';
-    document.getElementById('todayHours').textContent='Today: '+NAMES[day];
-    if(!open)document.getElementById('openDot').classList.add('closed');
-    document.querySelectorAll('#hoursTable tr').forEach(function(tr){ if(parseInt(tr.getAttribute('data-day'),10)===day)tr.classList.add('today'); });
-  }catch(e){ document.getElementById('todayHours').textContent='See hours below'; }
-})();
-/* Restore any saved cart before the first render, so a page/photo reload never empties the order */
+/* Restore any saved cart before the first render */
 loadCart();
 setMode(mode);
 renderCart();
+refreshStoreUI(getStoreStatus());
+setInterval(function(){ refreshStoreUI(getStoreStatus()); },60000);
 </script>
 </body>
 </html>
