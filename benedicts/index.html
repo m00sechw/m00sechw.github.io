@@ -90,6 +90,9 @@ html[data-theme="light"]{color-scheme:light;--bg:#ffffff;--page:#f7f5f2;--surfac
 .signin-btn:hover{border-color:var(--red)}
 .signin-btn.fb{background:#1877f2;border-color:#1877f2;color:#fff}
 .signin-note{margin:9px 0 0;font-size:.82rem;color:var(--muted);line-height:1.45}
+.email-form{margin-top:10px;display:grid;gap:10px}
+.email-form .field{margin-bottom:0}
+.email-form .btn{width:100%}
 .menu-links{display:grid;gap:2px}
 .menu-link{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);text-decoration:none;font-weight:700;font-size:.98rem;padding:11px 8px;border-radius:6px;cursor:pointer;min-height:46px}
 .menu-link:hover{background:var(--surface2);color:var(--red)}
@@ -389,7 +392,13 @@ footer a{font-weight:700}
       <div class="signin-btns">
         <button class="signin-btn" type="button" data-signin="Google"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.2-6.8-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.9c.9-2.9 3.6-5 6.8-5z"/></svg>Continue with Google</button>
         <button class="signin-btn fb" type="button" data-signin="Facebook"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21.5v-7.2h2.42l.36-2.8H13.6V9.7c0-.81.23-1.36 1.4-1.36h1.5V5.85c-.26-.03-1.15-.11-2.19-.11-2.17 0-3.65 1.32-3.65 3.75v2.01H8.22v2.8h2.44v7.2h2.94z"/></svg>Continue with Facebook</button>
+        <button class="signin-btn" type="button" id="emailToggle" aria-expanded="false" aria-controls="emailForm"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Continue with email</button>
       </div>
+      <form class="email-form" id="emailForm" hidden>
+        <div class="field"><label for="emailInput">Email address</label><input id="emailInput" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <div class="field"><label for="pwInput">Password</label><input id="pwInput" name="password" type="password" autocomplete="current-password" placeholder="Your password" required></div>
+        <button class="btn btn-red" type="submit" style="min-height:46px">Create account / Sign in</button>
+      </form>
     </div>
 
     <div class="menu-sec" aria-label="Navigate">
@@ -823,6 +832,20 @@ document.addEventListener('keydown',function(e){ if(e.key==='Escape') setMenu(fa
 document.querySelectorAll('[data-signin]').forEach(function(b){
   b.addEventListener('click',function(){ toast(b.getAttribute('data-signin')+' sign-in isn\u2019t connected on this concept demo — on the real site, creating a profile is free.'); });
 });
+/* Email sign-in — opens the form in the Profile section; demo only, nothing is sent or stored */
+var emailToggle=document.getElementById('emailToggle'), emailForm=document.getElementById('emailForm');
+if(emailToggle && emailForm){
+  emailToggle.addEventListener('click',function(){
+    var opening=emailForm.hidden;
+    emailForm.hidden=!opening;
+    emailToggle.setAttribute('aria-expanded', opening?'true':'false');
+    if(opening){ var ei=document.getElementById('emailInput'); if(ei) ei.focus({preventScroll:true}); }
+  });
+  emailForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    toast('Email sign-in isn\u2019t connected on this concept demo — no account is created and nothing you entered is stored.');
+  });
+}
 /* Settings — Appearance (session only) */
 document.querySelectorAll('[data-theme-opt]').forEach(function(b){
   b.addEventListener('click',function(){
