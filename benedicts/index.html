@@ -33,8 +33,11 @@ button,[role="button"],select,summary,input:not([type=checkbox],[type=radio]){mi
 /* Header — slim bar */
 header{position:sticky;top:0;z-index:40;background:var(--header);color:var(--header-ink);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:18px;padding-top:10px;padding-bottom:10px;min-height:64px}
-.logo{display:inline-flex;align-items:center;flex:none;text-decoration:none;line-height:0}
-.logo img{width:52px;height:52px;border-radius:50%;display:block;object-fit:cover}
+.logo{display:inline-flex;align-items:center;gap:11px;flex:none;text-decoration:none;line-height:1}
+.logo img{width:52px;height:52px;border-radius:50%;display:block;object-fit:cover;flex:none}
+.brand-text{display:flex;flex-direction:column;justify-content:center;line-height:1;white-space:nowrap}
+.brand-text strong{font-family:Archivo,Inter,system-ui,sans-serif;font-weight:900;font-size:1.28rem;letter-spacing:-.01em;text-transform:uppercase;color:var(--header-ink)}
+.brand-text small{font-size:.66rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-top:3px}
 .footer-logo{width:64px;height:64px;border-radius:50%;display:block;object-fit:cover;margin-bottom:10px}
 nav.mainnav{display:flex;gap:2px;margin:0 auto}
 nav.mainnav a{text-decoration:none;font-weight:800;text-transform:uppercase;font-size:.86rem;letter-spacing:.02em;padding:10px 11px;border-radius:6px;white-space:nowrap}
@@ -50,7 +53,8 @@ nav.mainnav a:hover{color:var(--red)}
 .cartbtn{position:relative;background:transparent;color:var(--red);border:0;padding:8px;cursor:pointer;display:flex;align-items:center;min-height:44px}
 .cartcount{position:absolute;top:0;right:-4px;background:#fff;color:var(--red-dark);border:1.5px solid var(--red);min-width:22px;height:22px;border-radius:999px;font-size:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
 @media(max-width:1020px){ .store-chip .lines{display:none} }
-@media(max-width:860px){ nav.mainnav{display:none} .logo img{width:46px;height:46px} }
+@media(max-width:860px){ nav.mainnav{display:none} .logo img{width:46px;height:46px} .brand-text strong{font-size:1.12rem} header .wrap{gap:12px} .head-cluster{gap:10px} }
+@media(max-width:380px){ .brand-text strong{font-size:1rem} .brand-text small{letter-spacing:.16em} }
 /* Delivery / Pickup order bar */
 .orderbar{background:var(--bg);border-bottom:1px solid var(--line)}
 .orderbar .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
@@ -307,7 +311,7 @@ footer a{font-weight:700}
 <body>
 
 <header><div class="wrap">
-  <a class="logo" href="#" data-nav="home" aria-label="Benedict's Pizzeria — Ajax, home"><img src="img/photo-ed095f734fd3.png" alt="Benedict's Pizzeria"></a>
+  <a class="logo" href="#" data-nav="home" aria-label="Benedict's Pizzeria — Ajax, home"><img src="img/photo-ed095f734fd3.png" alt=""><span class="brand-text"><strong>Benedict's</strong><small>Pizzeria · Ajax</small></span></a>
   <nav class="mainnav" aria-label="Main">
     <a href="#" data-nav="menu">Menu</a>
     <a href="#" data-nav="specials">Specials</a>
