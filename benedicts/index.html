@@ -214,7 +214,7 @@ section{padding:30px 0}
 .hours td:last-child{text-align:right;font-weight:700}
 .hours tr.today td{color:var(--red);font-weight:800}
 .bigphone{font-family:Archivo,sans-serif;font-size:clamp(1.7rem,5vw,2.4rem);font-weight:900;color:var(--red);text-decoration:none;display:block;margin:6px 0}
-/* Catering / big orders card */
+/* Catering / large orders card */
 .catering-card{background:var(--deep);color:var(--deep-ink);border-radius:8px;padding:24px 22px;margin-top:12px;display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:center}
 @media(max-width:720px){.catering-card{grid-template-columns:1fr}}
 .catering-card h3{margin:0 0 8px;font-size:1.35rem;text-transform:uppercase;font-weight:900;color:#fff}
@@ -439,7 +439,7 @@ footer a{font-weight:700}
   </div>
   <div class="catering-card">
     <div>
-      <h3>Catering &amp; Big Orders</h3>
+      <h3>Catering &amp; Large Orders</h3>
       <p>Feeding a crowd? Call us to arrange a large order — party-size pizzas, wings, salads and drinks for pickup or delivery in Ajax. We'll help you work out quantities and timing so everything is hot and ready when you need it.</p>
       <ul class="catering-list">
         <li>School pizza days &amp; lunch programs</li>
@@ -449,7 +449,7 @@ footer a{font-weight:700}
       </ul>
     </div>
     <div class="catering-cta">
-      <p class="catering-note" style="font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem;color:var(--gold)">For big orders, call us</p>
+      <p class="catering-note" style="font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem;color:var(--gold)">For large orders, call us</p>
       <a class="catering-phone" href="tel:+19052394992">905-239-4992</a>
       <p class="catering-note">Please call ahead for large orders so we can plan your order with you.</p>
       <a class="btn btn-white" href="tel:+19052394992">Call for catering</a>
@@ -583,7 +583,7 @@ var MENU = [
    ['Medium Pizza','12″ · our classic hand-stretched dough, cheese included',18.99],
    ['Large Pizza','14″ · feeds 3–4, cheese included',22.99],
    ['X-Large Pizza','16″ · for a hungry table, cheese included',26.99],
-   ['Party Pizza','Our biggest — built for a crowd, cheese included',29.99],
+   ['Party Pizza','Our largest — built for a crowd, cheese included',29.99],
    ['Gluten-Free Pizza','Gluten-free crust, cheese included',19.99],
    ['Cauliflower Crust Pizza','Lighter cauliflower crust, cheese included',25.99],
    ['Keto-Chicken Crust Pizza','Chicken-based keto crust, cheese included',25.99]]},
@@ -619,7 +619,7 @@ var MENU = [
    ['Sunshine Pizza','Bright vegetables and a sunny mix of toppings',29.99],
    ['Spicy Verde Pesto','Spicy green pesto base with vegetables',29.99],
    ['Pesto Paradise','Pesto base with garden toppings',29.99],
-   ['Elvira\u2019s Garden','Our biggest garden combination',32.99],
+   ['Elvira\u2019s Garden','Our largest garden combination',32.99],
    ['Mediterranean Madness','Mediterranean vegetables, olives and feta-style flavours',32.99],
    ['Greek Pizza','Tomatoes, olives, onions, peppers and feta-style flavours',32.99]]},
  {id:'vegan', title:'Gourmet Vegan Pizzas', note:'Plant-based, full flavour', items:[
@@ -689,7 +689,7 @@ document.querySelectorAll('[data-nav]').forEach(function(a){
 (function(){
   var SLIDES=[
     {img:'img/photo-d46737164e58.jpg', alt:'Benedict\u2019s Sweet Heat Pepperoni pizza — cup-and-char pepperoni with hot honey and chili flakes, photographed at the restaurant', tag:'House favourite', hot:true, title:'Sweet Heat Pepperoni', desc:'Double cup-and-char pepperoni, hot honey drizzle and chili flakes. The one Ajax keeps talking about. ★ 4.5 · 430+ reviews', price:28.99, name:'Sweet Heat Pepperoni', cat:'meat'},
-    {img:'img/photo-a01d2de73fad.jpg', alt:'Five Benedict\u2019s pizzas photographed from above, with the Sweet Heat Pepperoni in the centre', tag:'Feeds a crowd', hot:false, title:'Party Pizza', desc:'Our biggest pizza, built for a crowd — hand-stretched dough, cheese included, ready for whatever toppings the table argues for.', price:29.99, name:'Party Pizza', cat:'create'},
+    {img:'img/photo-a01d2de73fad.jpg', alt:'Five Benedict\u2019s pizzas photographed from above, with the Sweet Heat Pepperoni in the centre', tag:'Feeds a crowd', hot:false, title:'Party Pizza', desc:'Our largest pizza, built for a crowd — hand-stretched dough, cheese included, ready for whatever toppings the table argues for.', price:29.99, name:'Party Pizza', cat:'create'},
     {img:'img/photo-a08702365835.jpg', alt:'Benedict\u2019s Margherita pizza with fresh basil leaves', tag:'Classic', hot:false, title:'Margherita', desc:'Tomato sauce, mozzarella, olive oil, garlic and fresh basil. Simple, and done properly.', price:20.99, name:'Margherita', cat:'veggie'},
     {img:'img/photo-d82b9743771e.jpg', alt:'Inside Benedict\u2019s Pizzeria in Ajax — the counter with the Benedict\u2019s sign, tables and blue chairs', tag:'Detroit style', hot:false, title:'Detroit Sweet Heat', desc:'Our Sweet Heat, Detroit style — thick, airy squares with crispy, cheesy edges, baked in the pan at our Bayly St shop.', price:44.99, name:'Detroit Sweet Heat', cat:'detroit'}
   ];
