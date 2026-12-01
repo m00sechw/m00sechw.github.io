@@ -214,15 +214,25 @@ section{padding:30px 0}
 .hours td:last-child{text-align:right;font-weight:700}
 .hours tr.today td{color:var(--red);font-weight:800}
 .bigphone{font-family:Archivo,sans-serif;font-size:clamp(1.7rem,5vw,2.4rem);font-weight:900;color:var(--red);text-decoration:none;display:block;margin:6px 0}
+/* Catering / big orders card */
+.catering-card{background:var(--deep);color:var(--deep-ink);border-radius:8px;padding:24px 22px;margin-top:12px;display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:center}
+@media(max-width:720px){.catering-card{grid-template-columns:1fr}}
+.catering-card h3{margin:0 0 8px;font-size:1.35rem;text-transform:uppercase;font-weight:900;color:#fff}
+.catering-card p{margin:0;color:#e8d9c3;font-size:.95rem;max-width:58ch}
+.catering-list{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0;padding:0;list-style:none}
+.catering-list li{font-size:.82rem;font-weight:700;letter-spacing:.01em;border:1px solid rgba(247,236,221,.35);border-radius:999px;padding:5px 10px;color:#f7ecdd}
+.catering-cta{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.catering-cta .catering-phone{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(1.5rem,3.5vw,1.9rem);color:var(--gold);text-decoration:none;white-space:nowrap;line-height:1.1}
+.catering-cta .catering-note{margin:0;font-size:.86rem;color:#e8d9c3}
+.catering-cta .btn{width:100%}
 /* Socials — Follow us */
 .social-block{margin-top:16px}
 .social-label{font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
-.social-links{display:flex;flex-wrap:wrap;gap:10px}
-.social-btn{display:inline-flex;align-items:center;gap:9px;background:var(--deep);color:var(--deep-ink);text-decoration:none;padding:8px 15px 8px 11px;border-radius:999px;font-weight:700;font-size:.9rem;line-height:1;min-height:44px;border:1px solid var(--deep)}
+.social-links{display:flex;flex-wrap:wrap;gap:8px}
+.social-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--deep);color:var(--deep-ink);text-decoration:none;width:44px;height:44px;padding:0;border-radius:50%;line-height:1;border:1px solid var(--deep)}
 .social-btn svg{flex:none;display:block}
 .social-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
 .social-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.social-btn .handle{font-weight:600;opacity:.92;font-size:.86rem}
 .visit-social{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
 footer{background:var(--surface2);color:var(--ink);padding:34px 0 120px;margin-top:26px;border-top:1px solid var(--line)}
 footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -407,9 +417,9 @@ footer a{font-weight:700}
       <div class="social-block visit-social">
         <p class="social-label">Follow us</p>
         <div class="social-links">
-          <a class="social-btn" href="https://www.instagram.com/benedictspizzeria/" target="_blank" rel="noopener" aria-label="Benedict's Pizzeria on Instagram — @benedictspizzeria (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg><span>Instagram</span><span class="handle">@benedictspizzeria</span></a>
-          <a class="social-btn" href="https://www.facebook.com/p/Benedicts-Pizzeria-61567163889120/" target="_blank" rel="noopener" aria-label="Benedict's Pizzeria on Facebook (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21.5v-7.2h2.42l.36-2.8H13.6V9.7c0-.81.23-1.36 1.4-1.36h1.5V5.85c-.26-.03-1.15-.11-2.19-.11-2.17 0-3.65 1.32-3.65 3.75v2.01H8.22v2.8h2.44v7.2h2.94z"/></svg><span>Facebook</span></a>
-          <a class="social-btn" href="https://www.tiktok.com/@benedicts.pizzeria" target="_blank" rel="noopener" aria-label="Benedict's Pizzeria on TikTok — @benedicts.pizzeria (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg><span>TikTok</span><span class="handle">@benedicts.pizzeria</span></a>
+          <a class="social-btn" href="https://www.instagram.com/benedictspizzeria/" target="_blank" rel="noopener" aria-label="Benedict's Pizzeria on Instagram — @benedictspizzeria (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></a>
+          <a class="social-btn" href="https://www.facebook.com/p/Benedicts-Pizzeria-61567163889120/" target="_blank" rel="noopener" aria-label="Benedict's Pizzeria on Facebook (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21.5v-7.2h2.42l.36-2.8H13.6V9.7c0-.81.23-1.36 1.4-1.36h1.5V5.85c-.26-.03-1.15-.11-2.19-.11-2.17 0-3.65 1.32-3.65 3.75v2.01H8.22v2.8h2.44v7.2h2.94z"/></svg></a>
+          <a class="social-btn" href="https://www.tiktok.com/@benedicts.pizzeria" target="_blank" rel="noopener" aria-label="Benedict's Pizzeria on TikTok — @benedicts.pizzeria (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
         </div>
       </div>
     </div>
@@ -425,6 +435,24 @@ footer a{font-weight:700}
         <tr data-day="0"><td>Sunday</td><td>12:00 PM – 10:00 PM</td></tr>
       </table>
       <p style="color:var(--muted);font-size:.9rem;margin-bottom:0">Kitchen closes at closing time — for late orders, call ahead and we'll do our best.</p>
+    </div>
+  </div>
+  <div class="catering-card">
+    <div>
+      <h3>Catering &amp; Big Orders</h3>
+      <p>Feeding a crowd? Call us to arrange a large order — party-size pizzas, wings, salads and drinks for pickup or delivery in Ajax. We'll help you work out quantities and timing so everything is hot and ready when you need it.</p>
+      <ul class="catering-list">
+        <li>School pizza days &amp; lunch programs</li>
+        <li>Office &amp; workplace lunches</li>
+        <li>Birthday parties</li>
+        <li>Teams &amp; community events</li>
+      </ul>
+    </div>
+    <div class="catering-cta">
+      <p class="catering-note" style="font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem;color:var(--gold)">For big orders, call us</p>
+      <a class="catering-phone" href="tel:+19052394992">905-239-4992</a>
+      <p class="catering-note">Please call ahead for large orders so we can plan your order with you.</p>
+      <a class="btn btn-white" href="tel:+19052394992">Call for catering</a>
     </div>
   </div>
   <p class="cal-note">Adults and youth (ages 13 and older) need an average of 2,000 calories a day, and children (ages 4 to 12) need an average of 1,500 calories a day. However, individual needs vary.</p>
@@ -476,7 +504,7 @@ footer a{font-weight:700}
 
 <footer><div class="wrap">
   <div class="cols">
-    <div><img class="footer-logo" src="img/photo-ed095f734fd3.png" alt="Benedict's Pizzeria"><h4>Benedict's Pizzeria</h4><p>61 Bayly St W<br>Ajax, ON L1S 0G6<br><a href="tel:+19052394992">905-239-4992</a></p><div class="social-block"><p class="social-label">Follow us</p><div class="social-links"><a class="social-btn" href="https://www.instagram.com/benedictspizzeria/" target="_blank" rel="noopener" aria-label="Benedict's Pizzeria on Instagram — @benedictspizzeria (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg><span>Instagram</span><span class="handle">@benedictspizzeria</span></a><a class="social-btn" href="https://www.facebook.com/p/Benedicts-Pizzeria-61567163889120/" target="_blank" rel="noopener" aria-label="Benedict's Pizzeria on Facebook (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21.5v-7.2h2.42l.36-2.8H13.6V9.7c0-.81.23-1.36 1.4-1.36h1.5V5.85c-.26-.03-1.15-.11-2.19-.11-2.17 0-3.65 1.32-3.65 3.75v2.01H8.22v2.8h2.44v7.2h2.94z"/></svg><span>Facebook</span></a><a class="social-btn" href="https://www.tiktok.com/@benedicts.pizzeria" target="_blank" rel="noopener" aria-label="Benedict's Pizzeria on TikTok — @benedicts.pizzeria (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg><span>TikTok</span><span class="handle">@benedicts.pizzeria</span></a></div></div></div>
+    <div><img class="footer-logo" src="img/photo-ed095f734fd3.png" alt="Benedict's Pizzeria"><h4>Benedict's Pizzeria</h4><p>61 Bayly St W<br>Ajax, ON L1S 0G6<br><a href="tel:+19052394992">905-239-4992</a></p><div class="social-block"><p class="social-label">Follow us</p><div class="social-links"><a class="social-btn" href="https://www.instagram.com/benedictspizzeria/" target="_blank" rel="noopener" aria-label="Benedict's Pizzeria on Instagram — @benedictspizzeria (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></a><a class="social-btn" href="https://www.facebook.com/p/Benedicts-Pizzeria-61567163889120/" target="_blank" rel="noopener" aria-label="Benedict's Pizzeria on Facebook (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21.5v-7.2h2.42l.36-2.8H13.6V9.7c0-.81.23-1.36 1.4-1.36h1.5V5.85c-.26-.03-1.15-.11-2.19-.11-2.17 0-3.65 1.32-3.65 3.75v2.01H8.22v2.8h2.44v7.2h2.94z"/></svg></a><a class="social-btn" href="https://www.tiktok.com/@benedicts.pizzeria" target="_blank" rel="noopener" aria-label="Benedict's Pizzeria on TikTok — @benedicts.pizzeria (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a></div></div></div>
     <div><h4>Hours</h4><p>Mon–Thu · 11 AM – 10 PM<br>Fri–Sat · 11 AM – 11 PM<br>Sunday · 12 PM – 10 PM</p></div>
     <div><h4>Good to know</h4><p>Gluten-free, cauliflower and keto-chicken crusts available. Vegan pizzas on the menu. Halal options — ask when you call.</p></div>
   </div>
