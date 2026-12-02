@@ -313,6 +313,59 @@
   }
   .oldway b{color:var(--ink)}
 
+  /* ---------- classes page ---------- */
+  .classes-intro{
+    background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--red);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem 1.2rem;margin-bottom:1rem;
+  }
+  .classes-intro h3{font-size:1.25rem;font-weight:600;margin-bottom:.35rem}
+  .classes-intro p{margin:.35rem 0;color:var(--ink-2)}
+  .classes-intro p:last-child{margin-bottom:0}
+  .calc-uses{
+    display:flex;gap:.7rem;align-items:flex-start;background:var(--amber-bg);border:1px solid var(--amber-line);
+    border-radius:var(--radius);padding:.9rem 1.05rem;margin-bottom:1.1rem;color:var(--amber-ink);font-size:.96rem;
+  }
+  .calc-uses strong{color:var(--amber-ink)}
+  .classes-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+  @media (max-width:860px){.classes-grid{grid-template-columns:1fr}}
+  .band-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .band-panel-head{padding:1rem 1.1rem .85rem;border-bottom:1px solid var(--line)}
+  .band-panel-head .kicker{font-family:"Barlow Semi Condensed",sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--red-dark)}
+  .band-panel-head.champ .kicker{color:var(--green)}
+  .band-panel-head h3{font-size:1.35rem;font-weight:700;text-transform:uppercase;line-height:1.1;margin:.15rem 0 .3rem}
+  .band-panel-head p{margin:0;color:var(--ink-2);font-size:.93rem}
+  .band-table{font-size:.95rem}
+  .band-table tbody tr.split-row{background:#f2f8f4}
+  .band-table tbody tr.split-row:hover{background:#eaf4ed}
+  .split-badge{
+    display:inline-block;font-family:"Barlow Semi Condensed",sans-serif;font-size:.72rem;font-weight:700;
+    letter-spacing:.05em;text-transform:uppercase;background:var(--green);color:#fff;border-radius:999px;
+    padding:.12rem .55rem;margin-left:.45rem;vertical-align:middle;white-space:nowrap;
+  }
+  .legacy-badge{
+    display:inline-block;font-family:"Barlow Semi Condensed",sans-serif;font-size:.72rem;font-weight:700;
+    letter-spacing:.05em;text-transform:uppercase;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);
+    border-radius:999px;padding:.12rem .55rem;margin-left:.45rem;vertical-align:middle;white-space:nowrap;
+  }
+  .band-note{padding:.85rem 1.1rem;color:var(--ink-2);font-size:.9rem;border-top:1px solid var(--line);background:#fafbfc}
+  .examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.85rem;margin-top:.85rem}
+  .example{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:1rem 1.05rem;
+  }
+  .example .ex-pi{font-family:"Barlow Condensed",sans-serif;font-size:2rem;font-weight:700;line-height:1}
+  .example .ex-car{font-weight:600;margin:.2rem 0 .6rem}
+  .example dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem .7rem;font-size:.94rem}
+  .example dt{color:var(--ink-3);font-family:"Barlow Semi Condensed",sans-serif;font-weight:600}
+  .example dd{margin:0;font-weight:600}
+  .example p{margin:.65rem 0 0;color:var(--ink-2);font-size:.92rem}
+  .band-table td.car-name{flex-wrap:wrap;row-gap:.3rem}
+  @media (max-width:640px){
+    .band-panel .table-wrap{border:0;box-shadow:none;border-radius:0}
+    .band-panel tbody tr{box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+    .band-panel tbody tr:first-child{border-top:0}
+  }
+
   footer.site{
     border-top:1px solid var(--line);margin-top:1rem;
   }
@@ -344,6 +397,7 @@
   <div class="tabs-in" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-goto="home">Home</button>
     <button class="tab" role="tab" aria-selected="false" data-goto="cars">Base Car List</button>
+    <button class="tab" role="tab" aria-selected="false" data-goto="classes">Classes &amp; PI Ranges</button>
     <button class="tab" role="tab" aria-selected="false" data-goto="calc">PIP Calculator</button>
     <button class="tab" role="tab" aria-selected="false" data-goto="saved">My Saved Cars</button>
     <button class="tab" role="tab" aria-selected="false" data-goto="submit">Submit a Car</button>
@@ -467,6 +521,128 @@
       Base PI uses curb weight only; a PIP Schedule adds driver weight, which can move the PI — see the calculator.
       “~” marks an approximate PI from the audit sample. The Austin-Healey Sprite's raw PI of 7.9 sits below the PI 35 class floor, so it classes in T3.
     </p>
+  </section>
+
+  <!-- ================= CLASSES & PI RANGES ================= -->
+  <section class="page" id="page-classes" aria-label="Classes and PI ranges">
+    <div class="page-head">
+      <h2>Classes &amp; PI Ranges</h2>
+      <p>Every car is placed by its final Performance Index (PI). There are two band sets to know about — the legacy bands the old CCDB still shows, and the 2025 championship bands that actually decide titles. This page shows both, side by side.</p>
+    </div>
+
+    <div class="classes-intro">
+      <h3>Why are there two sets?</h3>
+      <p>The class names and PI ranges haven't changed — T3 through Open, with a floor at PI 35. What the 2025 Rulebook (§6.4) adds is a <strong>championship split inside two classes</strong>: T1 and SGT3 each run as two separate championship classes, split part-way through the band.</p>
+      <p>The old CCDB only ever shows the legacy bands in its Base Class column. A competitor who reads only the CCDB therefore never sees the split — two cars can both read “T1” on the CCDB and still be racing for different championships. The redesigned site shows both sets, so the class you see is the class you're actually scored in.</p>
+    </div>
+
+    <div class="calc-uses" role="note">
+      <span aria-hidden="true" style="font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;background:#5c4703;color:#fff3cf;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;margin-top:.1rem">Calculator note</span>
+      <div><strong>This mock's PIP Calculator uses the Legacy CCDB bands</strong> — the same bands as the old CCDB — so its result matches what the current site would show. The full rebuild would display the championship class alongside the legacy class on every result and schedule.</div>
+    </div>
+
+    <div class="classes-grid">
+      <!-- LEGACY -->
+      <div class="band-panel">
+        <div class="band-panel-head">
+          <div class="kicker">What the old CCDB shows</div>
+          <h3>Legacy CCDB Classes</h3>
+          <p>The bands in the current CCDB's Base Class column. 14 classes, PI 35 floor to Open.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="band-table" aria-label="Legacy CCDB classes and PI ranges">
+            <thead><tr><th>Class</th><th class="num">PI range</th><th class="num">Width</th></tr></thead>
+            <tbody>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">T3</span></td><td class="num" data-lbl="PI range">35.0 – 49.9</td><td class="num" data-lbl="Width">14.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">T2</span></td><td class="num" data-lbl="PI range">50.0 – 54.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">T1</span></td><td class="num" data-lbl="PI range">55.0 – 59.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">GT4</span></td><td class="num" data-lbl="PI range">60.0 – 64.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">GT3</span></td><td class="num" data-lbl="PI range">65.0 – 69.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">GT2</span></td><td class="num" data-lbl="PI range">70.0 – 74.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">GT1</span></td><td class="num" data-lbl="PI range">75.0 – 79.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">SGT3</span></td><td class="num" data-lbl="PI range">80.0 – 84.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">SGT2</span></td><td class="num" data-lbl="PI range">85.0 – 89.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">SGT1</span></td><td class="num" data-lbl="PI range">90.0 – 94.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">Mod3</span></td><td class="num" data-lbl="PI range">95.0 – 99.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">Mod2</span></td><td class="num" data-lbl="PI range">100.0 – 109.9</td><td class="num" data-lbl="Width">9.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">Mod1</span></td><td class="num" data-lbl="PI range">110.0 – 129.9</td><td class="num" data-lbl="Width">19.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">Open</span></td><td class="num" data-lbl="PI range">130.0+</td><td class="num" data-lbl="Width">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="band-note"><strong>Class floor:</strong> no car classes below PI 35 (OTA Rulebook 2025, §6.4). A car whose raw PI falls below 35 classes in T3 at the floor.</div>
+      </div>
+
+      <!-- 2025 CHAMPIONSHIP -->
+      <div class="band-panel">
+        <div class="band-panel-head champ">
+          <div class="kicker">OTA Rulebook 2025 · §6.4</div>
+          <h3>2025 Championship Bands</h3>
+          <p>The same 14 classes — except T1 and SGT3 each split into two championship classes. No new class names: the halves are still T1 and still SGT3.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="band-table" aria-label="2025 championship classes and PI ranges">
+            <thead><tr><th>Championship class</th><th class="num">PI range</th><th class="num">Width</th></tr></thead>
+            <tbody>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">T3</span></td><td class="num" data-lbl="PI range">35.0 – 49.9</td><td class="num" data-lbl="Width">14.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">T2</span></td><td class="num" data-lbl="PI range">50.0 – 54.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr class="split-row"><td class="car-name" data-lbl="Class"><span class="class-pill">T1</span><span class="split-badge">Lower · split at 58</span></td><td class="num" data-lbl="PI range">55.0 – 57.9</td><td class="num" data-lbl="Width">2.9</td></tr>
+              <tr class="split-row"><td class="car-name" data-lbl="Class"><span class="class-pill">T1</span><span class="split-badge">Upper · split at 58</span></td><td class="num" data-lbl="PI range">58.0 – 59.9</td><td class="num" data-lbl="Width">1.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">GT4</span></td><td class="num" data-lbl="PI range">60.0 – 64.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">GT3</span></td><td class="num" data-lbl="PI range">65.0 – 69.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">GT2</span></td><td class="num" data-lbl="PI range">70.0 – 74.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">GT1</span></td><td class="num" data-lbl="PI range">75.0 – 79.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr class="split-row"><td class="car-name" data-lbl="Class"><span class="class-pill">SGT3</span><span class="split-badge">Lower · split at 82</span></td><td class="num" data-lbl="PI range">80.0 – 81.9</td><td class="num" data-lbl="Width">1.9</td></tr>
+              <tr class="split-row"><td class="car-name" data-lbl="Class"><span class="class-pill">SGT3</span><span class="split-badge">Upper · split at 82</span></td><td class="num" data-lbl="PI range">82.0 – 84.9</td><td class="num" data-lbl="Width">2.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">SGT2</span></td><td class="num" data-lbl="PI range">85.0 – 89.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">SGT1</span></td><td class="num" data-lbl="PI range">90.0 – 94.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">Mod3</span></td><td class="num" data-lbl="PI range">95.0 – 99.9</td><td class="num" data-lbl="Width">4.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">Mod2</span></td><td class="num" data-lbl="PI range">100.0 – 109.9</td><td class="num" data-lbl="Width">9.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">Mod1</span></td><td class="num" data-lbl="PI range">110.0 – 129.9</td><td class="num" data-lbl="Width">19.9</td></tr>
+              <tr><td class="car-name" data-lbl="Class"><span class="class-pill">Open</span></td><td class="num" data-lbl="PI range">130.0+</td><td class="num" data-lbl="Width">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="band-note"><strong>Same floor, same names:</strong> PI 35 floor applies here too. The splits create 16 championship classes scored from the 14 legacy bands — T1 splits at PI 58 and SGT3 splits at PI 82.</div>
+      </div>
+    </div>
+
+    <h3 class="sec-title">Worked examples — where the split matters</h3>
+    <div class="examples">
+      <div class="example">
+        <div class="ex-pi">PI 53.5</div>
+        <div class="ex-car">2003 Mazda MX-5 Miata LSD — with 180 lb driver</div>
+        <dl>
+          <dt>Old CCDB</dt><dd><span class="class-pill">T2</span></dd>
+          <dt>2025 Champ.</dt><dd><span class="class-pill">T2</span></dd>
+        </dl>
+        <p>Below both splits, so nothing changes: T2 under either set. This is the audit test car's schedule PI.</p>
+      </div>
+      <div class="example">
+        <div class="ex-pi">PI 58.5</div>
+        <div class="ex-car">A car in the upper half of T1</div>
+        <dl>
+          <dt>Old CCDB</dt><dd><span class="class-pill">T1</span></dd>
+          <dt>2025 Champ.</dt><dd><span class="class-pill">T1</span> — upper split</dd>
+        </dl>
+        <p>Still just “T1” on the old CCDB, but under the 2025 rules it runs in the <strong>upper T1 championship class</strong> (58.0–59.9) — separate from cars at 55.0–57.9.</p>
+      </div>
+      <div class="example">
+        <div class="ex-pi">PI 83.0</div>
+        <div class="ex-car">A car in the upper half of SGT3</div>
+        <dl>
+          <dt>Old CCDB</dt><dd><span class="class-pill">SGT3</span></dd>
+          <dt>2025 Champ.</dt><dd><span class="class-pill">SGT3</span> — upper split</dd>
+        </dl>
+        <p>Still just “SGT3” on the old CCDB, but under the 2025 rules it runs in the <strong>upper SGT3 championship class</strong> (82.0–84.9) — separate from cars at 80.0–81.9.</p>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:1rem">Sources: Legacy bands as shown in the current CCDB Base Class column; championship splits and the PI 35 floor from OTA Rulebook 2025, §6.4. The calculator in this mock uses the legacy bands — see the note above.</p>
+    <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap">
+      <button class="btn btn-red" type="button" data-goto="calc">Try it in the PIP Calculator</button>
+      <button class="btn btn-ghost" type="button" data-goto="cars">Browse the Base Car List</button>
+    </div>
   </section>
 
   <!-- ================= PIP CALCULATOR ================= -->
