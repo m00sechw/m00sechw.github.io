@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Hooksey's Fish & Chips — Whitby | Order Pickup Online</title>
+<meta name="description" content="Hooksey's Fish & Chips, 3050 Garden St, Whitby. Home of the Halibut. All-day breakfast, fish & chips, burgers and seafood. Order direct for pickup — no delivery-app markup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Public+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0e2a3a; --navy2:#12394f; --ink:#1a2429; --muted:#5b6b72;
+  --paper:#fffaf1; --card:#ffffff; --line:#e8ddc9; --gold:#e9a319; --gold-d:#b97d06;
+  --red:#c0392b; --green:#1e7d4d; --cream:#fdf3dc;
+  --radius:16px; --shadow:0 10px 30px rgba(14,42,58,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#101a1f; --card:#1a262d; --ink:#f2ede3; --muted:#a9b8bd; --line:#2e3f47; --cream:#24333b; --shadow:0 10px 30px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%}
+main,header,footer,section,.wrap{min-width:0;max-width:100%}
+p,h1,h2,h3,.item h3,.cat-head-name{overflow-wrap:break-word}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+.wrap{max-width:1180px;width:100%;margin:0 auto;padding:0 20px}
+.hand{font-family:"Caveat",cursive}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:10px 0;min-width:0}
+.top-actions{min-width:0;flex:none}
+.top-actions .btn{white-space:nowrap}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.logo-badge{width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-family:"DM Serif Display",serif;font-size:22px;flex:none;border:2px solid #fff3}
+.logo-name{font-family:"DM Serif Display",serif;font-size:22px;line-height:1;white-space:nowrap}
+.logo-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.open-pill{display:inline-flex;align-items:center;gap:7px;background:#ffffff1a;border:1px solid #ffffff2e;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;flex:none}
+.dot.closed{background:#ff7a6b}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 18px;font-weight:700;text-decoration:none;border:1px solid transparent;font-size:15px;transition:.15s}
+.btn-gold{background:var(--gold);color:#1d2a00}
+.btn-gold:hover{background:#f5b52e}
+.btn-ghost{background:transparent;color:#fff;border-color:#ffffff55}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.cart-btn{position:relative}
+.cart-count{position:absolute;top:-6px;right:-4px;background:var(--red);color:#fff;font-size:12px;font-weight:800;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+@media(max-width:640px){ .open-pill span.txt{display:none} .btn-call{display:none} .logo-name{font-size:19px} .hero .hand{font-size:23px} }
+
+/* hero */
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;padding:44px 0 52px;align-items:center}
+.hero-in>*,.pop-grid>*,.steps>*,.rev-grid>*,.visit>*,.strip-in>*{min-width:0}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#e9a31922;border:1px solid #e9a31955;color:#ffd97a;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.hero h1{font-size:clamp(42px,6vw,68px);margin:16px 0 6px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero .hand{font-size:30px;color:#ffd97a;transform:rotate(-2deg);display:inline-block}
+.hero p.lede{font-size:18px;color:#d7e3e9;max-width:52ch;margin:12px 0 22px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;font-size:14px;color:#c4d3da}
+.hero-meta b{color:#fff}
+.hero-photo{position:relative}
+.hero-photo img{border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.price-tag{position:absolute;left:-10px;bottom:18px;background:#fff;color:var(--navy);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);transform:rotate(-3deg)}
+.price-tag .t{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.price-tag .p{font-family:"DM Serif Display",serif;font-size:26px;line-height:1}
+.no-fee{position:absolute;right:12px;top:12px;background:var(--green);color:#fff;font-weight:800;font-size:13px;padding:8px 12px;border-radius:999px;box-shadow:var(--shadow)}
+@media(max-width:860px){ .hero-in{grid-template-columns:1fr;padding:28px 0 36px} }
+
+/* strip */
+.strip{background:var(--cream);border-bottom:1px solid var(--line)}
+.strip-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.strip-cell{padding:16px 14px;border-right:1px solid var(--line)}
+.strip-cell:last-child{border-right:0}
+.strip-cell .k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d)}
+.strip-cell .v{font-weight:700;font-size:15px;margin-top:2px}
+.strip-cell .s{font-size:13px;color:var(--muted)}
+@media(max-width:760px){ .strip-in{grid-template-columns:1fr 1fr} .strip-cell{border-bottom:1px solid var(--line)} }
+
+section{padding:52px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-head h2{font-size:clamp(30px,4vw,42px)}
+.sec-head p{color:var(--muted);margin:6px 0 0;max-width:60ch}
+
+/* popular */
+.pop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pop-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 16px rgba(14,42,58,.06)}
+.pop-card img{height:190px;width:100%;object-fit:cover}
+.pop-body{padding:16px}
+.pop-body h3{font-size:22px}
+.pop-body p{color:var(--muted);font-size:14px;margin:6px 0 12px}
+.pop-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-weight:800;font-size:18px}
+.badge{display:inline-block;background:#fdf0d3;color:#7a5200;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
+@media(prefers-color-scheme:dark){ .badge{background:#3a2f14;color:#ffd97a} }
+@media(max-width:860px){ .pop-grid{grid-template-columns:1fr} }
+
+/* menu */
+.menu-shell{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start;width:100%;max-width:100%}
+.menu-shell>*{min-width:0;max-width:100%}
+@media(max-width:980px){ .menu-shell{grid-template-columns:minmax(0,1fr)} }
+.cat-nav{position:sticky;top:60px;z-index:40;display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;width:100%;max-width:100%;min-width:0;padding:10px 2px;margin:0 0 6px;background:var(--paper);border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.cat-nav::-webkit-scrollbar{display:none}
+.cat-tab{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 15px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+.cat-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.search{width:100%;max-width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:15px;margin-bottom:16px}
+#menuList,.menu-cat,.cat-body,.cat-body-in{min-width:0;max-width:100%}
+.menu-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;max-width:100%}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;display:flex;gap:14px;align-items:flex-start;max-width:100%;min-width:0}
+.item>div:last-child{flex:none}
+.item-main{flex:1;min-width:0}
+.item h3{font-size:19px;font-family:"Public Sans",sans-serif;font-weight:800;letter-spacing:-.01em}
+.item p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.item .tags{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;background:var(--cream);border:1px solid var(--line);padding:2px 8px;border-radius:999px;color:var(--muted)}
+.add-btn{background:var(--gold);border:0;color:#1d2a00;font-weight:800;border-radius:999px;padding:9px 16px;white-space:nowrap}
+.add-btn:hover{background:#f5b52e}
+.menu-cat{scroll-margin-top:132px;border-bottom:1px solid var(--line)}
+.menu-cat:last-child{border-bottom:0}
+.cat-head{display:flex;align-items:center;gap:10px;width:100%;max-width:100%;background:transparent;border:0;color:var(--ink);padding:16px 2px 12px;text-align:left}
+.cat-head-name{font-family:"DM Serif Display",serif;font-size:26px;line-height:1.1;min-width:0}
+@media(max-width:480px){ .cat-head{flex-wrap:wrap} .cat-head-name{font-size:24px} }
+.cat-count{font-size:12px;font-weight:700;color:var(--muted);background:var(--cream);border:1px solid var(--line);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.cat-chev{margin-left:auto;font-size:15px;color:var(--gold-d);transition:transform .25s;flex:none}
+.menu-cat:not(.open) .cat-chev{transform:rotate(-90deg)}
+.cat-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.menu-cat.open .cat-body{grid-template-rows:1fr}
+.cat-body-in{overflow:hidden;min-height:0}
+.cat-body-in .menu-list{padding:2px 0 18px}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;background:var(--card)}
+
+/* cart panel */
+.cart-panel{position:sticky;top:76px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;max-width:100%}
+.cart-panel.flash{animation:cartFlash 1.2s ease}
+@keyframes cartFlash{0%,60%{box-shadow:0 0 0 4px var(--gold),var(--shadow)}100%{box-shadow:var(--shadow)}}
+.cart-head{background:var(--navy);color:#fff;padding:15px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.cart-close{display:none;flex:none;background:#ffffff22;color:#fff;border:1px solid #ffffff44;border-radius:999px;width:36px;height:36px;font-size:17px;line-height:1}
+@media(max-width:980px){ .cart-panel.open .cart-close{display:grid;place-items:center} }
+.cart-head h3{font-size:21px}
+.cart-head p{margin:2px 0 0;font-size:13px;opacity:.85}
+.cart-body{padding:16px 18px}
+.cart-line{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cart-line:last-of-type{border-bottom:0}
+.cl-main{flex:1;min-width:0}
+.cl-name{font-weight:700;font-size:14px}
+.cl-opts{font-size:12px;color:var(--muted)}
+.qty{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;margin-top:6px}
+.qty button{width:28px;height:28px;border:0;background:transparent;font-weight:800;font-size:16px;color:var(--ink)}
+.qty span{min-width:20px;text-align:center;font-weight:700;font-size:14px}
+.cl-price{font-weight:800;font-size:14px;white-space:nowrap}
+.totals{margin-top:12px;font-size:14px}
+.totals .row{display:flex;justify-content:space-between;padding:3px 0;color:var(--muted)}
+.totals .row.grand{color:var(--ink);font-weight:800;font-size:18px;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+.tip-row{display:flex;gap:6px;margin:10px 0 4px}
+.tip{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 0;font-weight:700;font-size:13px}
+.tip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.field{margin-top:10px}
+.field label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:15px}
+.cart-empty{text-align:center;color:var(--muted);padding:18px 6px;font-size:14px}
+@media(max-width:980px){ .cart-panel{display:none} .cart-panel.open{display:block;position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;max-width:100vw;z-index:80;max-height:88vh;overflow-y:auto;overflow-x:hidden;border-radius:20px 20px 0 0} }
+.mobile-cartbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;max-width:calc(100vw - 24px)}
+@media(max-width:980px){ .mobile-cartbar.show{display:block} }
+.mobile-cartbar button{width:100%;background:var(--navy);color:#fff;border:0;border-radius:14px;padding:15px 18px;display:flex;justify-content:space-between;font-weight:800;font-size:16px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.step h3{font-size:21px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:14px;margin:0}
+@media(max-width:760px){ .steps{grid-template-columns:1fr} }
+
+/* visit */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:860px){ .visit{grid-template-columns:1fr} }
+.visit-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.hours-table{width:100%;border-collapse:collapse;font-size:15px}
+.hours-table td{padding:7px 0;border-bottom:1px solid var(--line)}
+.hours-table tr.today td{font-weight:800;color:var(--gold-d)}
+.hours-table td:last-child{text-align:right}
+.delivery-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.review{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.stars{color:var(--gold-d);letter-spacing:2px;font-size:15px}
+.review p{margin:8px 0;font-size:15px}
+.review .who{font-size:13px;color:var(--muted);font-weight:700}
+.rev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){ .rev-grid{grid-template-columns:1fr} }
+
+footer{background:var(--navy);color:#c9d6dc;padding:36px 0 90px;font-size:14px}
+footer b{color:#fff}
+.demo-note{background:#e9a319;color:#231a00;font-weight:700;font-size:13px;text-align:center;padding:9px 14px}
+
+/* modal */
+.overlay{position:fixed;inset:0;left:0;right:0;top:0;bottom:0;width:100%;max-width:100vw;background:rgba(8,20,28,.62);z-index:100;display:none;align-items:flex-end;justify-content:center;overflow-x:hidden}
+.overlay.open{display:flex}
+.modal{background:var(--card);color:var(--ink);width:100%;max-width:min(560px,100vw);max-height:92vh;overflow-y:auto;overflow-x:hidden;border-radius:20px 20px 0 0;padding:22px;min-width:0}
+.modal h3{min-width:0}
+.modal .opt{min-width:0}
+.modal .opt input{flex:none}
+.modal .opt .extra{flex:none}
+@media(min-width:700px){ .overlay{align-items:center} .modal{border-radius:20px} }
+.modal h3{font-size:26px}
+.opt-group{margin-top:16px}
+.opt-group h4{margin:0 0 8px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:7px;font-size:15px;cursor:pointer}
+.opt input{accent-color:var(--navy);width:18px;height:18px}
+.opt .extra{margin-left:auto;font-weight:700;color:var(--muted);font-size:14px}
+.modal-actions{display:flex;gap:10px;margin-top:18px;position:sticky;bottom:-22px;background:var(--card);padding:14px 0 2px}
+.modal-actions .btn{flex:1}
+.pay-methods{display:grid;gap:9px;margin-top:14px}
+.pay-method{border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:700}
+.pay-method.active{border-color:var(--navy);background:var(--cream)}
+.pay-method input{accent-color:var(--navy);width:18px;height:18px}
+.card-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.kv span{min-width:0;overflow-wrap:break-word}
+.kv b{flex:none;text-align:right}
+.modal-actions .btn{min-width:0}
+.err{color:var(--red);font-size:13px;font-weight:600;margin-top:6px;min-height:18px}
+.success{text-align:center;padding:10px 0}
+.success .big-check{width:74px;height:74px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:36px;margin:6px auto 14px}
+.order-no{font-family:"DM Serif Display",serif;font-size:34px}
+.kv{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px;text-align:left}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:86px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.spin{width:18px;height:18px;border:3px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:sp 0.7s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+
+<div class="demo-note">DEMO PROTOTYPE — Test ordering only. No real payment is taken and no order goes to the kitchen. Menu &amp; prices transcribed from the official scanned menu on the current Wix site (New Menu page) — not delivery-app prices.</div>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#top" aria-label="Hooksey's Fish and Chips home">
+      <span class="logo-badge">H</span>
+      <span><span class="logo-name">Hooksey's</span><br><span class="logo-sub">Fish &amp; Chips · Whitby</span></span>
+    </a>
+    <div class="top-actions">
+      <span class="open-pill" id="openPill"><span class="dot" id="openDot"></span><span class="txt" id="openText">Checking hours…</span></span>
+      <a class="btn btn-ghost btn-call" href="tel:+19056660992">☎ 905-666-0992</a>
+      <button class="btn btn-gold cart-btn" id="cartBtnTop" type="button">Order <span class="cart-count" id="cartCount" style="display:none">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow">★ Whitby's neighbourhood fish &amp; chip shop</span>
+        <h1>Home of the <em>Halibut.</em></h1>
+        <span class="hand">crispy, golden &amp; worth the drive →</span>
+        <p class="lede">Hand-battered halibut and haddock with chips — plus all-day breakfast, burgers, clubhouses and seafood platters. Dine in, or order direct for pickup and skip the delivery-app markup.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="#menu">Order pickup — ready in ~20 min</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Hooksey's+Fish+and+Chips+3050+Garden+St+Whitby+ON" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <div class="hero-meta">
+          <span>📍 <b>3050 Garden St</b>, Whitby, ON</span>
+          <span>☎ <b>905-666-0992</b></span>
+          <span>🍳 <b>All-day breakfast</b></span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="img/photo-4f7735439cdf.jpg" alt="Golden hand-battered fish with fresh-cut fries, lemon and tartar sauce at Hooksey's">
+        <span class="no-fee">Order direct = no app fees</span>
+        <div class="price-tag"><div class="t">Halibut &amp; Chips (6 oz)</div><div class="p">$21.95</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO STRIP -->
+  <div class="strip">
+    <div class="wrap strip-in">
+      <div class="strip-cell"><div class="k">Find us</div><div class="v">3050 Garden St, Whitby</div><div class="s">Garden St &amp; Taunton area · free parking</div></div>
+      <div class="strip-cell"><div class="k">Call to order</div><div class="v"><a href="tel:+19056660992">905-666-0992</a></div><div class="s">Or order online below — it's faster</div></div>
+      <div class="strip-cell"><div class="k">Today</div><div class="v" id="todayHours">—</div><div class="s" id="todayNote">Kitchen closes 30 min before close</div></div>
+      <div class="strip-cell"><div class="k">Pickup time</div><div class="v">~20 minutes</div><div class="s">Pay online, grab &amp; go at the counter</div></div>
+    </div>
+  </div>
+
+  <!-- POPULAR -->
+  <section style="padding-bottom:8px">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Most ordered</h2><p>The three plates Whitby keeps coming back for.</p></div></div>
+      <div class="pop-grid">
+        <article class="pop-card">
+          <img src="img/photo-4f7735439cdf.jpg" alt="Halibut and chips with lemon and tartar sauce">
+          <div class="pop-body"><span class="badge">The signature</span><h3 style="margin-top:8px">Halibut &amp; Chips</h3><p>6 oz halibut in light, crispy batter with chips — the plate the shop is named for. Side coleslaw +$1, just like the in-store menu.</p>
+          <div class="pop-row"><span class="price">$21.95</span><button class="add-btn" data-quick-add="halibut-chips">Add to order +</button></div></div>
+        </article>
+        <article class="pop-card">
+          <img src="img/photo-3ced7960adaf.jpg" alt="Full breakfast plate with eggs, bacon, beans, mushrooms, tomato and toast">
+          <div class="pop-body"><span class="badge">All day, every day</span><h3 style="margin-top:8px">Big Catch Breakfast</h3><p>4 eggs, 3 pcs bacon, 3 pcs sausages and 1 pc ham, with toast &amp; home fries. The biggest breakfast on the menu.</p>
+          <div class="pop-row"><span class="price">$14.99</span><button class="add-btn" data-quick-add="big-catch">Add to order +</button></div></div>
+        </article>
+        <article class="pop-card">
+          <img src="img/photo-8601afe47e20.jpg" alt="Seafood platter with fried shrimp, calamari, fish pieces and wedges">
+          <div class="pop-body"><span class="badge">Feeds 2–3</span><h3 style="margin-top:8px">Seafood Platter</h3><p>6 oz halibut (1 pc), 7 shrimp, 7 scallops, large fries and large coleslaw. Bring help.</p>
+          <div class="pop-row"><span class="price">$39.99</span><button class="add-btn" data-quick-add="seafood-platter">Add to order +</button></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU + CART -->
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>Menu &amp; online ordering</h2><p>The menu is split into sections — swipe the headings bar sideways and tap one to jump straight there, or tap any section heading to open and close it. Tap <b>Add</b> to build your pickup order. Choose your sides, egg style and extras — pay online with card, Apple Pay or Google Pay (test mode in this demo).</p><p style="margin-top:8px">Full menu transcribed from the <a href="https://hookseyfc.wixsite.com/fishnchips/new-menu" target="_blank" rel="noopener"><b>official menu scans on the current Wix site</b></a> — 111 items. Items marked “to confirm” are ones where the scan's own labels conflict between pages.</p></div>
+      </div>
+      <div class="menu-shell">
+        <div>
+          <nav class="cat-nav" id="catTabs" aria-label="Menu sections"></nav>
+          <input class="search" id="searchInput" type="search" placeholder="Search the menu — try “halibut”, “omelette”, “poutine”…" aria-label="Search menu">
+          <div id="menuList"></div>
+        </div>
+
+        <aside class="cart-panel" id="cartPanel" aria-label="Your order">
+          <div class="cart-head"><div><h3>Your pickup order</h3><p>3050 Garden St, Whitby · Pay online, pick up at counter</p></div><button class="cart-close" id="cartClose" type="button" aria-label="Close your order">✕</button></div>
+          <div class="cart-body">
+            <div id="cartLines"></div>
+            <div id="cartExtras">
+              <div class="field"><label for="pickupTime">Pickup time</label>
+                <select id="pickupTime"></select>
+              </div>
+              <div class="field"><label>Tip (optional)</label>
+                <div class="tip-row" id="tipRow">
+                  <button type="button" class="tip" data-tip="0">No tip</button>
+                  <button type="button" class="tip" data-tip="0.10">10%</button>
+                  <button type="button" class="tip active" data-tip="0.15">15%</button>
+                  <button type="button" class="tip" data-tip="0.20">20%</button>
+                </div>
+              </div>
+              <div class="totals" id="totals"></div>
+              <div class="field"><label for="custName">Your name</label><input id="custName" autocomplete="name" placeholder="e.g. Alex Smith"></div>
+              <div class="field"><label for="custPhone">Mobile for “your order is ready” text</label><input id="custPhone" type="tel" autocomplete="tel" placeholder="905-555-0123"></div>
+              <div class="field"><label for="custNote">Note for the kitchen (optional)</label><input id="custNote" placeholder="Extra crispy, allergy info…"></div>
+              <div class="err" id="cartErr"></div>
+              <button class="btn btn-red" id="checkoutBtn" type="button" style="width:100%;margin-top:10px;padding:14px">Go to payment →</button>
+              <p style="font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0">Demo checkout — use test card 4242 4242 4242 4242, any future date &amp; CVC.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>How direct pickup works</h2></div></div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Order &amp; pay here</h3><p>No account, no app download. <b>In the live version</b> your order goes straight to the kitchen — not through a delivery marketplace taking 20–30%. In this demo, payment is simulated.</p></div>
+        <div class="step"><div class="n">2</div><h3>We fire it fresh</h3><p>Fish is battered to order, never sitting under a heat lamp. In the live version you'll get a text confirmation with your order number and ready time — in this demo the confirmation appears on screen only.</p></div>
+        <div class="step"><div class="n">3</div><h3>Grab &amp; go</h3><p>Head to 3050 Garden St, give your name at the counter, and you're out in a minute. Dine-in? Just take a seat instead.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>What Whitby says</h2><p>Illustrative reviews for this demo — live Google reviews would be wired in at launch.</p></div></div>
+      <div class="rev-grid">
+        <div class="review"><div class="stars">★★★★★</div><p>“Best halibut in Durham, hands down. Batter is light, fish is flaky, and the chips taste like actual potatoes.”</p><div class="who">— Regular since 2016 · Whitby</div></div>
+        <div class="review"><div class="stars">★★★★★</div><p>“Breakfast all day is dangerous knowledge. The Big Catch could feed two people and the coffee never stops.”</p><div class="who">— Weekend breakfast crowd · Ajax</div></div>
+        <div class="review"><div class="stars">★★★★★</div><p>“Ordered the family pack on a Friday night — ready in 20 minutes, still crispy when we got it home.”</p><div class="who">— Friday family order · Oshawa</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Visit us</h2></div></div>
+      <div class="visit">
+        <div class="visit-card">
+          <h3 style="font-size:24px;margin-bottom:10px">Hours</h3>
+          <table class="hours-table" id="hoursTable"></table>
+          <p style="font-size:13px;color:var(--muted);margin:12px 0 0">Demo hours — the current site lists no hours at all. Owner to confirm before launch (sources online disagree on closing times).</p>
+        </div>
+        <div class="visit-card">
+          <h3 style="font-size:24px;margin-bottom:10px">Find us &amp; other ways to order</h3>
+          <p style="margin:0 0 6px"><b>Hooksey's Fish &amp; Chips</b><br>3050 Garden St, Whitby, ON<br><a href="tel:+19056660992">905-666-0992</a><br><a href="mailto:Hookseyfc@gmail.com">Hookseyfc@gmail.com</a></p>
+          <div class="hero-ctas" style="margin-top:12px">
+            <a class="btn btn-navy" href="https://www.google.com/maps/search/?api=1&query=Hooksey's+Fish+and+Chips+3050+Garden+St+Whitby+ON" target="_blank" rel="noopener">Directions in Google Maps</a>
+            <a class="btn btn-outline" href="tel:+19056660992">Call the shop</a>
+          </div>
+          <p style="margin:16px 0 0;color:var(--muted);font-size:14px">Need delivery instead? Hooksey's is also on the usual apps — just know direct pickup above is better value for you <i>and</i> for the shop:</p>
+          <div class="delivery-links">
+            <a class="btn btn-outline" href="https://www.doordash.com" target="_blank" rel="noopener">DoorDash ↗</a>
+            <a class="btn btn-outline" href="https://www.ubereats.com/ca" target="_blank" rel="noopener">Uber Eats ↗</a>
+            <a class="btn btn-outline" href="https://www.skipthedishes.com" target="_blank" rel="noopener">SkipTheDishes ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between">
+    <div><b style="font-family:'DM Serif Display',serif;font-size:20px">Hooksey's Fish &amp; Chips</b><br>3050 Garden St, Whitby, ON · 905-666-0992<br>Home of the Halibut · Dine-in &amp; take-out · All-day breakfast</div>
+    <div>Demo prototype built to replace the Wix site.<br>Live version would connect Square or Stripe for real payments<br>and send orders straight to the kitchen printer.</div>
+  </div>
+</footer>
+
+<div class="mobile-cartbar" id="mobileBar"><button type="button" id="mobileBarBtn"><span id="mobileBarText">View order</span><span id="mobileBarTotal"></span></button></div>
+
+<!-- ITEM MODAL -->
+<div class="overlay" id="itemOverlay" role="dialog" aria-modal="true">
+  <div class="modal" id="itemModal"></div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="overlay" id="payOverlay" role="dialog" aria-modal="true">
+  <div class="modal" id="payModal"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ DATA ============ */
+var HOURS = [ // 0 Sun .. 6 Sat : [open, close] in 24h
+  [8,19],[8,20],[8,20],[8,20],[8,20],[8,21],[8,21]
+];
+var DAYNAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+var MENU = [
+ /* ===== FISH & SEAFOOD — Seafood Favourites (official scan pp.2 & 6) ===== */
+ {id:"halibut-chips", cat:"Fish & Seafood", name:"Halibut & Chips (6 oz)", price:21.95, desc:"The signature. Hand-battered halibut with chips. Side coleslaw +$1 on the in-store menu.", tags:["Most popular"], opts:[
+   {name:"Add extras", type:"check", choices:[{label:"Side coleslaw",add:1.00},{label:"Extra tartar (6 packs)",add:1.50}]} ]},
+ {id:"haddock-chips", cat:"Fish & Seafood", name:"Haddock & Chips (7 oz)", price:16.95, desc:"Flaky haddock in house batter with chips. Side coleslaw +$1.", tags:[], opts:[
+   {name:"Add extras", type:"check", choices:[{label:"Side coleslaw",add:1.00},{label:"Extra tartar (6 packs)",add:1.50}]} ]},
+ {id:"halibut-only", cat:"Fish & Seafood", name:"Halibut Only (6 oz)", price:18.95, desc:"Just the fish — one 6 oz battered halibut, no chips.", tags:[], opts:[]},
+ {id:"haddock-only", cat:"Fish & Seafood", name:"Haddock Only (7 oz)", price:15.50, desc:"Just the fish — one 7 oz battered haddock, no chips.", tags:[], opts:[]},
+ {id:"lunch-halibut", cat:"Fish & Seafood", name:"Lunch Halibut & Chips (3.5 oz)", price:13.99, desc:"Lunch-size 3.5 oz halibut with chips.", tags:["Lunch size"], opts:[]},
+ {id:"lunch-haddock", cat:"Fish & Seafood", name:"Lunch Haddock & Chips (4 oz)", price:9.99, desc:"Lunch-size 4 oz haddock with chips — the under-$10 lunch.", tags:["Lunch size","Under $10"], opts:[]},
+ {id:"halibut-rings", cat:"Fish & Seafood", name:"Halibut & Onion Rings", price:24.95, desc:"6 oz halibut with onion rings instead of chips.", tags:[], opts:[]},
+ {id:"haddock-rings", cat:"Fish & Seafood", name:"Haddock & Onion Rings", price:18.95, desc:"7 oz haddock with onion rings instead of chips.", tags:[], opts:[]},
+ {id:"double-halibut", cat:"Fish & Seafood", name:"Double Halibut & Chips", price:39.95, desc:"Two pieces of halibut with chips.", tags:[], opts:[]},
+ {id:"double-haddock", cat:"Fish & Seafood", name:"Double Haddock & Chips", price:29.99, desc:"Two pieces of haddock with chips.", tags:[], opts:[]},
+ {id:"halibut-garden", cat:"Fish & Seafood", name:"Halibut & Garden Salad", price:23.95, desc:"6 oz halibut with garden salad.", tags:[], opts:[]},
+ {id:"haddock-garden", cat:"Fish & Seafood", name:"Haddock & Garden Salad", price:16.99, desc:"7 oz haddock with garden salad.", tags:[], opts:[]},
+ {id:"halibut-greek", cat:"Fish & Seafood", name:"Halibut & Greek or Caesar Salad", price:24.95, desc:"6 oz halibut with your choice of Greek or Caesar salad.", tags:[], opts:[
+   {name:"Salad", type:"radio", choices:[{label:"Greek salad",add:0},{label:"Caesar salad",add:0}]} ]},
+ {id:"haddock-greek", cat:"Fish & Seafood", name:"Haddock & Greek or Caesar Salad", price:18.99, desc:"7 oz haddock with your choice of Greek or Caesar salad.", tags:[], opts:[
+   {name:"Salad", type:"radio", choices:[{label:"Greek salad",add:0},{label:"Caesar salad",add:0}]} ]},
+ {id:"halibut-poutine", cat:"Fish & Seafood", name:"Halibut & Poutine", price:24.95, desc:"6 oz halibut with poutine.", tags:[], opts:[]},
+ {id:"haddock-poutine", cat:"Fish & Seafood", name:"Haddock & Poutine", price:19.95, desc:"7 oz haddock with poutine.", tags:[], opts:[]},
+ {id:"halibut-bun", cat:"Fish & Seafood", name:"Halibut on a Bun (3.5 oz)", price:14.99, desc:"Battered halibut on a bun with lettuce & tomato.", tags:[], opts:[]},
+ {id:"haddock-bun", cat:"Fish & Seafood", name:"Haddock on a Bun (4 oz)", price:10.99, desc:"Battered haddock on a bun with lettuce & tomato.", tags:[], opts:[]},
+ {id:"grilled-salmon", cat:"Fish & Seafood", name:"Grilled Salmon", price:18.99, desc:"With rice & vegetables, in lemon butter sauce — or Cajun or black pepper seasoning.", tags:[], opts:[
+   {name:"Style", type:"radio", choices:[{label:"Lemon butter sauce",add:0},{label:"Cajun",add:0},{label:"Black pepper",add:0}]} ]},
+ {id:"grilled-haddock-chips", cat:"Fish & Seafood", name:"Grilled Haddock & Chips", price:17.99, desc:"Grilled (not battered) haddock with chips.", tags:["Lighter option"], opts:[]},
+ {id:"cajun-haddock", cat:"Fish & Seafood", name:"Breaded Cajun Haddock", price:17.99, desc:"Cajun-breaded haddock with rice or fries.", tags:[], opts:[
+   {name:"Side", type:"radio", choices:[{label:"Rice",add:0},{label:"Fries",add:0}]} ]},
+ {id:"cajun-halibut", cat:"Fish & Seafood", name:"Breaded Cajun Halibut", price:22.99, desc:"Cajun-breaded halibut with rice or fries.", tags:[], opts:[
+   {name:"Side", type:"radio", choices:[{label:"Rice",add:0},{label:"Fries",add:0}]} ]},
+ {id:"grilled-halibut-only", cat:"Fish & Seafood", name:"Grilled Halibut Only", price:20.99, desc:"Grilled halibut piece on its own.", tags:["Lighter option"], opts:[]},
+ {id:"shrimp-fries", cat:"Fish & Seafood", name:"Shrimp with Fries (10 pc)", price:19.99, desc:"10 shrimp with fries. Add a salad for $2.", tags:[], opts:[
+   {name:"Add extras", type:"check", choices:[{label:"Add salad",add:2.00}]} ]},
+ {id:"scallops-fries", cat:"Fish & Seafood", name:"Scallops with Fries (10 pc)", price:16.95, desc:"10 scallops with fries. Add a salad for $2.", tags:[], opts:[
+   {name:"Add extras", type:"check", choices:[{label:"Add salad",add:2.00}]} ]},
+ {id:"seafood-platter", cat:"Fish & Seafood", name:"Seafood Platter", price:39.99, desc:"6 oz halibut (1 pc), 7 shrimp, 7 scallops, large fries and large coleslaw.", tags:["Feeds 2–3"], opts:[]},
+ {id:"seafood-platter-lunch", cat:"Fish & Seafood", name:"Seafood Platter (Lunch)", price:29.99, desc:"Lunch size: 3.5 oz halibut (1 pc), shrimp, scallops, small fries and small coleslaw.", tags:["Lunch size"], opts:[]},
+ {id:"fish3-halibut", cat:"Fish & Seafood", name:"Halibut & Chips — 3 Pieces", price:56.99, desc:"Listed on the scanned menu as “Fish-2 Chips” alongside the 1- and 2-piece prices — interpreted as 3 pieces total.", tags:["⚠ Piece count to confirm"], opts:[]},
+ {id:"fish3-haddock", cat:"Fish & Seafood", name:"Haddock & Chips — 3 Pieces", price:42.99, desc:"Listed on the scanned menu as “Fish-2 Chips” — interpreted as 3 pieces total.", tags:["⚠ Piece count to confirm"], opts:[]},
+ {id:"fish4-halibut", cat:"Fish & Seafood", name:"Halibut & Chips — 4 Pieces", price:71.99, desc:"Listed on the scanned menu as “Fish-3 Chips” — interpreted as 4 pieces total.", tags:["⚠ Piece count to confirm"], opts:[]},
+ {id:"fish4-haddock", cat:"Fish & Seafood", name:"Haddock & Chips — 4 Pieces", price:53.99, desc:"Listed on the scanned menu as “Fish-3 Chips” — interpreted as 4 pieces total.", tags:["⚠ Piece count to confirm"], opts:[]},
+ {id:"fish5-halibut", cat:"Fish & Seafood", name:"Halibut & Chips — 5 Pieces", price:85.99, desc:"Listed on the scanned menu as “Fish-4 Chips” — interpreted as 5 pieces total.", tags:["⚠ Piece count to confirm"], opts:[]},
+ {id:"fish5-haddock", cat:"Fish & Seafood", name:"Haddock & Chips — 5 Pieces", price:63.99, desc:"Listed on the scanned menu as “Fish-4 Chips” — interpreted as 5 pieces total.", tags:["⚠ Piece count to confirm"], opts:[]},
+
+ /* ===== PARTY & FAMILY (official scan p.5) ===== */
+ {id:"haddock-pack1", cat:"Party & Family Packs", name:"Haddock Lunch Party Pack 1 (4 oz)", price:23.99, desc:"2 fish, large fries, small coleslaw and small gravy.", tags:["Lunch packs"], opts:[]},
+ {id:"haddock-party2", cat:"Party & Family Packs", name:"Haddock Party for 2 (4 oz)", price:48.99, desc:"4 pc fish and large fries (small gravy, small coleslaw).", tags:["Lunch packs"], opts:[]},
+ {id:"haddock-party3", cat:"Party & Family Packs", name:"Haddock Party for 3 (4 oz)", price:68.99, desc:"6 pc fish and large fries (small onion rings, small gravy, small coleslaw).", tags:["Lunch packs"], opts:[]},
+ {id:"haddock-party4", cat:"Party & Family Packs", name:"Haddock Party for 4 (4 oz)", price:88.99, desc:"8 pc fish, 1 family fries (small onion rings, small garden salad, small gravy, small coleslaw).", tags:["Lunch packs"], opts:[]},
+ {id:"haddock-bigparty", cat:"Party & Family Packs", name:"Haddock Big Party Pack (4 oz)", price:114.99, desc:"10 pc fish, 2 family fries, large onion rings, large garden salad, large gravy, large coleslaw, 1 pc coconut pie.", tags:["Lunch packs"], opts:[]},
+ {id:"halibut-pack1", cat:"Party & Family Packs", name:"Halibut Lunch Party Pack 1 (3.5 oz)", price:27.99, desc:"2 fish, large fries, small coleslaw and small gravy.", tags:["Lunch packs"], opts:[]},
+ {id:"halibut-pack2", cat:"Party & Family Packs", name:"Halibut Party Pack 2 (3.5 oz)", price:55.99, desc:"4 pc fish and large fries (small gravy, small coleslaw).", tags:["Lunch packs"], opts:[]},
+ {id:"halibut-pack3", cat:"Party & Family Packs", name:"Halibut Party Pack 3 (3.5 oz)", price:75.99, desc:"6 pc fish and large fries (small onion rings, small gravy, small coleslaw).", tags:["Lunch packs"], opts:[]},
+ {id:"halibut-pack4", cat:"Party & Family Packs", name:"Halibut Party Pack 4 (3.5 oz)", price:95.99, desc:"8 pc fish, 1 large and 1 small fries (small onion rings, small garden salad, small gravy, small coleslaw).", tags:["Lunch packs"], opts:[]},
+ {id:"halibut-bigparty", cat:"Party & Family Packs", name:"Halibut Big Party Pack (3.5 oz)", price:121.99, desc:"10 pc fish, family fries, large onion rings, large garden salad, large gravy, large coleslaw, 1 pc coconut pie.", tags:["Lunch packs"], opts:[]},
+ {id:"family-halibut", cat:"Party & Family Packs", name:"Family Pack — Halibut (6 oz)", price:96.95, desc:"4 fish, 1 family fries, 1 pc coconut pie, large onion rings, large garden salad, large gravy, large coleslaw.", tags:["Feeds 4"], opts:[]},
+ {id:"family-haddock", cat:"Party & Family Packs", name:"Family Pack — Haddock (7 oz)", price:82.95, desc:"4 fish, 1 family fries, 1 pc coconut pie, large onion rings, large garden salad, large gravy, large coleslaw.", tags:["Feeds 4"], opts:[]},
+
+ /* ===== BREAKFAST (official scan p.4) ===== */
+ {id:"light-breakfast", cat:"All-Day Breakfast", name:"Light Breakfast", price:6.99, desc:"2 eggs, choice of meat (2 pcs bacon or sausage). Ham, turkey bacon or peameal +$2. With 2 toast & home fries.", tags:["All day"], opts:[
+   {name:"Eggs", type:"radio", choices:[{label:"Over easy",add:0},{label:"Scrambled",add:0},{label:"Sunny side up",add:0},{label:"Poached",add:0}]},
+   {name:"Meat", type:"radio", choices:[{label:"Bacon (2 pc)",add:0},{label:"Sausage (2 pc)",add:0},{label:"Ham",add:2.00},{label:"Turkey bacon",add:2.00},{label:"Peameal bacon",add:2.00}]},
+   {name:"Add extras", type:"check", choices:[{label:"Gluten-free toast",add:1.50}]} ]},
+ {id:"breakfast-3egg", cat:"All-Day Breakfast", name:"Hooksey's Breakfast (3 Eggs)", price:11.99, desc:"3 eggs, choice of meat (4 pcs bacon or sausage; ham, turkey bacon or peameal 2 pc only). With 2 toast & home fries.", tags:["All day"], opts:[
+   {name:"Eggs", type:"radio", choices:[{label:"Over easy",add:0},{label:"Scrambled",add:0},{label:"Sunny side up",add:0},{label:"Poached",add:0}]},
+   {name:"Meat", type:"radio", choices:[{label:"Bacon (4 pc)",add:0},{label:"Sausage (4 pc)",add:0},{label:"Ham (2 pc)",add:0},{label:"Turkey bacon (2 pc)",add:0},{label:"Peameal (2 pc)",add:0}]},
+   {name:"Add extras", type:"check", choices:[{label:"Gluten-free toast",add:1.50}]} ]},
+ {id:"three-eggs-toast", cat:"All-Day Breakfast", name:"3 Eggs, Toast & Home Fries", price:7.50, desc:"3 eggs with toast and home fries — no meat.", tags:["All day"], opts:[
+   {name:"Eggs", type:"radio", choices:[{label:"Over easy",add:0},{label:"Scrambled",add:0},{label:"Sunny side up",add:0}]} ]},
+ {id:"grand-slam", cat:"All-Day Breakfast", name:"Grand Slam Breakfast", price:14.50, desc:"3 eggs, choice of meat (4 pcs bacon or sausage; ham, turkey bacon or peameal 2 pc only), with 2 pancakes.", tags:["All day"], opts:[
+   {name:"Eggs", type:"radio", choices:[{label:"Over easy",add:0},{label:"Scrambled",add:0},{label:"Sunny side up",add:0}]},
+   {name:"Meat", type:"radio", choices:[{label:"Bacon (4 pc)",add:0},{label:"Sausage (4 pc)",add:0},{label:"Ham (2 pc)",add:0},{label:"Peameal (2 pc)",add:0}]} ]},
+ {id:"big-catch", cat:"All-Day Breakfast", name:"Big Catch Breakfast", price:14.99, desc:"4 eggs, 3 pcs bacon, 3 pcs sausages, 1 pc ham. With toast & home fries.", tags:["All day","The big one"], opts:[
+   {name:"Eggs", type:"radio", choices:[{label:"Over easy",add:0},{label:"Scrambled",add:0},{label:"Sunny side up",add:0},{label:"Poached",add:0}]},
+   {name:"Add extras", type:"check", choices:[{label:"Gluten-free toast",add:1.50}]} ]},
+ {id:"omelette-bacon-cheddar", cat:"All-Day Breakfast", name:"Bacon & Cheddar Omelette", price:12.99, desc:"3 pc bacon and cheese. Home fries or onion-grilled home fries, with toast.", tags:["Omelettes"], opts:[]},
+ {id:"omelette-spinach-feta", cat:"All-Day Breakfast", name:"Spinach Feta Omelette", price:12.99, desc:"With feta cheese and onion. Home fries & toast included.", tags:["Omelettes"], opts:[]},
+ {id:"omelette-western", cat:"All-Day Breakfast", name:"Western Omelette", price:12.99, desc:"Ham, green pepper and onion. Home fries & toast included.", tags:["Omelettes"], opts:[]},
+ {id:"omelette-vegetable", cat:"All-Day Breakfast", name:"Vegetable Omelette", price:12.99, desc:"Tomato, onion, Swiss cheese, green pepper, mushroom. Home fries & toast included.", tags:["Omelettes","Vegetarian"], opts:[]},
+ {id:"omelette-greek", cat:"All-Day Breakfast", name:"Greek Omelette", price:12.99, desc:"Onion, green pepper, tomato, feta cheese and olives. Home fries & toast included.", tags:["Omelettes"], opts:[]},
+ {id:"benedict-classic", cat:"All-Day Breakfast", name:"Eggs Benedict", price:13.50, desc:"2 eggs and peameal bacon.", tags:["Benedicts"], opts:[]},
+ {id:"benedict-spinach", cat:"All-Day Breakfast", name:"Spinach Egg Benedict", price:13.50, desc:"2 eggs, Swiss cheese and fried onion.", tags:["Benedicts"], opts:[]},
+ {id:"benedict-ham", cat:"All-Day Breakfast", name:"Ham Benedict", price:13.50, desc:"2 eggs and 2 pc ham.", tags:["Benedicts"], opts:[]},
+ {id:"benedict-poutine", cat:"All-Day Breakfast", name:"Egg Benedict Poutine", price:14.99, desc:"2 eggs, chopped ham, onions, peppers, cheese and grilled home fries.", tags:["Benedicts"], opts:[]},
+ {id:"grilled-cheese", cat:"All-Day Breakfast", name:"Grilled Cheese (3 Slices)", price:9.50, desc:"Early Bird sandwich with home fries or onion-grilled home fries. Add meat +$2.", tags:["Early Bird sandwiches"], opts:[
+   {name:"Add extras", type:"check", choices:[{label:"Add meat",add:2.00}]} ]},
+ {id:"egg-ham-cheese", cat:"All-Day Breakfast", name:"Egg, Ham & Cheese", price:6.50, desc:"On an English muffin, with home fries.", tags:["Early Bird sandwiches"], opts:[]},
+ {id:"full-of-it", cat:"All-Day Breakfast", name:"Full of It", price:9.50, desc:"BLT with egg & cheese, with home fries.", tags:["Early Bird sandwiches"], opts:[]},
+ {id:"toasted-western-sand", cat:"All-Day Breakfast", name:"Toasted Western Sandwich", price:9.50, desc:"With home fries or onion-grilled home fries.", tags:["Early Bird sandwiches"], opts:[]},
+ {id:"fried-egg-sand", cat:"All-Day Breakfast", name:"Fried Egg Sandwich", price:6.50, desc:"With home fries.", tags:["Early Bird sandwiches"], opts:[]},
+ {id:"toasted-bacon-sand", cat:"All-Day Breakfast", name:"Toasted Bacon Sandwich", price:6.50, desc:"With home fries.", tags:["Early Bird sandwiches"], opts:[]},
+ {id:"egg-salad-sand", cat:"All-Day Breakfast", name:"Egg Salad Sandwich", price:7.50, desc:"Not toasted. With home fries.", tags:["Early Bird sandwiches"], opts:[]},
+ {id:"waffle", cat:"All-Day Breakfast", name:"Waffle", price:6.99, desc:"Golden waffle with butter & syrup.", tags:["Pancakes & waffles"], opts:[]},
+ {id:"pancakes-3", cat:"All-Day Breakfast", name:"Pancakes (3 pcs)", price:7.99, desc:"Stack of three. Blueberry or chocolate chip +$2.", tags:["Pancakes & waffles"], opts:[
+   {name:"Style", type:"radio", choices:[{label:"Plain",add:0},{label:"Blueberry",add:2.00},{label:"Chocolate chip",add:2.00}]} ]},
+ {id:"french-toast-3", cat:"All-Day Breakfast", name:"French Toast (3 pcs)", price:8.99, desc:"Add meat for +$2.50.", tags:["Pancakes & waffles"], opts:[
+   {name:"Add extras", type:"check", choices:[{label:"Add meat",add:2.50}]} ]},
+
+ /* ===== BURGERS, WRAPS & SANDWICHES (official scan p.3) ===== */
+ {id:"classic-burger", cat:"Burgers, Wraps & Sandwiches", name:"Classic Burger", price:9.25, desc:"Homemade burger, with fries.", tags:["With fries"], opts:[
+   {name:"Add extras", type:"check", choices:[{label:"Cheese",add:1.25}]} ]},
+ {id:"cheese-burger", cat:"Burgers, Wraps & Sandwiches", name:"Cheese Burger", price:10.50, desc:"Homemade burger with cheese, with fries.", tags:["With fries"], opts:[]},
+ {id:"banquet-burger", cat:"Burgers, Wraps & Sandwiches", name:"Banquet Burger", price:11.50, desc:"Bacon & cheese, with fries.", tags:["With fries"], opts:[]},
+ {id:"hot-hamburger", cat:"Burgers, Wraps & Sandwiches", name:"Hot Hamburger", price:11.99, desc:"With fried onions, with fries.", tags:["With fries"], opts:[]},
+ {id:"lumberjack-burger", cat:"Burgers, Wraps & Sandwiches", name:"Lumber Jack Burger", price:12.50, desc:"Cream cheese, fried onion and bacon, with fries.", tags:["With fries"], opts:[]},
+ {id:"mushroom-swiss-burger", cat:"Burgers, Wraps & Sandwiches", name:"Mushroom Swiss Burger", price:12.50, desc:"Mushroom and Swiss cheese, with fries.", tags:["With fries"], opts:[]},
+ {id:"philly-burger", cat:"Burgers, Wraps & Sandwiches", name:"Philly Cheese Steak Burger", price:12.50, desc:"Steak, cheese and fried onions, with fries.", tags:["With fries"], opts:[]},
+ {id:"clubhouse", cat:"Burgers, Wraps & Sandwiches", name:"Clubhouse Sandwich", price:14.95, desc:"The diner classic, served with fries.", tags:["With fries"], opts:[]},
+ {id:"toasted-blt", cat:"Burgers, Wraps & Sandwiches", name:"Toasted BLT", price:8.99, desc:"Served with fries.", tags:["With fries"], opts:[]},
+ {id:"peameal-bun", cat:"Burgers, Wraps & Sandwiches", name:"Peameal on a Bun", price:8.99, desc:"2 pc peameal bacon, lettuce, tomato, mayo. With fries.", tags:["With fries"], opts:[]},
+ {id:"greek-pita", cat:"Burgers, Wraps & Sandwiches", name:"Greek Pita Wrap", price:11.25, desc:"Chicken, tzatziki, lettuce, tomato, onion, cucumber, feta cheese. With fries.", tags:["With fries"], opts:[]},
+ {id:"hot-roast-beef", cat:"Burgers, Wraps & Sandwiches", name:"Hot Roast Beef", price:14.99, desc:"Fried onion, side vegetables. With fries.", tags:["With fries"], opts:[]},
+ {id:"chicken-sandwich", cat:"Burgers, Wraps & Sandwiches", name:"Chicken Sandwich", price:8.99, desc:"Crispy patty, lettuce, mayo — with spicy Buffalo butter, BBQ or honey garlic. With fries.", tags:["With fries"], opts:[
+   {name:"Sauce", type:"radio", choices:[{label:"Spicy Buffalo butter",add:0},{label:"BBQ",add:0},{label:"Honey garlic",add:0}]} ]},
+ {id:"philly-steak-sand", cat:"Burgers, Wraps & Sandwiches", name:"Philly Steak Sandwich", price:12.50, desc:"Pepper, onion, mushrooms and mixed cheese. With fries.", tags:["With fries"], opts:[]},
+ {id:"chicken-fingers", cat:"Burgers, Wraps & Sandwiches", name:"Chicken Fingers (5 pc)", price:14.95, desc:"With fries and plum sauce.", tags:["Chicken"], opts:[]},
+ {id:"chicken-souvlaki", cat:"Burgers, Wraps & Sandwiches", name:"Chicken Souvlaki Dinner", price:16.99, desc:"Greek salad & rice with potato. (Official in-store price — delivery apps charge more.)", tags:["Chicken"], opts:[]},
+ {id:"chicken-souvlaki-lunch", cat:"Burgers, Wraps & Sandwiches", name:"Chicken Souvlaki (Lunch Portion)", price:12.99, desc:"Lunch portion of the souvlaki dinner: Greek salad & rice with potato.", tags:["Chicken","Lunch size"], opts:[]},
+ {id:"chicken-alfredo", cat:"Burgers, Wraps & Sandwiches", name:"Chicken Alfredo Pasta", price:14.99, desc:"Garlic, onion, mushroom, with garlic toast.", tags:["Pasta"], opts:[]},
+
+ /* ===== SALADS, SIDES & APPS (official scan p.1 + sides p.2) ===== */
+ {id:"garden-salad", cat:"Salads, Sides & Apps", name:"Garden Salad", price:9.75, desc:"Regular $9.75 · Small $8.25.", tags:["Salads"], opts:[
+   {name:"Size", type:"radio", choices:[{label:"Regular",add:0},{label:"Small",add:-1.50}]} ]},
+ {id:"greek-salad", cat:"Salads, Sides & Apps", name:"Greek Salad", price:10.70, desc:"Regular $10.70 · Small $9.25.", tags:["Salads"], opts:[
+   {name:"Size", type:"radio", choices:[{label:"Regular",add:0},{label:"Small",add:-1.45}]} ]},
+ {id:"caesar-salad", cat:"Salads, Sides & Apps", name:"Caesar Salad", price:10.50, desc:"Regular $10.50 · Small $9.25.", tags:["Salads"], opts:[
+   {name:"Size", type:"radio", choices:[{label:"Regular",add:0},{label:"Small",add:-1.25}]} ]},
+ {id:"coleslaw-side", cat:"Salads, Sides & Apps", name:"Coleslaw", price:5.99, desc:"Large 400 ml cup $5.99 · Small 300 ml cup $3.99.", tags:["Salads"], opts:[
+   {name:"Size", type:"radio", choices:[{label:"Large (400 ml)",add:0},{label:"Small (300 ml)",add:-2.00}]} ]},
+ {id:"soup-day", cat:"Salads, Sides & Apps", name:"Soup of the Day", price:4.99, desc:"Ask what's on today.", tags:["Appetizers"], opts:[]},
+ {id:"fries-app", cat:"Salads, Sides & Apps", name:"French Fries", price:7.25, desc:"Large $7.25 · Small $5.25.", tags:["Appetizers"], opts:[
+   {name:"Size", type:"radio", choices:[{label:"Large",add:0},{label:"Small",add:-2.00}]} ]},
+ {id:"onion-rings-app", cat:"Salads, Sides & Apps", name:"Onion Rings", price:9.99, desc:"Large $9.99 · Small $6.99 · Side $4.50.", tags:["Appetizers"], opts:[
+   {name:"Size", type:"radio", choices:[{label:"Large",add:0},{label:"Small",add:-3.00},{label:"Side",add:-5.49}]} ]},
+ {id:"mozz-sticks", cat:"Salads, Sides & Apps", name:"Cheesy Mozzarella Sticks (8 pc)", price:9.99, desc:"With sweet chilli sauce.", tags:["Appetizers"], opts:[]},
+ {id:"poutine-app", cat:"Salads, Sides & Apps", name:"Poutine", price:7.50, desc:"Small $7.50 · Side $4.99.", tags:["Appetizers"], opts:[
+   {name:"Size", type:"radio", choices:[{label:"Small",add:0},{label:"Side",add:-2.51}]} ]},
+ {id:"gravy-side", cat:"Salads, Sides & Apps", name:"Gravy", price:1.99, desc:"Side 200 ml $1.99 · Small 300 ml $3.99 · Large 400 ml $5.99.", tags:["Sides"], opts:[
+   {name:"Size", type:"radio", choices:[{label:"Side (200 ml)",add:0},{label:"Small (300 ml)",add:2.00},{label:"Large (400 ml)",add:4.00}]} ]},
+ {id:"side-meat", cat:"Salads, Sides & Apps", name:"Side Sausage or Bacon (5 pc)", price:5.99, desc:"Breakfast side, 5 pieces.", tags:["Sides"], opts:[
+   {name:"Choose", type:"radio", choices:[{label:"Sausage",add:0},{label:"Bacon",add:0}]} ]},
+ {id:"side-peameal", cat:"Salads, Sides & Apps", name:"Side Peameal, Ham or Turkey Bacon", price:5.99, desc:"Peameal or ham 3 pc, turkey bacon 4 pc.", tags:["Sides"], opts:[
+   {name:"Choose", type:"radio", choices:[{label:"Peameal (3 pc)",add:0},{label:"Ham (3 pc)",add:0},{label:"Turkey bacon (4 pc)",add:0}]} ]},
+ {id:"side-chicken", cat:"Salads, Sides & Apps", name:"Side Chicken (Sliced)", price:5.99, desc:"Sliced chicken side.", tags:["Sides"], opts:[]},
+
+ /* ===== DESSERTS, DRINKS & KIDS (official scans pp.2–3) ===== */
+ {id:"coconut-pie", cat:"Desserts, Drinks & Kids", name:"Coconut Pie", price:5.99, desc:"A slice of the shop's coconut pie.", tags:["Desserts"], opts:[]},
+ {id:"apple-pie", cat:"Desserts, Drinks & Kids", name:"Apple Pie", price:4.99, desc:"A slice of apple pie.", tags:["Desserts"], opts:[]},
+ {id:"coffee-tea", cat:"Desserts, Drinks & Kids", name:"Coffee or Tea", price:2.99, desc:"Official menu price.", tags:["Beverages"], opts:[
+   {name:"Choose", type:"radio", choices:[{label:"Coffee",add:0},{label:"Tea",add:0}]} ]},
+ {id:"green-tea", cat:"Desserts, Drinks & Kids", name:"Green Tea or Mint Tea", price:2.99, desc:"", tags:["Beverages"], opts:[
+   {name:"Choose", type:"radio", choices:[{label:"Green tea",add:0},{label:"Mint tea",add:0}]} ]},
+ {id:"choc-milk", cat:"Desserts, Drinks & Kids", name:"Chocolate Milk (Large)", price:3.50, desc:"", tags:["Beverages"], opts:[]},
+ {id:"pop", cat:"Desserts, Drinks & Kids", name:"Pop (Can)", price:2.05, desc:"Coke, Sprite or Fanta.", tags:["Beverages"], opts:[
+   {name:"Choose", type:"radio", choices:[{label:"Coke",add:0},{label:"Sprite",add:0},{label:"Fanta Orange",add:0}]} ]},
+ {id:"water", cat:"Desserts, Drinks & Kids", name:"Water", price:2.25, desc:"Bottled water.", tags:["Beverages"], opts:[]},
+ {id:"juice", cat:"Desserts, Drinks & Kids", name:"Juice", price:2.99, desc:"", tags:["Beverages"], opts:[]},
+ {id:"fuze", cat:"Desserts, Drinks & Kids", name:"Fuze Iced Tea", price:2.75, desc:"", tags:["Beverages"], opts:[]},
+ {id:"kids-nuggets", cat:"Desserts, Drinks & Kids", name:"Kids Chicken Nuggets", price:7.99, desc:"7 pc chicken fingers with plum sauce (kids menu).", tags:["Kids menu"], opts:[]},
+ {id:"kids-pancakes", cat:"Desserts, Drinks & Kids", name:"Kids Pancakes (2 pc)", price:5.99, desc:"Kids menu.", tags:["Kids menu"], opts:[]}
+];
+var CATS = ["All","Fish & Seafood","All-Day Breakfast","Burgers, Wraps & Sandwiches","Salads, Sides & Apps","Party & Family Packs","Desserts, Drinks & Kids"];
+
+
+/* ============ STATE ============ */
+var cart = []; // {key,itemId,name,unit, qty, optsLabel}
+var tipRate = 0.15;
+var activeCat = "Fish & Seafood";
+var openCats = { "Fish & Seafood": true }; // sections start collapsed except the first; taps + search expand them
+var byId = {}; MENU.forEach(function(m){ byId[m.id]=m; });
+function money(n){ return "$"+n.toFixed(2); }
+
+function toast(msg){
+  var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); },2400);
+}
+
+/* ============ HOURS / OPEN STATUS ============ */
+function torontoNow(){
+  try{ return new Date(new Date().toLocaleString('en-US',{timeZone:'America/Toronto'})); }catch(e){ return new Date(); }
+}
+function fmtHour(h){ if(h===12) return "12 PM"; if(h<12) return h+" AM"; return (h-12)+" PM"; }
+function renderHours(){
+  var now=torontoNow(), day=now.getDay(), tbl=document.getElementById('hoursTable'), html="";
+  for(var i=1;i<=7;i++){ var d=i%7, h=HOURS[d];
+    html+='<tr class="'+(d===day?'today':'')+'"><td>'+DAYNAMES[d]+(d===day?' · today':'')+'</td><td>'+fmtHour(h[0])+' – '+fmtHour(h[1])+'</td></tr>';
+  }
+  tbl.innerHTML=html;
+  var today=HOURS[day];
+  document.getElementById('todayHours').textContent = fmtHour(today[0])+" – "+fmtHour(today[1]);
+  var hr=now.getHours()+now.getMinutes()/60, open = hr>=today[0] && hr<today[1];
+  var dot=document.getElementById('openDot'), txt=document.getElementById('openText');
+  if(open){ dot.classList.remove('closed'); txt.textContent="Open now · closes "+fmtHour(today[1]); }
+  else{ dot.classList.add('closed'); txt.textContent="Closed · opens "+fmtHour(today[0]); document.getElementById('todayNote').textContent="Online ordering re-opens at "+fmtHour(today[0]); }
+  // pickup times
+  var sel=document.getElementById('pickupTime'); var opts='<option value="ASAP">ASAP — about 20 min</option>';
+  var base=new Date(now); base.setMinutes(base.getMinutes()+35);
+  for(var k=0;k<6;k++){ var t=new Date(base.getTime()+k*15*60000);
+    var label=t.toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'});
+    opts+='<option value="'+label+'">Today at '+label+'</option>'; }
+  sel.innerHTML=opts;
+}
+
+/* ============ MENU RENDER ============ */
+function catSlug(c){ return c.toLowerCase().replace(/[^a-z0-9]+/g,"-"); }
+function renderTabs(){
+  var el=document.getElementById('catTabs'); el.innerHTML="";
+  CATS.slice(1).forEach(function(c){
+    var b=document.createElement('button'); b.type="button"; b.className="cat-tab"+(c===activeCat?" active":""); b.textContent=c; b.setAttribute('data-cat',c);
+    b.onclick=function(){
+      openCats[c]=true; renderMenu(); setActiveChip(c,true);
+      var sec=document.getElementById('cat-'+catSlug(c));
+      if(sec){ spyLock=true; sec.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(function(){ spyLock=false; },800); }
+    };
+    el.appendChild(b);
+  });
+}
+function setActiveChip(c,center){
+  activeCat=c;
+  var nav=document.getElementById('catTabs'), chip=null;
+  nav.querySelectorAll('.cat-tab').forEach(function(b){ var on=b.getAttribute('data-cat')===c; b.classList.toggle('active',on); if(on) chip=b; });
+  if(chip && center!==false){ nav.scrollTo({left:chip.offsetLeft-nav.clientWidth/2+chip.offsetWidth/2,behavior:'smooth'}); }
+}
+var spyLock=false, spyTick=false;
+window.addEventListener('scroll',function(){
+  if(spyLock || spyTick) return; spyTick=true;
+  requestAnimationFrame(function(){
+    spyTick=false;
+    var current=null;
+    document.querySelectorAll('.menu-cat').forEach(function(sec){ if(sec.getBoundingClientRect().top<=150) current=sec.getAttribute('data-cat'); });
+    if(current && current!==activeCat) setActiveChip(current);
+  });
+},{passive:true});
+function itemHTML(m){
+  var tags=m.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join("");
+  return '<article class="item"><div class="item-main"><h3>'+m.name+'</h3><p>'+m.desc+'</p>'+(tags?'<div class="tags">'+tags+'</div>':'')+'</div>'
+    +'<div style="text-align:right"><div class="price">'+money(m.price)+'</div><button class="add-btn" style="margin-top:8px" data-add="'+m.id+'">Add +</button></div></article>';
+}
+function renderMenu(){
+  var q=(document.getElementById('searchInput').value||"").toLowerCase().trim();
+  var list=document.getElementById('menuList'); var html="";
+  if(q){ MENU.forEach(function(m){ if((m.name+" "+m.desc+" "+m.cat).toLowerCase().indexOf(q)!==-1) openCats[m.cat]=true; }); }
+  CATS.slice(1).forEach(function(c){
+    var items=MENU.filter(function(m){ return m.cat===c && (!q || (m.name+" "+m.desc+" "+m.cat).toLowerCase().indexOf(q)!==-1); });
+    if(!items.length) return;
+    var open=!!openCats[c];
+    html+='<div class="menu-cat'+(open?' open':'')+'" id="cat-'+catSlug(c)+'" data-cat="'+c+'">'
+      +'<button type="button" class="cat-head" data-cat="'+c+'" aria-expanded="'+open+'">'
+      +'<span class="cat-head-name">'+c+'</span><span class="cat-count">'+(q? items.length+' match'+(items.length===1?'':'es') : items.length+' item'+(items.length===1?'':'s'))+'</span><span class="cat-chev" aria-hidden="true">▾</span></button>'
+      +'<div class="cat-body"><div class="cat-body-in"><div class="menu-list">'
+      + items.map(itemHTML).join("")
+      +'</div></div></div></div>';
+  });
+  list.innerHTML = html || '<div class="empty">Nothing matches that search. Try “halibut”, “omelette” or “poutine”.</div>';
+  list.querySelectorAll('[data-add]').forEach(function(b){ b.onclick=function(){ openItem(b.getAttribute('data-add')); }; });
+  list.querySelectorAll('.cat-head').forEach(function(h){
+    h.onclick=function(){
+      var c=h.getAttribute('data-cat'), sec=h.parentElement, open=sec.classList.toggle('open');
+      h.setAttribute('aria-expanded',open); openCats[c]=open; setActiveChip(c,false);
+    };
+  });
+}
+
+/* ============ ITEM MODAL ============ */
+var modalItem=null, modalQty=1;
+function openItem(id){
+  var m=byId[id]; modalItem=m; modalQty=1;
+  var el=document.getElementById('itemModal');
+  var html='<div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><h3>'+m.name+'</h3><p style="color:var(--muted);margin:6px 0 0">'+m.desc+'</p></div><button class="btn btn-outline" type="button" id="mClose" style="padding:7px 13px">✕</button></div>';
+  m.opts.forEach(function(g,gi){
+    html+='<div class="opt-group"><h4>'+g.name+(g.type==="radio"?" · pick one":" · optional")+'</h4>';
+    g.choices.forEach(function(c,ci){
+      var checked = g.type==="radio" && ci===0 ? " checked" : "";
+      html+='<label class="opt"><input type="'+(g.type==="radio"?"radio":"checkbox")+'" name="og'+gi+'" value="'+ci+'"'+checked+'> '+c.label+(c.add?'<span class="extra">'+(c.add>0?'+':'−')+money(Math.abs(c.add))+'</span>':'')+'</label>';
+    });
+    html+='</div>';
+  });
+  html+='<div class="field"><label for="mNote">Special instructions</label><input id="mNote" placeholder="Extra crispy, no onion…"></div>';
+  html+='<div class="opt-group"><h4>Quantity</h4><div class="qty" style="margin:0"><button type="button" id="mMinus">−</button><span id="mQty">1</span><button type="button" id="mPlus">+</button></div></div>';
+  html+='<div class="modal-actions"><button class="btn btn-gold" type="button" id="mAdd">Add to order · <span id="mTotal">'+money(m.price)+'</span></button></div>';
+  el.innerHTML=html;
+  document.getElementById('itemOverlay').classList.add('open');
+  function recalc(){
+    var total=m.price;
+    m.opts.forEach(function(g,gi){
+      el.querySelectorAll('input[name="og'+gi+'"]:checked').forEach(function(inp){ total+=g.choices[parseInt(inp.value,10)].add; });
+    });
+    document.getElementById('mQty').textContent=modalQty;
+    document.getElementById('mTotal').textContent=money(total*modalQty);
+    return total;
+  }
+  el.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(function(i){ i.onchange=recalc; });
+  document.getElementById('mMinus').onclick=function(){ if(modalQty>1){modalQty--; recalc();} };
+  document.getElementById('mPlus').onclick=function(){ modalQty++; recalc(); };
+  document.getElementById('mClose').onclick=closeItem;
+  document.getElementById('mAdd').onclick=function(){
+    var labels=[];
+    m.opts.forEach(function(g,gi){
+      el.querySelectorAll('input[name="og'+gi+'"]:checked').forEach(function(inp){ var c=g.choices[parseInt(inp.value,10)]; if(!(g.type==="radio"&&c.add===0&&gi===0&&false)) labels.push(c.label+(c.add?" ("+(c.add>0?"+":"−")+"$"+Math.abs(c.add).toFixed(2)+")":"")); });
+    });
+    var note=document.getElementById('mNote').value.trim(); if(note) labels.push("Note: "+note);
+    var unit=recalc()/modalQty;
+    var key=m.id+"|"+labels.join(";");
+    var found=null; cart.forEach(function(l){ if(l.key===key) found=l; });
+    if(found) found.qty+=modalQty; else cart.push({key:key,itemId:m.id,name:m.name,unit:unit,qty:modalQty,optsLabel:labels.join(" · ")});
+    closeItem(); renderCart(); toast(m.name+" added — "+money(unit*modalQty));
+  };
+}
+function closeItem(){ document.getElementById('itemOverlay').classList.remove('open'); }
+document.getElementById('itemOverlay').addEventListener('click',function(e){ if(e.target===this) closeItem(); });
+document.querySelectorAll('[data-quick-add]').forEach(function(b){
+  b.onclick=function(){ openItem(b.getAttribute('data-quick-add')); };
+});
+
+/* ============ CART ============ */
+function cartTotals(){
+  var sub=0; cart.forEach(function(l){ sub+=l.unit*l.qty; });
+  var tip=sub*tipRate, tax=(sub)*0.13;
+  return {sub:sub, tip:tip, tax:tax, total:sub+tip+tax, count:cart.reduce(function(a,l){return a+l.qty;},0)};
+}
+function renderCart(){
+  var lines=document.getElementById('cartLines');
+  var t=cartTotals();
+  document.getElementById('cartCount').style.display = t.count? "grid":"none";
+  document.getElementById('cartCount').textContent=t.count;
+  var bar=document.getElementById('mobileBar');
+  if(t.count){ bar.classList.add('show'); document.getElementById('mobileBarText').textContent="View order · "+t.count+" item"+(t.count>1?"s":""); document.getElementById('mobileBarTotal').textContent=money(t.total); }
+  else bar.classList.remove('show');
+  if(!cart.length){
+    lines.innerHTML='<div class="cart-empty">Your order is empty.<br>Add something tasty from the menu — the halibut is famous for a reason.</div>';
+    document.getElementById('cartExtras').style.display="none"; return;
+  }
+  document.getElementById('cartExtras').style.display="";
+  var html="";
+  cart.forEach(function(l,i){
+    html+='<div class="cart-line"><div class="cl-main"><div class="cl-name">'+l.name+'</div>'
+      +(l.optsLabel?'<div class="cl-opts">'+l.optsLabel+'</div>':'')
+      +'<div class="qty"><button type="button" data-dec="'+i+'">−</button><span>'+l.qty+'</span><button type="button" data-inc="'+i+'">+</button></div></div>'
+      +'<div class="cl-price">'+money(l.unit*l.qty)+'</div></div>';
+  });
+  lines.innerHTML=html;
+  lines.querySelectorAll('[data-inc]').forEach(function(b){ b.onclick=function(){ cart[+b.getAttribute('data-inc')].qty++; renderCart(); }; });
+  lines.querySelectorAll('[data-dec]').forEach(function(b){ b.onclick=function(){ var i=+b.getAttribute('data-dec'); cart[i].qty--; if(cart[i].qty<1) cart.splice(i,1); renderCart(); }; });
+  document.getElementById('totals').innerHTML=
+    '<div class="row"><span>Subtotal</span><span>'+money(t.sub)+'</span></div>'
+    +(t.tip? '<div class="row"><span>Tip ('+Math.round(tipRate*100)+'%)</span><span>'+money(t.tip)+'</span></div>':'')
+    +'<div class="row"><span>HST (13%)</span><span>'+money(t.tax)+'</span></div>'
+    +'<div class="row grand"><span>Total (CAD)</span><span>'+money(t.total)+'</span></div>';
+}
+document.getElementById('tipRow').addEventListener('click',function(e){
+  var b=e.target.closest('.tip'); if(!b) return;
+  document.querySelectorAll('.tip').forEach(function(x){x.classList.remove('active');});
+  b.classList.add('active'); tipRate=parseFloat(b.getAttribute('data-tip')); renderCart();
+});
+function openCart(){
+  var panel=document.getElementById('cartPanel');
+  var t=cartTotals();
+  if(!t.count){
+    /* Nothing ordered yet: the Order button starts an order — take them to the menu, not an empty cart. */
+    var menu=document.getElementById('menu');
+    if(menu) menu.scrollIntoView({behavior:'smooth',block:'start'});
+    toast('Your order is empty — tap Add on anything to start your order');
+    return;
+  }
+  if(window.innerWidth<=980){
+    panel.classList.add('open');
+    return;
+  }
+  /* Desktop: the cart is the sticky sidebar in the menu section. Scroll the
+     window to it (scrollIntoView on the sticky panel itself is unreliable),
+     then flash it so the click visibly lands somewhere. */
+  var y=panel.getBoundingClientRect().top + window.pageYOffset - 84;
+  window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+  panel.classList.remove('flash'); void panel.offsetWidth; panel.classList.add('flash');
+}
+document.getElementById('cartBtnTop').addEventListener('click',openCart);
+document.getElementById('mobileBarBtn').addEventListener('click',openCart);
+document.getElementById('cartClose').addEventListener('click',function(){ document.getElementById('cartPanel').classList.remove('open'); });
+document.addEventListener('click',function(e){
+  var p=document.getElementById('cartPanel');
+  if(window.innerWidth<=980 && p.classList.contains('open') && !p.contains(e.target) && !e.target.closest('#mobileBar') && !e.target.closest('#cartBtnTop')) p.classList.remove('open');
+});
+
+/* ============ CHECKOUT ============ */
+document.getElementById('checkoutBtn').onclick=function(){
+  var err=document.getElementById('cartErr');
+  var name=document.getElementById('custName').value.trim();
+  var phone=document.getElementById('custPhone').value.trim();
+  if(!cart.length){ err.textContent="Your order is empty."; return; }
+  if(name.length<2){ err.textContent="Please add your name so we can call your order."; return; }
+  if(phone.replace(/\D/g,'').length<10){ err.textContent="Please add a valid mobile number for the ready text."; return; }
+  err.textContent=""; document.getElementById('cartPanel').classList.remove('open');
+  openPayment(name,phone);
+};
+function fmtCard(v){ return v.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim(); }
+function openPayment(name,phone){
+  var t=cartTotals();
+  var pickup=document.getElementById('pickupTime').value;
+  var el=document.getElementById('payModal');
+  el.innerHTML=
+   '<div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><h3>Payment</h3><p style="color:var(--muted);margin:6px 0 0">Pickup for <b>'+name+'</b> · '+pickup+' · Total <b>'+money(t.total)+'</b> (incl. HST)</p></div><button class="btn btn-outline" type="button" id="pClose" style="padding:7px 13px">✕</button></div>'
+  +'<div class="pay-methods" id="payMethods">'
+  +'<label class="pay-method active"><input type="radio" name="pm" value="card" checked> 💳 &nbsp;Card</label>'
+  +'<label class="pay-method"><input type="radio" name="pm" value="apple"> &nbsp;Apple Pay</label>'
+  +'<label class="pay-method"><input type="radio" name="pm" value="google"> G &nbsp;Google Pay</label>'
+  +'<label class="pay-method"><input type="radio" name="pm" value="counter"> 🏪 &nbsp;Pay at counter instead</label>'
+  +'</div>'
+  +'<div id="cardFields">'
+  +'<div class="field"><label for="ccNum">Card number (test: 4242 4242 4242 4242)</label><input id="ccNum" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242"></div>'
+  +'<div class="card-grid"><div class="field"><label for="ccExp">Expiry</label><input id="ccExp" inputmode="numeric" placeholder="12 / 28"></div>'
+  +'<div class="field"><label for="ccCvc">CVC</label><input id="ccCvc" inputmode="numeric" placeholder="123"></div></div>'
+  +'<div class="field"><label for="ccName">Name on card</label><input id="ccName" autocomplete="cc-name" placeholder="'+name+'"></div>'
+  +'</div>'
+  +'<div id="walletNote" style="display:none;margin-top:14px;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:14px">In the live site this button opens your wallet sheet to confirm with Face ID / fingerprint. In this demo, tap Pay below to simulate it.</div>'
+  +'<div class="err" id="payErr"></div>'
+  +'<div class="modal-actions"><button class="btn btn-red" type="button" id="payNow">Pay '+money(t.total)+' &amp; place order</button></div>'
+  +'<p style="font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0">🔒 Demo only — no real charge. Live version: Square (2.8% + 30¢ online) or Stripe Checkout.</p>';
+  document.getElementById('payOverlay').classList.add('open');
+  var cc=document.getElementById('ccNum');
+  cc.addEventListener('input',function(){ cc.value=fmtCard(cc.value); });
+  var exp=document.getElementById('ccExp');
+  exp.addEventListener('input',function(){ var v=exp.value.replace(/\D/g,'').slice(0,4); exp.value = v.length>2 ? v.slice(0,2)+" / "+v.slice(2) : v; });
+  el.querySelectorAll('input[name=pm]').forEach(function(r){
+    r.onchange=function(){
+      el.querySelectorAll('.pay-method').forEach(function(x){x.classList.remove('active');});
+      r.closest('.pay-method').classList.add('active');
+      var isCard = r.value==="card";
+      document.getElementById('cardFields').style.display = isCard? "" : "none";
+      document.getElementById('walletNote').style.display = (r.value==="apple"||r.value==="google")? "" : "none";
+      document.getElementById('payNow').innerHTML = r.value==="counter" ? "Place order — pay at counter" : "Pay "+money(t.total)+" &amp; place order";
+    };
+  });
+  document.getElementById('pClose').onclick=function(){ document.getElementById('payOverlay').classList.remove('open'); };
+  document.getElementById('payNow').onclick=function(){
+    var method=el.querySelector('input[name=pm]:checked').value;
+    var perr=document.getElementById('payErr');
+    if(method==="card"){
+      if(cc.value.replace(/\s/g,'')!=="4242424242424242" && cc.value.replace(/\D/g,'').length<15){ perr.textContent="Use the test card 4242 4242 4242 4242 for this demo."; return; }
+      if(exp.value.replace(/\D/g,'').length<4){ perr.textContent="Enter an expiry date (any future date works in test mode)."; return; }
+      if(document.getElementById('ccCvc').value.replace(/\D/g,'').length<3){ perr.textContent="Enter the 3-digit CVC (any numbers work in test mode)."; return; }
+    }
+    perr.textContent="";
+    var btn=document.getElementById('payNow');
+    btn.disabled=true; btn.innerHTML='<span class="spin"></span>&nbsp; Sending order to the kitchen…';
+    setTimeout(function(){ showConfirmation(name,phone,method,pickup); },1300);
+  };
+}
+document.getElementById('payOverlay').addEventListener('click',function(e){ if(e.target===this) this.classList.remove('open'); });
+
+function showConfirmation(name,phone,method,pickup){
+  var t=cartTotals();
+  var orderNo="HK-"+Math.floor(1000+Math.random()*9000);
+  var now=torontoNow(); var ready=new Date(now.getTime()+20*60000);
+  var readyLabel = pickup==="ASAP" ? ready.toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'}) : pickup;
+  var itemsHtml=cart.map(function(l){ return '<div class="kv"><span>'+l.qty+' × '+l.name+'</span><b>'+money(l.unit*l.qty)+'</b></div>'; }).join("");
+  var payLabel = method==="card" ? "Card · test payment approved" : method==="apple" ? "Apple Pay · test payment approved" : method==="google" ? "Google Pay · test payment approved" : "Pay at counter";
+  var el=document.getElementById('payModal');
+  el.innerHTML='<div class="success"><div class="big-check">✓</div>'
+   +'<h3>Order confirmed!</h3><div class="order-no">'+orderNo+'</div>'
+   +'<p style="color:var(--muted)">Thanks, '+name.split(' ')[0]+' — the kitchen has your order.<br>We\'ll text <b>'+phone+'</b> when it\'s ready.</p></div>'
+   + itemsHtml
+   +'<div class="kv"><span>Subtotal</span><span>'+money(t.sub)+'</span></div>'
+   +(t.tip? '<div class="kv"><span>Tip</span><span>'+money(t.tip)+'</span></div>':'')
+   +'<div class="kv"><span>HST (13%)</span><span>'+money(t.tax)+'</span></div>'
+   +'<div class="kv"><span><b>Total</b></span><b>'+money(t.total)+'</b></div>'
+   +'<div class="kv"><span>Payment</span><span>'+payLabel+'</span></div>'
+   +'<div class="kv"><span>Ready for pickup</span><b>≈ '+readyLabel+'</b></div>'
+   +'<div class="kv"><span>Pickup at</span><span>3050 Garden St, Whitby — counter</span></div>'
+   +'<div class="modal-actions"><a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Hooksey\'s+Fish+and+Chips+3050+Garden+St+Whitby+ON" target="_blank" rel="noopener">Directions</a><button class="btn btn-gold" type="button" id="doneBtn">Done</button></div>'
+   +'<p style="font-size:12px;color:var(--muted);text-align:center">Demo confirmation — in the live site this also prints in the kitchen and a real receipt is emailed/texted.</p>';
+  document.getElementById('doneBtn').onclick=function(){
+    document.getElementById('payOverlay').classList.remove('open');
+    cart=[]; renderCart(); toast("Order "+orderNo+" placed (demo). See you at the counter!");
+  };
+}
+
+/* ============ INIT ============ */
+document.getElementById('searchInput').addEventListener('input',renderMenu);
+renderHours(); renderTabs(); renderMenu(); renderCart();
+setInterval(renderHours,60000);
+</script>
+</body>
+</html>
