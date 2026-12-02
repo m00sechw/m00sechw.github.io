@@ -225,7 +225,7 @@ form.quote{background:var(--card);border:1px solid var(--line);border-radius:var
 .field{margin-bottom:16px}
 label.lab{display:block;font-weight:700;margin-bottom:6px}
 label.lab .req{color:var(--flame-dark)}
-input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input[type=text],input[type=tel],input[type=email],input[type=date],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 textarea{min-height:96px;resize:vertical}
 fieldset{border:1.5px solid var(--line);border-radius:10px;margin:0 0 16px;padding:12px 14px}
 legend{font-weight:700;padding:0 6px}
@@ -660,6 +660,21 @@ footer.site .socials a svg.ig-ic .ig-dot{fill:#fff}
                 <label><input type="radio" name="time" value="Evening"> Evening</label>
               </div>
             </fieldset>
+            <fieldset>
+              <legend>Preferred appointment time</legend>
+              <p style="margin:0 0 12px;color:var(--muted);font-size:.95rem">Pick a day and a time window that suits you for the visit. For standard services like duct cleaning, dryer vent cleaning and maintenance, that's the service visit itself. For installations, this books your <strong>free in-home estimate visit</strong> — Kevin needs to see your home before he can quote it.</p>
+              <div class="field">
+                <label class="lab" for="q-date">Preferred date</label>
+                <input type="date" id="q-date" name="apptdate">
+              </div>
+              <label class="lab" id="visitwin-lab">Preferred time window</label>
+              <div class="radio-row" role="radiogroup" aria-labelledby="visitwin-lab" style="margin-bottom:12px">
+                <label><input type="radio" name="visitwin" value="Morning" checked> Morning</label>
+                <label><input type="radio" name="visitwin" value="Afternoon"> Afternoon</label>
+                <label><input type="radio" name="visitwin" value="Evening"> Evening</label>
+              </div>
+              <p style="margin:0;color:var(--muted);font-size:.95rem"><strong>This time is requested, not confirmed.</strong> We'll call to confirm your time — nothing is booked until you've heard from Kevin or Margaret.</p>
+            </fieldset>
             <div class="field">
               <label class="checkline emerg"><input type="checkbox" id="q-emerg" name="emergency"> <span><strong>This is an emergency / no heat</strong> — I need help as soon as possible</span></label>
             </div>
@@ -810,6 +825,14 @@ footer.site .socials a svg.ig-ic .ig-dot{fill:#fff}
     err.style.display = "none";
     var need = document.getElementById("q-need").value;
     var emerg = document.getElementById("q-emerg").checked;
+    var dateVal = document.getElementById("q-date").value;
+    var winEl = form.querySelector("input[name=visitwin]:checked");
+    var win = winEl ? winEl.value : "";
+    var dateStr = "";
+    if(dateVal){
+      var dObj = new Date(dateVal + "T12:00:00");
+      if(!isNaN(dObj.getTime())) dateStr = dObj.toLocaleDateString("en-CA",{weekday:"long", month:"long", day:"numeric"});
+    }
     box.classList.add("show");
     box.classList.toggle("emerg", emerg);
     if(emerg){
@@ -818,8 +841,13 @@ footer.site .socials a svg.ig-ic .ig-dot{fill:#fff}
         + "<a class='btn btn-flame btn-call' href='tel:+19058310527' style='font-size:1.15rem'>📞 Call 905-831-0527 now</a>"
         + "<p class='demo-note' style='margin:14px 0 0'>Demo note: this demonstration site doesn't send anything. In the live version, your request for <strong>" + esc(need) + "</strong> would also be sent to A&amp;R right away.</p>";
     } else {
+      var apptLine = "";
+      if(dateStr){
+        apptLine = "<p style='margin:0 0 8px'>You asked for <strong>" + esc(dateStr) + "</strong> in the <strong>" + esc(win.toLowerCase()) + "</strong> — Kevin or Margaret will call <strong>" + esc(phone) + "</strong> to confirm your time. Nothing is booked until you've heard from them.</p>";
+      }
       box.innerHTML = "<h3>✓ Request received (demo)</h3>"
         + "<p style='margin:0 0 8px'>Thanks, " + esc(name) + " — in the live version, Kevin or Margaret would call you back at <strong>" + esc(phone) + "</strong> within one business day about: <strong>" + esc(need) + "</strong>.</p>"
+        + apptLine
         + "<p class='demo-note' style='margin:0'>This demonstration site doesn't send anything — nothing you typed has left this page. Need us sooner? <a href='tel:+19058310527'><strong>Call 905-831-0527</strong></a>.</p>";
     }
     box.focus();
