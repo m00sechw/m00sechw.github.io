@@ -104,6 +104,47 @@
   }
   .tab:hover{color:#fff}
   .tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--red)}
+  .nav-signin{
+    margin-left:auto;align-self:center;background:var(--red);color:#fff;border:0;border-radius:7px;cursor:pointer;
+    font:600 .88rem "Barlow",sans-serif;padding:.42rem .9rem;min-height:2.25rem;white-space:nowrap;flex:none;
+  }
+  .nav-signin:hover{background:var(--red-dark)}
+  @media (max-width:640px){.nav-signin{margin-left:0}}
+  /* ---------- in-page sub-nav (combined pages) ---------- */
+  .subnav{
+    display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.1rem;padding:.55rem;background:var(--surface);
+    border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);
+  }
+  .subnav a{
+    display:inline-flex;align-items:center;padding:.5rem .95rem;border-radius:7px;text-decoration:none;
+    font:600 .93rem "Barlow Semi Condensed",sans-serif;letter-spacing:.02em;color:var(--ink-2);background:var(--surface-2);min-height:2.5rem;
+  }
+  .subnav a:hover{color:var(--ink);background:#e2e5e8}
+  .subnav a strong{color:var(--red-dark);margin-right:.35rem}
+  .combined-section{scroll-margin-top:76px}
+  .combined-section + .combined-section{margin-top:2.2rem;padding-top:1.6rem;border-top:2px solid var(--line)}
+  /* ---------- sign-in gate (My Cars) ---------- */
+  .gate-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+    border-top:5px solid var(--red);padding:2rem 1.6rem;text-align:center;max-width:560px;margin:0 auto;
+  }
+  .gate-card .lock-ic{
+    width:56px;height:56px;border-radius:50%;background:var(--red-soft);color:var(--red-dark);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;
+  }
+  .gate-card h2{font-size:1.9rem;text-transform:uppercase}
+  .gate-card p{color:var(--ink-2);margin:.6rem auto 0;max-width:46ch}
+  .gate-card .btn{margin-top:1.2rem}
+  .account-bar{
+    display:none;align-items:center;gap:.7rem;flex-wrap:wrap;background:var(--green-soft);border:1px solid #bfe0cc;
+    color:#14532a;border-radius:var(--radius);padding:.7rem 1rem;margin-bottom:1rem;font-size:.95rem;
+  }
+  .account-bar.show{display:flex}
+  .account-bar .spacer{flex:1}
+  .signout-btn{
+    background:var(--surface);border:1px solid #bfe0cc;border-radius:7px;cursor:pointer;color:#14532a;
+    font:600 .88rem "Barlow",sans-serif;padding:.4rem .85rem;min-height:2.25rem;
+  }
 
   main{max-width:1120px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
   section.page{display:none}
@@ -468,7 +509,7 @@
       <div class="sub"><b>Ontario Time Attack</b><br />Car Classification Database</div>
     </div>
     <span class="ver-chip">OTA Rulebook 2025 · Rev 1.0</span>
-    <button class="signin-btn" type="button" data-goto="auth">Sign in</button>
+    <button class="signin-btn auth-state-btn" type="button" data-goto="auth">Sign in</button>
   </div>
   <div class="checker" aria-hidden="true"></div>
 </header>
@@ -476,12 +517,10 @@
 <nav class="tabs" aria-label="Main">
   <div class="tabs-in" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-goto="home">Home</button>
-    <button class="tab" role="tab" aria-selected="false" data-goto="cars">Base Car List</button>
-    <button class="tab" role="tab" aria-selected="false" data-goto="classes">Classes &amp; PI Ranges</button>
+    <button class="tab" role="tab" aria-selected="false" data-goto="carsclasses">Cars &amp; Classes</button>
     <button class="tab" role="tab" aria-selected="false" data-goto="calc">PIP Calculator</button>
-    <button class="tab" role="tab" aria-selected="false" data-goto="saved">My Saved Cars</button>
-    <button class="tab" role="tab" aria-selected="false" data-goto="submit">Submit a Car</button>
-    <button class="tab" role="tab" aria-selected="false" data-goto="auth">Sign In / Create Account</button>
+    <button class="tab" role="tab" aria-selected="false" data-goto="mycars">My Cars</button>
+    <button class="nav-signin auth-state-btn" type="button" data-goto="auth">Sign In</button>
   </div>
 </nav>
 
@@ -499,7 +538,7 @@
       </p>
       <div class="cta-row">
         <button class="btn btn-red" type="button" data-goto="calc">Try the PIP Calculator</button>
-        <button class="btn btn-ghost" type="button" data-goto="cars">Browse the Base Car List</button>
+        <button class="btn btn-ghost" type="button" data-goto="carsclasses">Browse Cars &amp; Classes</button>
         <button class="btn btn-ghost" type="button" data-goto="auth">Create an account</button>
       </div>
     </div>
@@ -558,8 +597,17 @@
     </div>
   </section>
 
-  <!-- ================= BASE CAR LIST ================= -->
-  <section class="page" id="page-cars" aria-label="Base car list">
+  <!-- ================= CARS & CLASSES (combined) ================= -->
+  <section class="page" id="page-carsclasses" aria-label="Cars and classes">
+    <div class="page-head">
+      <h2>Cars &amp; Classes</h2>
+      <p>Browse the base car list, then check the class break points below — both on one page.</p>
+    </div>
+    <nav class="subnav" aria-label="On this page">
+      <a href="#section-carlist" data-goto="carsclasses" data-target="section-carlist"><strong>1</strong> Car List</a>
+      <a href="#section-classes" data-goto="carsclasses" data-target="section-classes"><strong>2</strong> Classes &amp; PI Ranges</a>
+    </nav>
+    <div class="combined-section" id="section-carlist">
     <div class="page-head">
       <h2>Base Car List</h2>
       <p>Factory Performance Index for every classified car, before modifications. Search by name, or filter by make and class. <strong>Click any car</strong> to see its full CCDB record — years, trim options, weight, horsepower, SUSP, lb/hp, W/HP Index and the PI formula worked out for that car. This mock shows a sample of the full 1,334-car list, with the exact rows pulled from the live CCDB on Dec 3, 2026.</p>
@@ -602,10 +650,9 @@
       Values are the exact rows from the live CCDB Base Car List (Dec 3, 2026) — click a car for its full record and formula breakdown.
       The Austin-Healey Sprite's raw PI of 7.9 sits below the PI 35 class floor, so it classes in Touring B-Spec.
     </p>
-  </section>
+    </div>
 
-  <!-- ================= CLASSES & PI RANGES ================= -->
-  <section class="page" id="page-classes" aria-label="Classes and PI ranges">
+    <div class="combined-section" id="section-classes">
     <div class="page-head">
       <h2>Classes &amp; PI Ranges</h2>
       <p>Every car is placed by its final Performance Index (PI) into one of the <strong>8 current classes</strong> below. These are the classes Ontario Time Attack scores results and the championship in.</p>
@@ -689,7 +736,8 @@
     <p class="note" style="margin-top:1rem">Sources: classes and break points from OTA Regulations 2026, Release V1.2, §4.0 and §6.4.</p>
     <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap">
       <button class="btn btn-red" type="button" data-goto="calc">Try it in the PIP Calculator</button>
-      <button class="btn btn-ghost" type="button" data-goto="cars">Browse the Base Car List</button>
+      <button class="btn btn-ghost" type="button" data-goto="carsclasses" data-target="section-carlist">Back to the Base Car List</button>
+    </div>
     </div>
   </section>
 
@@ -813,8 +861,22 @@
     </div>
   </section>
 
-  <!-- ================= MY SAVED CARS ================= -->
-  <section class="page" id="page-saved" aria-label="My saved cars">
+  <!-- ================= MY CARS (combined, sign-in required) ================= -->
+  <section class="page" id="page-mycars" aria-label="My cars">
+    <div class="page-head">
+      <h2>My Cars</h2>
+      <p>Your saved cars and PIP Schedules, plus the form to submit a car that isn't in the base list yet.</p>
+    </div>
+    <div class="account-bar" id="accountBar" role="status">
+      <span><strong>Signed in (demo)</strong> — Demo driver · in-page demo state only, nothing is stored or sent.</span>
+      <span class="spacer"></span>
+      <button class="signout-btn" type="button" id="signOutBtn">Sign out</button>
+    </div>
+    <nav class="subnav" aria-label="On this page">
+      <a href="#section-saved" data-goto="mycars" data-target="section-saved"><strong>1</strong> Saved Cars</a>
+      <a href="#section-submit" data-goto="mycars" data-target="section-submit"><strong>2</strong> Submit a Car</a>
+    </nav>
+    <div class="combined-section" id="section-saved">
     <div class="page-head">
       <h2>My Saved Cars</h2>
       <p>Your cars and their PIP Schedules. Drafts can be edited any time; once you're happy, submit to the CCC for approval as your official schedule. The two entries below are the audit's test cars, left in place as examples.</p>
@@ -852,12 +914,11 @@
       Nothing here has been submitted as official.
     </p>
     <button class="btn btn-red" type="button" data-goto="calc">+ Build a new schedule in the calculator</button>
-  </section>
+    </div>
 
-  <!-- ================= SUBMIT A CAR ================= -->
-  <section class="page" id="page-submit" aria-label="Submit a car">
+    <div class="combined-section" id="section-submit">
     <div class="page-head">
-      <h2>Submit a Car</h2>
+      <h2>Don&rsquo;t see your car? Submit it for classification</h2>
       <p>Car not in the base list? Send the Car Classification Committee a structured submission — factory figures with a cited source, instead of an email thread. The CCC reviews and rules on every new entry.</p>
     </div>
     <form class="form-card" id="submitForm" novalidate>
@@ -914,6 +975,7 @@
         queue with the factory source attached, and you'd get a confirmation once a ruling is posted.
       </div>
     </form>
+    </div>
   </section>
 
   <!-- ================= SIGN IN ================= -->
@@ -921,6 +983,7 @@
     <div class="auth-wrap">
       <div class="auth-card">
         <h2>Welcome back</h2>
+        <p id="authContext" role="note" style="display:none;background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--amber-ink);border-radius:8px;padding:.7rem .9rem;font-size:.94rem;margin:.6rem 0 0">Sign in to see your saved cars and submit a car for classification.</p>
         <p class="lede">Sign in to see your saved cars and PIP Schedules — or create an account in seconds. One tap with Google or Facebook, or plain email. That's the whole form.</p>
 
         <button class="social-btn" type="button" data-social="Google">
@@ -988,24 +1051,53 @@
 (function(){
   "use strict";
 
-  /* ---------- tab navigation ---------- */
+  /* ---------- tab navigation + demo sign-in state (in-page only, nothing stored) ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-  function go(id){
+  var signedIn = false;
+  var authContextEl = document.getElementById("authContext");
+  function showPage(id, target){
     tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-goto")===id ? "true":"false"); });
     document.querySelectorAll("section.page").forEach(function(s){
       s.classList.toggle("active", s.id === "page-"+id);
     });
+    if (target){
+      var el = document.getElementById(target);
+      if (el){ el.scrollIntoView({behavior:"smooth", block:"start"}); return; }
+    }
     window.scrollTo({top:0, behavior:"smooth"});
   }
+  function go(id, target){
+    if (id === "mycars" && !signedIn){
+      /* Signed out: My Cars pushes straight to Sign In, with context. Content stays hidden. */
+      if (authContextEl) authContextEl.style.display = "block";
+      showPage("auth");
+      return;
+    }
+    if (id === "auth" && signedIn){ showPage("mycars"); return; }
+    if (id === "auth" && authContextEl) authContextEl.style.display = "none";
+    showPage(id, target);
+  }
   document.querySelectorAll("[data-goto]").forEach(function(el){
-    el.addEventListener("click", function(){ go(el.getAttribute("data-goto")); });
+    el.addEventListener("click", function(e){
+      e.preventDefault();
+      go(el.getAttribute("data-goto"), el.getAttribute("data-target"));
+    });
   });
+  function setSignedIn(state){
+    signedIn = state;
+    document.querySelectorAll(".auth-state-btn").forEach(function(b){
+      b.textContent = state ? "Account · Demo driver" : (b.classList.contains("nav-signin") ? "Sign In" : "Sign in");
+    });
+    var bar = document.getElementById("accountBar");
+    if (bar) bar.classList.toggle("show", state);
+    if (state && authContextEl) authContextEl.style.display = "none";
+  }
 
   /* ---------- base-car data: exact rows pulled from the live CCDB Base Car List, Dec 3, 2026 ---------- */
   var CARS = [
     {name:"2001–2005 Mazda Miata MX-5 LSD", make:"Mazda", model:"Miata MX-5", years:"2001–2005", yearsFrom:"2001", yearsTo:"2005", trim:"LSD",
      weight:2350, hp:142, susp:50, drive:"RWD", lbhp:16.55, whp:56.73, pi:56.6, approx:false, cls:"Touring B-Spec", ipax:"Touring B-Spec", champ:null, calc:true,
-     note:"In a PIP Schedule with a 180 lb driver this car calculates to PI 53.5, Touring B-Spec — the base list uses curb weight only (see My Saved Cars)."},
+     note:"In a PIP Schedule with a 180 lb driver this car calculates to PI 53.5, Touring B-Spec — the base list uses curb weight only (see My Cars)."},
     {name:"2004 Mazda Mazdaspeed MX-5 Miata LSD", make:"Mazda", model:"Mazdaspeed MX-5 Miata", years:"2004", yearsFrom:"2004", yearsTo:"2004", trim:"LSD",
      weight:2425, hp:178, susp:55, drive:"RWD", lbhp:13.62, whp:66.82, pi:65.1, approx:false, cls:"Grand Touring C-Spec", ipax:"Grand Touring C-Spec", champ:null, calc:true,
      note:"Factory turbo. With a 180 lb driver its schedule calculates to PI 62.7, Touring A-Spec."},
@@ -1317,25 +1409,36 @@
     document.getElementById("submitConfirm").scrollIntoView({behavior:"smooth", block:"nearest"});
   });
 
-  /* ---------- auth demo ---------- */
+  /* ---------- auth demo: in-page signed-in state only — nothing stored, nothing sent ---------- */
   var authConfirm = document.getElementById("authConfirm");
   function demoAuth(msg){
     authConfirm.innerHTML = "<b>Demo only — no account was created and nothing was stored.</b> " + msg;
     authConfirm.classList.add("show");
+    setSignedIn(true);
+    /* Land on My Cars with the full content unlocked. */
+    setTimeout(function(){ showPage("mycars"); }, 450);
   }
   document.querySelectorAll("[data-social]").forEach(function(b){
     b.addEventListener("click", function(){
       demoAuth("On the real site, “Continue with " + b.getAttribute("data-social") +
-        "” would sign you in with one tap — no profile form, no security question.");
+        "” would sign you in with one tap — no profile form, no security question. Taking you to My Cars…");
     });
   });
   document.getElementById("authForm").addEventListener("submit", function(e){
     e.preventDefault();
-    demoAuth("On the real site, email sign-in would check a securely hashed password over HTTPS and take you straight to My Saved Cars.");
+    demoAuth("On the real site, email sign-in would check a securely hashed password over HTTPS. Taking you to My Cars…");
   });
   document.getElementById("createBtn").addEventListener("click", function(){
-    demoAuth("On the real site, creating an account would take just an email and password — then you're straight into your cars.");
+    demoAuth("On the real site, creating an account would take just an email and password. Taking you to My Cars…");
   });
+  var signOutBtn = document.getElementById("signOutBtn");
+  if (signOutBtn){
+    signOutBtn.addEventListener("click", function(){
+      setSignedIn(false);
+      authConfirm.classList.remove("show");
+      showPage("home");
+    });
+  }
 })();
 </script>
 </body>
