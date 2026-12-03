@@ -29,6 +29,10 @@
     --charcoal:#1c1e22;
     --radius:10px;
     --shadow:0 1px 3px rgba(20,22,26,.08), 0 4px 14px rgba(20,22,26,.05);
+    --header-h:176px;
+  }
+  @media (max-width:640px){
+    :root{--header-h:292px}
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -75,8 +79,12 @@
   .brand .sub b{color:#fff;font-weight:600}
   .ver-chip{
     font-family:"Barlow Semi Condensed",sans-serif;font-size:.8rem;font-weight:600;
-    border:1px solid #4a4e55;border-radius:999px;padding:.2rem .65rem;color:#e7e9ec;white-space:nowrap;
+    border:1px solid #4a4e55;border-radius:999px;padding:.35rem .7rem;color:#e7e9ec;white-space:nowrap;
+    text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;
+    min-height:2.25rem;background:rgba(255,255,255,.04);
   }
+  .ver-chip:hover{color:#fff;border-color:#8a9099;background:rgba(255,255,255,.1);text-decoration:underline;text-underline-offset:3px}
+  .ver-chip .ext{font-size:.75rem;line-height:1;opacity:.85}
   .signin-btn{
     background:var(--red);color:#fff;border:0;border-radius:8px;cursor:pointer;
     font:600 .95rem "Barlow",sans-serif;padding:.55rem 1.1rem;min-height:2.5rem;
@@ -116,10 +124,16 @@
   .footer-presented{display:inline-flex;align-items:center;gap:.6rem;flex-wrap:wrap}
   .footer-presented img{height:21px;width:auto;max-width:72vw;display:block}
 
+  /* ---------- sticky full header (logo bar + nav as one unit) ---------- */
+  .sticky-header{
+    position:sticky;top:0;z-index:50;
+    box-shadow:0 2px 10px rgba(20,22,26,.22);
+  }
+  html{scroll-padding-top:var(--header-h)}
+
   /* ---------- nav tabs ---------- */
   nav.tabs{
     background:var(--charcoal);border-top:1px solid #33363c;
-    position:sticky;top:0;z-index:30;
   }
   .tabs-in{
     max-width:1120px;margin:0 auto;padding:0 .75rem;
@@ -137,12 +151,6 @@
   }
   .tab:hover{color:#fff}
   .tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--red)}
-  .nav-signin{
-    margin-left:auto;align-self:center;background:var(--red);color:#fff;border:0;border-radius:7px;cursor:pointer;
-    font:600 .88rem "Barlow",sans-serif;padding:.42rem .9rem;min-height:2.25rem;white-space:nowrap;flex:none;
-  }
-  .nav-signin:hover{background:var(--red-dark)}
-  @media (max-width:640px){.nav-signin{margin-left:0}}
   /* ---------- in-page sub-nav (combined pages) ---------- */
   .subnav{
     display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.1rem;padding:.55rem;background:var(--surface);
@@ -154,7 +162,7 @@
   }
   .subnav a:hover{color:var(--ink);background:#e2e5e8}
   .subnav a strong{color:var(--red-dark);margin-right:.35rem}
-  .combined-section{scroll-margin-top:76px}
+  .combined-section{scroll-margin-top:var(--header-h)}
   .combined-section + .combined-section{margin-top:2.2rem;padding-top:1.6rem;border-top:2px solid var(--line)}
   /* ---------- sign-in gate (My Cars) ---------- */
   .gate-card{
@@ -195,7 +203,6 @@
   .hero h2{font-size:2.3rem;font-weight:700;text-transform:uppercase;line-height:1.05}
   .hero h2 em{font-style:normal;color:var(--red)}
   .hero p{color:var(--ink-2);max-width:68ch;margin:.7rem 0 0}
-  .hero .cta-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
   .btn{
     display:inline-flex;align-items:center;gap:.45rem;border-radius:8px;cursor:pointer;
     font:600 .95rem "Barlow",sans-serif;padding:.6rem 1.05rem;min-height:2.6rem;text-decoration:none;border:1px solid transparent;
@@ -319,7 +326,7 @@
   legend{font-family:"Barlow Condensed",sans-serif;font-size:1.25rem;font-weight:600;padding:0;margin-bottom:.4rem}
   .result{
     background:var(--charcoal);color:#f2f3f4;border-radius:12px;box-shadow:var(--shadow);
-    padding:1.2rem 1.25rem;position:sticky;top:64px;
+    padding:1.2rem 1.25rem;position:sticky;top:var(--header-h);
   }
   .result h3{color:#fff;font-size:1.3rem;text-transform:uppercase;letter-spacing:.03em}
   .result .big-pi{
@@ -554,6 +561,7 @@
   <strong>Concept mock</strong> — demonstration only, sample data, not the official CCDB.
 </div>
 
+<div class="sticky-header" id="stickyHeader">
 <header class="site">
   <div class="header-in">
     <div class="brand">
@@ -561,7 +569,7 @@
       <div class="ccdb">CC<span>DB</span></div>
       <div class="sub"><b>Ontario Time Attack</b><br />Car Classification Database</div>
     </div>
-    <span class="ver-chip">OTA Rulebook 2025 · Rev 1.0</span>
+    <a class="ver-chip" href="https://drive.google.com/file/d/12HC0-omom12JNB6mc3or013ec0HQTdOP/view?usp=drive_link" target="_blank" rel="noopener" aria-label="OTA Rulebook 2026, Release V1.2 — open the rulebook PDF (opens in a new tab)">OTA Rulebook 2026 · Release V1.2 <span class="ext" aria-hidden="true">↗</span></a>
     <button class="signin-btn auth-state-btn" type="button" data-goto="auth">Sign in</button>
   </div>
   <div class="checker" aria-hidden="true"></div>
@@ -573,9 +581,9 @@
     <button class="tab" role="tab" aria-selected="false" data-goto="carsclasses">Cars &amp; Classes</button>
     <button class="tab" role="tab" aria-selected="false" data-goto="calc">PIP Calculator</button>
     <button class="tab" role="tab" aria-selected="false" data-goto="mycars">My Cars</button>
-    <button class="nav-signin auth-state-btn" type="button" data-goto="auth">Sign In</button>
   </div>
 </nav>
+</div>
 
 <main>
 
@@ -593,17 +601,12 @@
         ratio and suspension rating. Add your modifications as Performance Index Points (PIPs), and the
         calculator places you in one of 8 classes — from Touring B-Spec to Open/Modified.
       </p>
-      <div class="cta-row">
-        <button class="btn btn-red" type="button" data-goto="calc">Try the PIP Calculator</button>
-        <button class="btn btn-ghost" type="button" data-goto="carsclasses">Browse Cars &amp; Classes</button>
-        <button class="btn btn-ghost" type="button" data-goto="auth">Create an account</button>
-      </div>
     </div>
 
     <div class="stats" aria-label="Database at a glance">
       <div class="stat"><div class="num">1,334</div><div class="lbl">Base cars in the database</div></div>
       <div class="stat"><div class="num">8</div><div class="lbl">Classes — Touring B-Spec to Open/Modified</div></div>
-      <div class="stat"><div class="num">2025</div><div class="lbl">Rulebook the PIP values are drawn from</div></div>
+      <div class="stat"><div class="num">2026</div><div class="lbl">Rulebook the PIP values are drawn from</div></div>
       <div class="stat"><div class="num">PI 35</div><div class="lbl">Class floor — no car classes below it</div></div>
     </div>
 
@@ -803,7 +806,7 @@
   <section class="page" id="page-calc" aria-label="PIP calculator">
     <div class="page-head">
       <h2>PIP Calculator</h2>
-      <p>Pick a base car, add your weight, tick your modifications — the final PI and class update live. Values are the verified OTA Rulebook 2025 PIPs.</p>
+      <p>Pick a base car, add your weight, tick your modifications — the final PI and class update live. Values are the verified OTA Rulebook 2026 PIPs.</p>
     </div>
 
     <div class="calc-grid">
@@ -911,7 +914,7 @@
           <dt>Total PIPs</dt><dd id="rTotal">0</dd>
         </dl>
         <div class="stamp">
-          Calculated under <b>OTA Rulebook 2025, Rev 1.0</b> — <span id="stampDate"></span><br />
+          Calculated under <b>OTA Rulebook 2026, Release V1.2</b> — <span id="stampDate"></span><br />
           Draft schedule · not submitted to the CCC.
         </div>
       </aside>
@@ -966,7 +969,7 @@
       </table>
     </div>
     <p class="note">
-      Both schedules were calculated under OTA Rulebook 2025, Rev 1.0. The Miata's 53.5 (Touring B-Spec) is its base PI of 56.6
+      Both schedules were calculated under OTA Rulebook 2026, Release V1.2. The Miata's 53.5 (Touring B-Spec) is its base PI of 56.6
       recalculated with a 180 lb driver — the base list uses curb weight only, which is why the two numbers differ.
       Nothing here has been submitted as official.
     </p>
@@ -1114,7 +1117,7 @@
       </span>
     </div>
     <span><b>CCDB Concept Mock</b> — a modernization concept for the Ontario Time Attack Car Classification Database.</span>
-    <span>Sample data drawn from the CCDB audit · OTA Rulebook 2025, Rev 1.0</span>
+    <span>Sample data drawn from the CCDB audit · OTA Rulebook 2026, Release V1.2</span>
     <span>Not the official CCDB — the live database remains at ccdb.casc.on.ca</span>
   </div>
 </footer>
@@ -1122,6 +1125,29 @@
 <script>
 (function(){
   "use strict";
+
+  /* ---------- sticky header height: measure the real header and drive all offsets from it ---------- */
+  var stickyHeaderEl = document.getElementById("stickyHeader") || document.querySelector(".sticky-header");
+  function updateHeaderHeight(){
+    if (!stickyHeaderEl) return;
+    var h = stickyHeaderEl.offsetHeight || stickyHeaderEl.getBoundingClientRect().height || 0;
+    if (h > 0){
+      document.documentElement.style.setProperty("--header-h", Math.ceil(h + 12) + "px");
+    }
+  }
+  updateHeaderHeight();
+  window.addEventListener("load", updateHeaderHeight);
+  window.addEventListener("resize", updateHeaderHeight);
+  window.addEventListener("orientationchange", updateHeaderHeight);
+  if (window.ResizeObserver && stickyHeaderEl){
+    try { new ResizeObserver(function(){ updateHeaderHeight(); }).observe(stickyHeaderEl); } catch(e){}
+  }
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ updateHeaderHeight(); });
+  }
+  /* Re-measure shortly after load in case webfonts / logo image change the wrap */
+  setTimeout(updateHeaderHeight, 100);
+  setTimeout(updateHeaderHeight, 500);
 
   /* ---------- tab navigation + demo sign-in state (in-page only, nothing stored) ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
@@ -1158,8 +1184,10 @@
   function setSignedIn(state){
     signedIn = state;
     document.querySelectorAll(".auth-state-btn").forEach(function(b){
-      b.textContent = state ? "Account · Demo Driver" : (b.classList.contains("nav-signin") ? "Sign In" : "Sign in");
+      b.textContent = state ? "Account · Demo Driver" : "Sign in";
     });
+    updateHeaderHeight();
+    setTimeout(updateHeaderHeight, 50);
     var bar = document.getElementById("accountBar");
     if (bar) bar.classList.toggle("show", state);
     if (state && authContextEl) authContextEl.style.display = "none";
