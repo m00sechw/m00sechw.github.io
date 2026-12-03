@@ -347,6 +347,25 @@
   .auth-card input{width:100%}
   .auth-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.4rem}
   .auth-actions .btn{flex:1 1 150px;justify-content:center}
+  .demo-account-box{
+    background:var(--amber-bg);border:1.5px solid var(--amber-line);border-radius:10px;
+    padding:.95rem 1rem;margin:0 0 1rem;color:var(--amber-ink);
+  }
+  .demo-account-box .demo-title{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.3rem}
+  .demo-account-box p{margin:.25rem 0;font-size:.96rem;line-height:1.45}
+  .demo-account-box p.creds{font-size:1rem}
+  .demo-account-box code{font-family:"Barlow Semi Condensed",monospace;font-weight:700;background:rgba(255,255,255,.65);border:1px solid var(--amber-line);border-radius:5px;padding:.08rem .4rem;white-space:nowrap}
+  .demo-account-box .demo-note{font-size:.88rem}
+  .fill-demo-btn{
+    margin-top:.65rem;width:100%;background:var(--charcoal);color:#fff;border:0;border-radius:8px;cursor:pointer;
+    font:600 .95rem "Barlow",sans-serif;padding:.6rem 1rem;min-height:2.6rem;
+  }
+  .fill-demo-btn:hover{background:#000}
+  .auth-error{
+    display:none;background:var(--red-soft);border:1px solid #f0b8c2;color:#7a0a1e;
+    border-radius:8px;padding:.75rem .9rem;margin:0 0 .85rem;font-size:.94rem;font-weight:500;
+  }
+  .auth-error.show{display:block}
   .auth-note{color:var(--ink-3);font-size:.86rem;text-align:center;margin-top:1rem}
   .oldway{
     max-width:460px;margin:1rem auto 0;background:var(--surface-2);border-radius:var(--radius);
@@ -868,7 +887,7 @@
       <p>Your saved cars and PIP Schedules, plus the form to submit a car that isn't in the base list yet.</p>
     </div>
     <div class="account-bar" id="accountBar" role="status">
-      <span><strong>Signed in (demo)</strong> — Demo driver · in-page demo state only, nothing is stored or sent.</span>
+      <span><strong>Signed in (demo)</strong> — Demo Driver · in-page demo state only, nothing is stored or sent.</span>
       <span class="spacer"></span>
       <button class="signout-btn" type="button" id="signOutBtn">Sign out</button>
     </div>
@@ -995,7 +1014,15 @@
 
         <div class="divider">or with email</div>
 
+        <div class="demo-account-box" id="demoAccountBox">
+          <div class="demo-title">Demo account — for presenting</div>
+          <p class="creds">Email: <code>demo@ccdb.ca</code> · Password: <code>demo2026</code></p>
+          <p class="demo-note">This is a presentation account for the mock — nothing is stored or sent, and it&rsquo;s not a real login. State resets on reload.</p>
+          <button class="fill-demo-btn" type="button" id="fillDemoBtn">Fill in demo account</button>
+        </div>
+
         <form id="authForm" novalidate>
+          <div class="auth-error" id="authError" role="alert"></div>
           <div class="field">
             <label for="aEmail">Email</label>
             <input id="aEmail" type="email" autocomplete="email" placeholder="you@example.com" />
@@ -1086,7 +1113,7 @@
   function setSignedIn(state){
     signedIn = state;
     document.querySelectorAll(".auth-state-btn").forEach(function(b){
-      b.textContent = state ? "Account · Demo driver" : (b.classList.contains("nav-signin") ? "Sign In" : "Sign in");
+      b.textContent = state ? "Account · Demo Driver" : (b.classList.contains("nav-signin") ? "Sign In" : "Sign in");
     });
     var bar = document.getElementById("accountBar");
     if (bar) bar.classList.toggle("show", state);
@@ -1410,14 +1437,43 @@
   });
 
   /* ---------- auth demo: in-page signed-in state only — nothing stored, nothing sent ---------- */
+  var DEMO_EMAIL = "demo@ccdb.ca";
+  var DEMO_PASSWORD = "demo2026";
   var authConfirm = document.getElementById("authConfirm");
+  var authError = document.getElementById("authError");
+  var aEmailEl = document.getElementById("aEmail");
+  var aPassEl = document.getElementById("aPass");
+  function showAuthError(msg){
+    if (!authError) return;
+    authError.textContent = msg;
+    authError.classList.add("show");
+  }
+  function clearAuthError(){
+    if (!authError) return;
+    authError.textContent = "";
+    authError.classList.remove("show");
+  }
   function demoAuth(msg){
+    clearAuthError();
     authConfirm.innerHTML = "<b>Demo only — no account was created and nothing was stored.</b> " + msg;
     authConfirm.classList.add("show");
     setSignedIn(true);
     /* Land on My Cars with the full content unlocked. */
     setTimeout(function(){ showPage("mycars"); }, 450);
   }
+  var fillDemoBtn = document.getElementById("fillDemoBtn");
+  if (fillDemoBtn){
+    fillDemoBtn.addEventListener("click", function(){
+      if (aEmailEl) aEmailEl.value = DEMO_EMAIL;
+      if (aPassEl) aPassEl.value = DEMO_PASSWORD;
+      clearAuthError();
+      if (authConfirm) authConfirm.classList.remove("show");
+      var signInBtn = document.querySelector("#authForm .btn-red");
+      if (signInBtn) signInBtn.focus();
+    });
+  }
+  if (aEmailEl) aEmailEl.addEventListener("input", clearAuthError);
+  if (aPassEl) aPassEl.addEventListener("input", clearAuthError);
   document.querySelectorAll("[data-social]").forEach(function(b){
     b.addEventListener("click", function(){
       demoAuth("On the real site, “Continue with " + b.getAttribute("data-social") +
@@ -1426,9 +1482,24 @@
   });
   document.getElementById("authForm").addEventListener("submit", function(e){
     e.preventDefault();
-    demoAuth("On the real site, email sign-in would check a securely hashed password over HTTPS. Taking you to My Cars…");
+    var email = aEmailEl ? aEmailEl.value.trim().toLowerCase() : "";
+    var pass = aPassEl ? aPassEl.value : "";
+    if (email === DEMO_EMAIL && pass === DEMO_PASSWORD){
+      demoAuth("Signed in as Demo Driver. On the real site, email sign-in would check a securely hashed password over HTTPS. Taking you to My Cars…");
+    } else {
+      if (authConfirm) authConfirm.classList.remove("show");
+      showAuthError("That doesn't match the demo account — use demo@ccdb.ca / demo2026");
+      if (aPassEl) aPassEl.focus();
+    }
   });
   document.getElementById("createBtn").addEventListener("click", function(){
+    var email = aEmailEl ? aEmailEl.value.trim().toLowerCase() : "";
+    var pass = aPassEl ? aPassEl.value : "";
+    if ((email && email !== DEMO_EMAIL) || (pass && pass !== DEMO_PASSWORD)){
+      if (authConfirm) authConfirm.classList.remove("show");
+      showAuthError("That doesn't match the demo account — use demo@ccdb.ca / demo2026");
+      return;
+    }
     demoAuth("On the real site, creating an account would take just an email and password. Taking you to My Cars…");
   });
   var signOutBtn = document.getElementById("signOutBtn");
@@ -1436,6 +1507,7 @@
     signOutBtn.addEventListener("click", function(){
       setSignedIn(false);
       authConfirm.classList.remove("show");
+      clearAuthError();
       showPage("home");
     });
   }
