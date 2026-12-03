@@ -366,6 +366,73 @@
     .band-panel tbody tr:first-child{border-top:0}
   }
 
+  /* ---------- car detail view ---------- */
+  tbody tr.clickable{cursor:pointer}
+  tbody tr.clickable:hover{background:#fdf1f3}
+  tbody tr.clickable:focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:-3px}
+  .details-link{
+    display:inline-block;margin-left:.55rem;font-family:"Barlow Semi Condensed",sans-serif;
+    font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--red-dark);white-space:nowrap;vertical-align:middle;
+  }
+  .details-link::after{content:" ›";font-size:1rem}
+  tr.clickable:hover .details-link{text-decoration:underline}
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(18,19,22,.62);z-index:60;
+    display:flex;align-items:flex-start;justify-content:center;
+    padding:1rem;overflow-y:auto;
+  }
+  .modal-backdrop[hidden]{display:none}
+  .detail-dialog{
+    background:var(--surface);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);
+    width:100%;max-width:680px;margin:auto 0;padding:0;overflow:hidden;
+    border-top:5px solid var(--red);
+  }
+  .detail-head{padding:1.25rem 1.4rem .9rem;display:flex;gap:1rem;align-items:flex-start}
+  .detail-head h3{font-size:1.7rem;font-weight:700;line-height:1.1;flex:1}
+  .detail-head .detail-sub{color:var(--ink-2);margin-top:.25rem;font-size:.95rem}
+  .detail-close{
+    flex:none;width:2.6rem;height:2.6rem;border-radius:8px;border:1px solid var(--line);
+    background:var(--surface);cursor:pointer;font-size:1.25rem;line-height:1;color:var(--ink);
+  }
+  .detail-close:hover{border-color:var(--ink-3);background:#fafbfc}
+  .detail-body{padding:0 1.4rem 1.3rem}
+  .detail-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:1rem;
+  }
+  .detail-grid .dg{padding:.6rem .85rem;border-top:1px solid var(--line)}
+  .detail-grid .dg:nth-child(-n+3){border-top:0}
+  .detail-grid .dg .k{
+    font-family:"Barlow Semi Condensed",sans-serif;font-size:.76rem;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);
+  }
+  .detail-grid .dg .v{font-weight:600;font-size:1.02rem;font-variant-numeric:tabular-nums}
+  .detail-sec{font-size:1.2rem;font-weight:600;margin:1rem 0 .45rem}
+  .formula-box{
+    background:var(--surface-2);border-radius:8px;padding:.85rem 1rem;
+    font-family:"Barlow Semi Condensed",monospace;font-weight:600;font-size:1rem;line-height:1.65;
+    overflow-x:auto;white-space:nowrap;
+  }
+  .formula-box .res{color:var(--red-dark)}
+  .champ-callout{
+    background:var(--green-soft);border:1px solid #bfe0cc;border-radius:8px;
+    padding:.8rem 1rem;margin-top:1rem;color:#14532a;font-size:.96rem;
+  }
+  .detail-note{
+    background:#fafbfc;border:1px solid var(--line);border-radius:8px;
+    padding:.8rem 1rem;margin-top:1rem;color:var(--ink-2);font-size:.96rem;
+  }
+  .detail-note b{color:var(--ink)}
+  .detail-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.15rem}
+  .detail-actions .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .calc-limit{font-size:.88rem;color:var(--ink-3);margin-top:.55rem}
+  @media (max-width:640px){
+    .detail-grid .dg:nth-child(-n+3){border-top:1px solid var(--line)}
+    .detail-grid .dg:first-child{border-top:0}
+    .formula-box{white-space:normal;word-break:break-word}
+  }
+
   footer.site{
     border-top:1px solid var(--line);margin-top:1rem;
   }
@@ -482,7 +549,7 @@
   <section class="page" id="page-cars" aria-label="Base car list">
     <div class="page-head">
       <h2>Base Car List</h2>
-      <p>Factory Performance Index for every classified car, before modifications. Search by name, or filter by make and class. This mock shows a sample of the full 1,334-car list.</p>
+      <p>Factory Performance Index for every classified car, before modifications. Search by name, or filter by make and class. <strong>Click any car</strong> to see its full CCDB record — years, trim options, weight, horsepower, SUSP, lb/hp, W/HP Index and the PI formula worked out for that car. This mock shows a sample of the full 1,334-car list, with the exact rows pulled from the live CCDB on Dec 3, 2026.</p>
     </div>
 
     <div class="toolbar" role="search">
@@ -519,7 +586,8 @@
     <p class="note">
       PI = 0.70 × W-HP Index + 0.30 × SUSP + 1.9, where W-HP Index = (33.0 − lb/hp) ÷ 29.0 × 100.
       Base PI uses curb weight only; a PIP Schedule adds driver weight, which can move the PI — see the calculator.
-      “~” marks an approximate PI from the audit sample. The Austin-Healey Sprite's raw PI of 7.9 sits below the PI 35 class floor, so it classes in T3.
+      Values are the exact rows from the live CCDB Base Car List (Dec 3, 2026) — click a car for its full record and formula breakdown.
+      The Austin-Healey Sprite's raw PI of 7.9 sits below the PI 35 class floor, so it classes in T3.
     </p>
   </section>
 
@@ -911,6 +979,20 @@
 
 </main>
 
+<!-- ================= CAR DETAIL MODAL ================= -->
+<div class="modal-backdrop" id="carModal" hidden>
+  <div class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="detail-head">
+      <div style="flex:1;min-width:0">
+        <h3 id="detailTitle">Car details</h3>
+        <div class="detail-sub" id="detailSub"></div>
+      </div>
+      <button class="detail-close" type="button" id="detailClose" aria-label="Close car details">✕</button>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+  </div>
+</div>
+
 <footer class="site">
   <div class="checker" aria-hidden="true" style="opacity:.35"></div>
   <div class="footer-in">
@@ -937,17 +1019,37 @@
     el.addEventListener("click", function(){ go(el.getAttribute("data-goto")); });
   });
 
-  /* ---------- sample base-car data (from the audit) ---------- */
+  /* ---------- base-car data: exact rows pulled from the live CCDB Base Car List, Dec 3, 2026 ---------- */
   var CARS = [
-    {name:"2003 Mazda MX-5 Miata LSD",        make:"Mazda",        weight:2350, hp:142, drive:"RWD", susp:50, pi:56.6, approx:false, cls:"T1"},
-    {name:"2004 Mazda Mazdaspeed MX-5",       make:"Mazda",        weight:2425, hp:178, drive:"RWD", susp:55, pi:62.7, approx:false, cls:"GT4"},
-    {name:"1997 Acura Integra Type R",        make:"Acura",        weight:null, hp:null, drive:"FWD", susp:null, pi:64.8, approx:false, cls:"GT4"},
-    {name:"1991 Acura NSX",                   make:"Acura",        weight:null, hp:null, drive:"RWD", susp:null, pi:72.6, approx:false, cls:"GT2"},
-    {name:"Austin-Healey Sprite",            make:"Austin-Healey",weight:null, hp:null, drive:"RWD", susp:null, pi:7.9,  approx:false, cls:"T3"},
-    {name:"2020 Chevrolet Corvette Stingray", make:"Chevrolet",    weight:null, hp:495, drive:"RWD", susp:null, pi:85.0, approx:true,  cls:"SGT2"},
-    {name:"2024 Ford Mustang GT",             make:"Ford",         weight:null, hp:486, drive:"RWD", susp:null, pi:null, approx:false, cls:null},
-    {name:"2023 Honda Civic Type R",          make:"Honda",        weight:null, hp:null, drive:"FWD", susp:null, pi:84.0, approx:true,  cls:"SGT3"},
-    {name:"2021 Toyota GR Supra",             make:"Toyota",       weight:null, hp:382, drive:"RWD", susp:null, pi:null, approx:false, cls:null}
+    {name:"2001–2005 Mazda Miata MX-5 LSD", make:"Mazda", model:"Miata MX-5", years:"2001–2005", yearsFrom:"2001", yearsTo:"2005", trim:"LSD",
+     weight:2350, hp:142, susp:50, drive:"RWD", lbhp:16.55, whp:56.73, pi:56.6, approx:false, cls:"T1", champ:null, calc:true,
+     note:"In a PIP Schedule with a 180 lb driver this car calculates to PI 53.5 / T2 — the base list uses curb weight only (see My Saved Cars)."},
+    {name:"2004 Mazda Mazdaspeed MX-5 Miata LSD", make:"Mazda", model:"Mazdaspeed MX-5 Miata", years:"2004", yearsFrom:"2004", yearsTo:"2004", trim:"LSD",
+     weight:2425, hp:178, susp:55, drive:"RWD", lbhp:13.62, whp:66.82, pi:65.1, approx:false, cls:"GT3", champ:null, calc:true,
+     note:"Factory turbo. With a 180 lb driver its schedule calculates to PI 62.7 / GT4."},
+    {name:"1997 Acura Integra Type R", make:"Acura", model:"Integra Type R", years:"1997", yearsFrom:"1997", yearsTo:"1997", trim:"—",
+     weight:2560, hp:195, susp:50, drive:"FWD", lbhp:13.13, whp:68.52, pi:64.8, approx:false, cls:"GT4", champ:null, calc:false,
+     note:null},
+    {name:"1991 Acura NSX", make:"Acura", model:"NSX", years:"1991", yearsFrom:"1991", yearsTo:"1991", trim:"—",
+     weight:3009, hp:270, susp:60, drive:"RWD", lbhp:11.14, whp:75.36, pi:72.6, approx:false, cls:"GT2", champ:null, calc:false,
+     note:null},
+    {name:"1966 Austin-Healey Sprite", make:"Austin-Healey", model:"Sprite", years:"1966", yearsFrom:"1966", yearsTo:"1966", trim:"—",
+     weight:1502, hp:43, susp:20, drive:"RWD", lbhp:34.93, whp:0.00, pi:7.9, approx:false, cls:"T3", champ:null, calc:false, clamp:true,
+     note:"Raw PI of 7.9 is below the PI 35 class floor, so the car classes in T3. Its W/HP Index computes negative at 34.93 lb/hp and the CCDB clamps it to 0.00 — the rulebook doesn't state a clamp (audit Finding 9.2)."},
+    {name:"2020 Chevrolet Corvette", make:"Chevrolet", model:"Corvette", years:"2020", yearsFrom:"2020", yearsTo:"2020", trim:"Z51, Magnetic Shocks",
+     weight:3647, hp:495, susp:90, drive:"RWD", lbhp:7.37, whp:88.39, pi:90.7, approx:false, cls:"SGT1", champ:null, calc:false,
+     note:null},
+    {name:"2024– Ford Mustang GT 6MT", make:"Ford", model:"Mustang GT", years:"2024–", yearsFrom:"2024", yearsTo:"— (open-ended)", trim:"6MT",
+     weight:3827, hp:486, susp:60, drive:"RWD", lbhp:7.87, whp:86.64, pi:80.5, approx:false, cls:"SGT3",
+     champ:"PI 80.5 falls in the LOWER SGT3 championship split, 80.0–81.9, under the 2025 rulebook (§6.4). Its legacy CCDB class is plain SGT3 — the old site never shows the split.", calc:false,
+     note:"HP matches the factory figure exactly. Championship: PI 80.5 sits in the lower SGT3 split (80.0–81.9) under the 2025 rulebook. Caution from the audit: the CCDB also carries a conflicting duplicate of the 2024 Mustang GT PP 6MT under a test make (3,933 lb, PI 83.0) — one car, two classifications."},
+    {name:"2023– Honda Civic Type R", make:"Honda", model:"Civic Type R", years:"2023–", yearsFrom:"2023", yearsTo:"— (open-ended)", trim:"—",
+     weight:3183, hp:340, susp:65, drive:"FWD", lbhp:9.36, whp:81.51, pi:78.4, approx:false, cls:"GT1", champ:null, calc:false,
+     note:"The CCDB lists 340 hp; Honda's factory figure for the FL5 is 315 hp. The CCDB publishes no source or methodology for the difference (audit Finding 6) — the redesign adds an HP Source field to every row."},
+    {name:"2021–2026 Toyota Supra GR AT", make:"Toyota", model:"Supra GR", years:"2021–2026", yearsFrom:"2021", yearsTo:"2026", trim:"AT",
+     weight:3389, hp:450, susp:70, drive:"RWD", lbhp:7.53, whp:87.82, pi:84.3, approx:false, cls:"SGT3",
+     champ:"PI 84.3 falls in the UPPER SGT3 championship split, 82.0–84.9, under the 2025 rulebook (§6.4). Its legacy CCDB class is plain SGT3 — the old site never shows the split.", calc:false,
+     note:"The CCDB lists 450 hp; Toyota's factory figure is 382 hp — the largest unexplained deviation in the audit sample (Finding 6). Championship: PI 84.3 sits in the upper SGT3 split (82.0–84.9) under the 2025 rulebook."}
   ];
 
   /* ---------- base car list ---------- */
@@ -996,15 +1098,26 @@
     }
     slice.forEach(function(c){
       var tr = document.createElement("tr");
+      tr.className = "clickable";
+      tr.tabIndex = 0;
+      tr.setAttribute("role", "button");
+      tr.setAttribute("aria-label", "View full details for " + c.name);
+      tr.title = "Click for full details";
+      var idx = CARS.indexOf(c);
+      tr.setAttribute("data-car-idx", idx);
       var piTxt = c.pi==null ? "—" : (c.approx ? "~" : "") + c.pi.toFixed(1);
       tr.innerHTML =
-        "<td class='car-name' data-lbl='Car'>" + c.name + "</td>" +
+        "<td class='car-name' data-lbl='Car'>" + c.name + "<span class='details-link'>Details</span></td>" +
         "<td class='num' data-lbl='Weight'>" + fmt(c.weight) + "</td>" +
         "<td class='num' data-lbl='HP'>" + fmt(c.hp) + "</td>" +
         "<td data-lbl='Drive'>" + c.drive + "</td>" +
         "<td class='num' data-lbl='SUSP'>" + fmt(c.susp) + "</td>" +
         "<td class='num' data-lbl='Base PI'>" + piTxt + "</td>" +
         "<td data-lbl='Class'>" + (c.cls ? "<span class='class-pill'>" + c.cls + "</span>" : "<span class='class-pill grey'>—</span>") + "</td>";
+      tr.addEventListener("click", function(){ openCarDetail(idx); });
+      tr.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openCarDetail(idx); }
+      });
       rowsEl.appendChild(tr);
     });
     infoEl.textContent = list.length === 0
@@ -1020,6 +1133,106 @@
   prevBtn.addEventListener("click", function(){ page--; renderCars(); });
   nextBtn.addEventListener("click", function(){ page++; renderCars(); });
   renderCars();
+
+  /* ---------- car detail view ---------- */
+  var carModal = document.getElementById("carModal"),
+      detailTitle = document.getElementById("detailTitle"),
+      detailSub = document.getElementById("detailSub"),
+      detailBody = document.getElementById("detailBody"),
+      detailClose = document.getElementById("detailClose"),
+      lastFocus = null;
+
+  function dg(k, v){
+    return "<div class='dg'><div class='k'>" + k + "</div><div class='v'>" + v + "</div></div>";
+  }
+  function openCarDetail(idx){
+    var c = CARS[idx];
+    if (!c) return;
+    lastFocus = document.activeElement;
+    detailTitle.textContent = c.name;
+    detailSub.textContent = "Full CCDB base-car record · exact row from the live CCDB Base Car List, Dec 3, 2026";
+
+    var rawWhp = (33.0 - c.lbhp) / 29.0 * 100;
+    var whpLine;
+    if (c.clamp){
+      whpLine = "W/HP Index = (33.0 − " + c.lbhp.toFixed(2) + ") ÷ 29.0 × 100 = " + rawWhp.toFixed(2) +
+                " → clamped to <span class='res'>" + c.whp.toFixed(2) + "</span> by the CCDB";
+    } else {
+      whpLine = "W/HP Index = (33.0 − " + c.lbhp.toFixed(2) + ") ÷ 29.0 × 100 = <span class='res'>" + c.whp.toFixed(2) + "</span>";
+    }
+    var rawPi = 0.70 * c.whp + 0.30 * c.susp + 1.9;
+    var piLine = "PI = 0.70 × " + c.whp.toFixed(2) + " + 0.30 × " + c.susp + " + 1.9 = " +
+                 rawPi.toFixed(3) + " → truncated to 1 decimal = <span class='res'>" + c.pi.toFixed(1) + "</span>";
+
+    var html = "";
+    html += "<div class='detail-grid'>" +
+      dg("Make", c.make) +
+      dg("Model", c.model) +
+      dg("Years", c.years) +
+      dg("Years — From", c.yearsFrom) +
+      dg("Years — To", c.yearsTo) +
+      dg("Trim Options", c.trim) +
+      dg("Curb Weight (lb)", c.weight.toLocaleString("en-CA")) +
+      dg("Crank HP", c.hp) +
+      dg("SUSP", c.susp) +
+      dg("Drive Wheels", c.drive) +
+      dg("LBS per HP", c.lbhp.toFixed(2)) +
+      dg("W/HP Index", c.whp.toFixed(2)) +
+      dg("Base PI", c.pi.toFixed(1)) +
+      dg("Base Class (legacy CCDB)", "<span class='class-pill'>" + c.cls + "</span>") +
+      dg("2025 Championship Class", c.champ ? "<span class='class-pill'>" + c.cls + "</span> — split applies (below)" : c.cls + " — same as legacy; no split in this band") +
+    "</div>";
+
+    html += "<h4 class='detail-sec'>How this PI is calculated</h4>" +
+      "<div class='formula-box'>" +
+        "lb/hp = " + c.weight.toLocaleString("en-CA") + " lb ÷ " + c.hp + " hp = <span class='res'>" + c.lbhp.toFixed(2) + "</span><br />" +
+        whpLine + "<br />" + piLine +
+      "</div>" +
+      "<p class='note' style='margin-top:.55rem'>Base PI uses curb weight only. In a PIP Schedule the driver weight is added before lb/hp is computed, which lowers the PI — that's why a schedule PI can differ from the base-list PI for the same car.</p>";
+
+    if (c.champ){
+      html += "<div class='champ-callout'><b>2025 championship class differs from the legacy display:</b> " + c.champ + "</div>";
+    }
+    if (c.note){
+      html += "<div class='detail-note'><b>Notes:</b> " + c.note + "</div>";
+    }
+
+    html += "<div class='detail-actions'>";
+    if (c.calc){
+      html += "<button class='btn btn-red' type='button' id='detailCalcBtn'>Use in calculator</button>";
+    } else {
+      html += "<button class='btn btn-red' type='button' disabled>Use in calculator</button>";
+    }
+    html += "<button class='btn btn-ghost' type='button' id='detailBackBtn'>Back to the list</button></div>";
+    if (!c.calc){
+      html += "<p class='calc-limit'>Calculator demo covers the two Mazdas in this mock.</p>";
+    }
+
+    detailBody.innerHTML = html;
+    carModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    detailClose.focus();
+    document.getElementById("detailBackBtn").addEventListener("click", closeCarDetail);
+    var calcBtn = document.getElementById("detailCalcBtn");
+    if (calcBtn){
+      calcBtn.addEventListener("click", function(){
+        calcSel.value = String(idx);
+        closeCarDetail();
+        go("calc");
+        calc();
+      });
+    }
+  }
+  function closeCarDetail(){
+    carModal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  detailClose.addEventListener("click", closeCarDetail);
+  carModal.addEventListener("click", function(e){ if (e.target === carModal) closeCarDetail(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !carModal.hidden) closeCarDetail();
+  });
 
   /* ---------- PIP calculator ---------- */
   var BANDS = [
