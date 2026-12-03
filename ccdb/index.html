@@ -495,7 +495,7 @@
         The Car Classification Database is how Ontario Time Attack classes every car that enters an event.
         Each car in the base list carries a factory Performance Index (PI) built from its weight-to-power
         ratio and suspension rating. Add your modifications as Performance Index Points (PIPs), and the
-        calculator places you in one of 14 classes — from T3 to Open.
+        calculator places you in one of 8 classes — from Touring B-Spec to Open/Modified.
       </p>
       <div class="cta-row">
         <button class="btn btn-red" type="button" data-goto="calc">Try the PIP Calculator</button>
@@ -506,7 +506,7 @@
 
     <div class="stats" aria-label="Database at a glance">
       <div class="stat"><div class="num">1,334</div><div class="lbl">Base cars in the database</div></div>
-      <div class="stat"><div class="num">14</div><div class="lbl">Classes — T3 through Open</div></div>
+      <div class="stat"><div class="num">8</div><div class="lbl">Classes — Touring B-Spec to Open/Modified</div></div>
       <div class="stat"><div class="num">2025</div><div class="lbl">Rulebook the PIP values are drawn from</div></div>
       <div class="stat"><div class="num">PI 35</div><div class="lbl">Class floor — no car classes below it</div></div>
     </div>
@@ -553,7 +553,7 @@
       <p>
         In the calculator, lb/hp uses the car's weight <em>plus the driver</em> — so the same car can show a
         slightly different PI in a schedule than in the base list. Modifications then add (or subtract) PIPs,
-        and the final PI lands in a class band: T3 starts at the PI 35 floor, and Open begins at 130.
+        and the final PI lands in a class band: Touring B-Spec starts at the PI 35 floor, and Open/Modified begins at PI 100.
       </p>
     </div>
   </section>
@@ -600,7 +600,7 @@
       PI = 0.70 × W-HP Index + 0.30 × SUSP + 1.9, where W-HP Index = (33.0 − lb/hp) ÷ 29.0 × 100.
       Base PI uses curb weight only; a PIP Schedule adds driver weight, which can move the PI — see the calculator.
       Values are the exact rows from the live CCDB Base Car List (Dec 3, 2026) — click a car for its full record and formula breakdown.
-      The Austin-Healey Sprite's raw PI of 7.9 sits below the PI 35 class floor, so it classes in T3.
+      The Austin-Healey Sprite's raw PI of 7.9 sits below the PI 35 class floor, so it classes in Touring B-Spec.
     </p>
   </section>
 
@@ -608,25 +608,24 @@
   <section class="page" id="page-classes" aria-label="Classes and PI ranges">
     <div class="page-head">
       <h2>Classes &amp; PI Ranges</h2>
-      <p>Every car is placed by its final Performance Index (PI). Ontario Time Attack actually scores results and the championship in <strong>8 iPAX categories</strong> — but the CCDB still outputs the old class names. This page shows both names for every PI band, side by side, so there is no guessing which class you race in.</p>
-      <p style="margin-top:.5rem;font-size:.92rem">Source: <strong>OTA Regulations 2026, Release V1.2 (April 25, 2026), §4.0 and §6.4</strong>.</p>
+      <p>Every car is placed by its final Performance Index (PI) into one of the <strong>8 current classes</strong> below. These are the classes Ontario Time Attack scores results and the championship in.</p>
+      <p style="margin-top:.5rem;font-size:.92rem">Source: <strong>OTA Regulations 2026, Release V1.2 (April 25, 2026), §4.0 and §6.4</strong>. These are the current 2026 classes.</p>
     </div>
 
     <div class="classes-intro">
-      <h3>Same PI, two names — why?</h3>
-      <p>Section 4.0 of the 2026 Regulations defines the <strong>8 iPAX vehicle categories</strong> OTA actually races under. Section 6.4 then prints the break points in a two-column table: the iPAX categories on one side, and a column literally headed <strong>“ccdb Class Name”</strong> on the other — because the CCDB was never updated to the new categories.</p>
-      <p>The iPAX categories were introduced years ago (the 2024 rulebook’s revision notes, Rev 1.01 — Jan 2, 2024, record Grand Touring C-Spec being added and Open and Mod merged into Open/Modified). The CCDB still gives you the old name as your <strong>Starting Class</strong>; your actual competition class is the <strong>iPAX category your final PI lands in</strong>.</p>
-      <p>That is where the confusion bites: <strong>T1 and SGT3 each straddle two iPAX categories</strong>. The CCDB can tell two cars they are both “T1” while one races in Touring B-Spec and the other in Touring A-Spec — different championships, same CCDB label. The redesign fixes this by showing <strong>both names everywhere</strong> — in the base list, in car details, and on every calculator result.</p>
+      <h3>The current classes</h3>
+      <p>Section 4.0 of the 2026 Regulations defines the <strong>8 iPAX vehicle categories</strong> OTA races under, and §6.4 gives their PI break points. Your class is simply the category your final PI lands in — there is one set of names, used in the base list, in car details, and on every calculator result.</p>
+      <p><strong>Class floor:</strong> PI under 35 uses 35, so the lowest class is Touring B-Spec. At the top, any car at PI 100 or above is in Open/Modified.</p>
     </div>
 
     <div class="calc-uses" role="note">
       <span aria-hidden="true" style="font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;background:#5c4703;color:#fff3cf;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;margin-top:.1rem">Calculator</span>
-      <div><strong>This mock’s PIP Calculator now shows both names</strong> on every result — <strong>Class (CCDB)</strong> and <strong>Championship (iPAX)</strong> — using the §6.4 mapping below. Try it: a Miata at PI 53.5 reads T2 / Touring B-Spec; a Mazdaspeed at PI 62.7 reads GT4 / Touring A-Spec.</div>
+      <div><strong>This mock’s PIP Calculator shows the iPAX category</strong> on every result, using the break points below. Try it: a Miata at PI 53.5 is in Touring B-Spec; a Mazdaspeed at PI 62.7 is in Touring A-Spec.</div>
     </div>
 
-    <h3 class="sec-title">The 8 iPAX categories — the classes OTA actually scores</h3>
-    <p style="color:var(--ink-2);margin:-.3rem 0 .8rem;max-width:70ch">From §4.0 and the §6.4 break points. PI under 35 uses 35 — the floor applies before the category is read.</p>
-    <div class="ipax-cats" aria-label="iPAX categories and PI break points">
+    <h3 class="sec-title">The 8 classes — PI break points</h3>
+    <p style="color:var(--ink-2);margin:-.3rem 0 .8rem;max-width:70ch">From §4.0 and the §6.4 break points. PI under 35 uses 35 — the floor applies before the class is read.</p>
+    <div class="ipax-cats" aria-label="Classes and PI break points">
       <div class="ipax-cat"><div class="n">Touring B-Spec</div><div class="r">PI 35 – 57.9</div></div>
       <div class="ipax-cat"><div class="n">Touring A-Spec</div><div class="r">PI 58 – 64.9</div></div>
       <div class="ipax-cat"><div class="n">Grand Touring C-Spec</div><div class="r">PI 65.0 – 69.9</div></div>
@@ -637,68 +636,57 @@
       <div class="ipax-cat"><div class="n">Open/Modified</div><div class="r">PI 100 and up</div></div>
     </div>
 
-    <h3 class="sec-title">The §6.4 mapping — PI band → CCDB name → iPAX category</h3>
-    <p style="color:var(--ink-2);margin:-.3rem 0 .8rem;max-width:72ch">One row per PI band, exactly as printed in §6.4. Read across: the middle column is what the CCDB tells you; the right column is the class you actually race and score in. The four highlighted rows are where T1 and SGT3 straddle two iPAX categories.</p>
+    <h3 class="sec-title">PI ranges by class</h3>
+    <p style="color:var(--ink-2);margin:-.3rem 0 .8rem;max-width:72ch">One row per class, exactly as defined in §6.4. Find your final PI in the left column to read your class.</p>
 
     <div class="mapping-panel">
       <div class="table-wrap">
-        <table class="band-table" aria-label="PI band to CCDB class name to iPAX category mapping, OTA Regulations 2026 section 6.4">
-          <thead><tr><th class="num">PI range</th><th>CCDB Class Name</th><th>iPAX Category — you race in this</th></tr></thead>
+        <table class="band-table" aria-label="PI range by class, OTA Regulations 2026 section 6.4">
+          <thead><tr><th class="num">PI range</th><th>Class</th></tr></thead>
           <tbody>
-            <tr><td class="num" data-lbl="PI range">35.0 – 49.9</td><td data-lbl="CCDB Class"><span class="class-pill">T3</span></td><td data-lbl="iPAX Category"><span class="ipax-pill">Touring B-Spec</span></td></tr>
-            <tr><td class="num" data-lbl="PI range">50.0 – 54.9</td><td data-lbl="CCDB Class"><span class="class-pill">T2</span></td><td data-lbl="iPAX Category"><span class="ipax-pill">Touring B-Spec</span></td></tr>
-            <tr class="straddle-row"><td class="num" data-lbl="PI range">55.0 – 57.9</td><td data-lbl="CCDB Class"><span class="class-pill">T1</span><span class="straddle-badge">Straddles</span></td><td data-lbl="iPAX Category"><span class="ipax-pill">Touring B-Spec</span></td></tr>
-            <tr class="straddle-row"><td class="num" data-lbl="PI range">58.0 – 59.9</td><td data-lbl="CCDB Class"><span class="class-pill">T1</span><span class="straddle-badge">Straddles</span></td><td data-lbl="iPAX Category"><span class="ipax-pill">Touring A-Spec</span></td></tr>
-            <tr><td class="num" data-lbl="PI range">60.0 – 64.9</td><td data-lbl="CCDB Class"><span class="class-pill">GT4</span></td><td data-lbl="iPAX Category"><span class="ipax-pill">Touring A-Spec</span></td></tr>
-            <tr><td class="num" data-lbl="PI range">65.0 – 69.9</td><td data-lbl="CCDB Class"><span class="class-pill">GT3</span></td><td data-lbl="iPAX Category"><span class="ipax-pill">Grand Touring C-Spec</span></td></tr>
-            <tr><td class="num" data-lbl="PI range">70.0 – 74.9</td><td data-lbl="CCDB Class"><span class="class-pill">GT2</span></td><td data-lbl="iPAX Category"><span class="ipax-pill">Grand Touring B-Spec</span></td></tr>
-            <tr><td class="num" data-lbl="PI range">75.0 – 79.9</td><td data-lbl="CCDB Class"><span class="class-pill">GT1</span></td><td data-lbl="iPAX Category"><span class="ipax-pill">Grand Touring A-Spec</span></td></tr>
-            <tr class="straddle-row"><td class="num" data-lbl="PI range">80.0 – 81.9</td><td data-lbl="CCDB Class"><span class="class-pill">SGT3</span><span class="straddle-badge">Straddles</span></td><td data-lbl="iPAX Category"><span class="ipax-pill">Grand Touring A-Spec</span></td></tr>
-            <tr class="straddle-row"><td class="num" data-lbl="PI range">82.0 – 84.9</td><td data-lbl="CCDB Class"><span class="class-pill">SGT3</span><span class="straddle-badge">Straddles</span></td><td data-lbl="iPAX Category"><span class="ipax-pill">Super Grand Touring B-Spec</span></td></tr>
-            <tr><td class="num" data-lbl="PI range">85.0 – 89.9</td><td data-lbl="CCDB Class"><span class="class-pill">SGT2</span></td><td data-lbl="iPAX Category"><span class="ipax-pill">Super Grand Touring B-Spec</span></td></tr>
-            <tr><td class="num" data-lbl="PI range">90.0 – 94.9</td><td data-lbl="CCDB Class"><span class="class-pill">SGT1</span></td><td data-lbl="iPAX Category"><span class="ipax-pill">Super Grand Touring A-Spec</span></td></tr>
-            <tr><td class="num" data-lbl="PI range">95.0 – 99.9</td><td data-lbl="CCDB Class"><span class="class-pill">Mod3</span></td><td data-lbl="iPAX Category"><span class="ipax-pill">Super Grand Touring A-Spec</span></td></tr>
-            <tr><td class="num" data-lbl="PI range">100.0 – 109.9</td><td data-lbl="CCDB Class"><span class="class-pill">Mod2</span></td><td data-lbl="iPAX Category"><span class="ipax-pill">Open/Modified</span></td></tr>
-            <tr><td class="num" data-lbl="PI range">110.0 – 129.9</td><td data-lbl="CCDB Class"><span class="class-pill">Mod1</span></td><td data-lbl="iPAX Category"><span class="ipax-pill">Open/Modified</span></td></tr>
-            <tr><td class="num" data-lbl="PI range">130.0+</td><td data-lbl="CCDB Class"><span class="class-pill">Open</span></td><td data-lbl="iPAX Category"><span class="ipax-pill">Open/Modified</span></td></tr>
+            <tr><td class="num" data-lbl="PI range">35.0 – 57.9</td><td data-lbl="Class"><span class="ipax-pill">Touring B-Spec</span></td></tr>
+            <tr><td class="num" data-lbl="PI range">58.0 – 64.9</td><td data-lbl="Class"><span class="ipax-pill">Touring A-Spec</span></td></tr>
+            <tr><td class="num" data-lbl="PI range">65.0 – 69.9</td><td data-lbl="Class"><span class="ipax-pill">Grand Touring C-Spec</span></td></tr>
+            <tr><td class="num" data-lbl="PI range">70.0 – 74.9</td><td data-lbl="Class"><span class="ipax-pill">Grand Touring B-Spec</span></td></tr>
+            <tr><td class="num" data-lbl="PI range">75.0 – 81.9</td><td data-lbl="Class"><span class="ipax-pill">Grand Touring A-Spec</span></td></tr>
+            <tr><td class="num" data-lbl="PI range">82.0 – 89.9</td><td data-lbl="Class"><span class="ipax-pill">Super Grand Touring B-Spec</span></td></tr>
+            <tr><td class="num" data-lbl="PI range">90.0 – 99.9</td><td data-lbl="Class"><span class="ipax-pill">Super Grand Touring A-Spec</span></td></tr>
+            <tr><td class="num" data-lbl="PI range">100.0+</td><td data-lbl="Class"><span class="ipax-pill">Open/Modified</span></td></tr>
           </tbody>
         </table>
       </div>
-      <div class="band-note"><strong>Class floor:</strong> PI under 35 uses 35, so the lowest category is Touring B-Spec. <strong>Straddle rows:</strong> T1 splits between Touring B-Spec and Touring A-Spec at PI 58; SGT3 splits between Grand Touring A-Spec and Super Grand Touring B-Spec at PI 82. Source: OTA Regulations 2026, Release V1.2, §6.4.</div>
+      <div class="band-note"><strong>Class floor:</strong> PI under 35 uses 35, so the lowest class is Touring B-Spec. Source: OTA Regulations 2026, Release V1.2, §6.4.</div>
     </div>
 
-    <h3 class="sec-title">Worked examples — same PI, two names</h3>
+    <h3 class="sec-title">Worked examples</h3>
     <div class="examples">
       <div class="example">
         <div class="ex-pi">PI 53.5</div>
         <div class="ex-car">2003 Mazda MX-5 Miata LSD — with 180 lb driver</div>
         <dl>
-          <dt>CCDB class</dt><dd><span class="class-pill">T2</span></dd>
-          <dt>iPAX — races in</dt><dd><span class="ipax-pill">Touring B-Spec</span></dd>
+          <dt>Class</dt><dd><span class="ipax-pill">Touring B-Spec</span></dd>
         </dl>
-        <p>PI 53.5 sits in the 50.0–54.9 band. The CCDB calls it T2, and it races in <strong>Touring B-Spec</strong> (35–57.9). This is the audit test car’s schedule PI.</p>
+        <p>PI 53.5 sits in the 35–57.9 band, so the car is in <strong>Touring B-Spec</strong>. This is the audit test car’s schedule PI.</p>
       </div>
       <div class="example">
         <div class="ex-pi">PI 58.5</div>
-        <div class="ex-car">A car just over the T1 straddle point</div>
+        <div class="ex-car">A car just over the PI 58 break point</div>
         <dl>
-          <dt>CCDB class</dt><dd><span class="class-pill">T1</span></dd>
-          <dt>iPAX — races in</dt><dd><span class="ipax-pill">Touring A-Spec</span></dd>
+          <dt>Class</dt><dd><span class="ipax-pill">Touring A-Spec</span></dd>
         </dl>
-        <p>The CCDB just says “T1” — but at PI 58.5 the car is on the Touring A-Spec side of the straddle, so it races in <strong>Touring A-Spec</strong> (58–64.9), not Touring B-Spec. A T1 car at 56.0 would be in Touring B-Spec instead.</p>
+        <p>At PI 58.5 the car is in <strong>Touring A-Spec</strong> (58–64.9). A car at 56.0 would be in Touring B-Spec instead.</p>
       </div>
       <div class="example">
         <div class="ex-pi">PI 83.0</div>
-        <div class="ex-car">A car just over the SGT3 straddle point</div>
+        <div class="ex-car">A car in the low 80s</div>
         <dl>
-          <dt>CCDB class</dt><dd><span class="class-pill">SGT3</span></dd>
-          <dt>iPAX — races in</dt><dd><span class="ipax-pill">Super Grand Touring B-Spec</span></dd>
+          <dt>Class</dt><dd><span class="ipax-pill">Super Grand Touring B-Spec</span></dd>
         </dl>
-        <p>The CCDB just says “SGT3” — but at PI 83.0 the car is on the Super Grand Touring B-Spec side of the straddle, so it races in <strong>Super Grand Touring B-Spec</strong> (82–89.9). An SGT3 car at 81.0 would be in Grand Touring A-Spec instead.</p>
+        <p>At PI 83.0 the car is in <strong>Super Grand Touring B-Spec</strong> (82–89.9). A car at 81.0 would be in Grand Touring A-Spec instead.</p>
       </div>
     </div>
 
-    <p class="note" style="margin-top:1rem">Sources: iPAX categories and break points from OTA Regulations 2026, Release V1.2, §4.0 and §6.4 (the §6.4 table’s second column is headed “ccdb Class Name”). Timeline note from the 2024 rulebook revision notes (Rev 1.01, Jan 2, 2024): Grand Touring C-Spec added and Open/Modified merged. The old CCDB still outputs the CCDB class name as the Starting Class.</p>
+    <p class="note" style="margin-top:1rem">Sources: classes and break points from OTA Regulations 2026, Release V1.2, §4.0 and §6.4.</p>
     <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap">
       <button class="btn btn-red" type="button" data-goto="calc">Try it in the PIP Calculator</button>
       <button class="btn btn-ghost" type="button" data-goto="cars">Browse the Base Car List</button>
@@ -805,11 +793,10 @@
         <h3>Your classification</h3>
         <div class="big-pi" id="finalPi">—</div>
         <div style="color:#c9ccd1;font-size:.9rem">Final Performance Index</div>
-        <div class="ccdb-line"><div class="k">Class (CCDB)</div><div><span class="big-class" id="finalClass">—</span></div></div>
-        <div class="ipax-line"><div class="k">Championship (iPAX) — you race in this</div><div class="v" id="finalIpax">—</div></div>
-        <p style="color:#c9ccd1;font-size:.86rem;margin:.6rem 0 0" id="finalBoth">Class (CCDB): — · Championship (iPAX): —</p>
+        
+        <div class="ipax-line"><div class="k">Class</div><div class="v" id="finalIpax">—</div></div>
         <div class="band-track" id="bandTrack" aria-hidden="true"></div>
-        <div class="band-lbls"><span>T3 · 35</span><span>GT · 60</span><span>SGT · 80</span><span>Mod · 95</span><span>Open · 130+</span></div>
+        <div class="band-lbls"><span>Touring · 35</span><span>Grand Touring · 65</span><span>Grand Touring A · 75</span><span>Super Grand Touring · 90</span><span>Open/Modified · 100+</span></div>
         <dl>
           <dt>Starting PI</dt><dd id="rStart">—</dd>
           <dt>Tires</dt><dd id="rTires">0</dd>
@@ -842,7 +829,7 @@
             <td class="car-name" data-lbl="Car">2003 Mazda MX-5 Miata LSD</td>
             <td data-lbl="Schedule">AUDIT TEST - DELETE</td>
             <td class="num" data-lbl="Final PI">53.5</td>
-            <td data-lbl="Class"><span class="class-pill">T2</span></td>
+            <td data-lbl="Class"><span class="ipax-pill">Touring B-Spec</span></td>
             <td data-lbl="Status">Draft</td>
             <td data-lbl="Submitted">—</td>
             <td data-lbl="Approved">—</td>
@@ -851,7 +838,7 @@
             <td class="car-name" data-lbl="Car">2004 Mazda Mazdaspeed MX-5</td>
             <td data-lbl="Schedule">AUDIT TEST - TURBO</td>
             <td class="num" data-lbl="Final PI">62.7</td>
-            <td data-lbl="Class"><span class="class-pill">GT4</span></td>
+            <td data-lbl="Class"><span class="ipax-pill">Touring A-Spec</span></td>
             <td data-lbl="Status">Draft</td>
             <td data-lbl="Submitted">—</td>
             <td data-lbl="Approved">—</td>
@@ -860,7 +847,7 @@
       </table>
     </div>
     <p class="note">
-      Both schedules were calculated under OTA Rulebook 2025, Rev 1.0. The Miata's 53.5 (T2) is its base PI of 56.6
+      Both schedules were calculated under OTA Rulebook 2025, Rev 1.0. The Miata's 53.5 (Touring B-Spec) is its base PI of 56.6
       recalculated with a 180 lb driver — the base list uses curb weight only, which is why the two numbers differ.
       Nothing here has been submitted as official.
     </p>
@@ -1017,34 +1004,34 @@
   /* ---------- base-car data: exact rows pulled from the live CCDB Base Car List, Dec 3, 2026 ---------- */
   var CARS = [
     {name:"2001–2005 Mazda Miata MX-5 LSD", make:"Mazda", model:"Miata MX-5", years:"2001–2005", yearsFrom:"2001", yearsTo:"2005", trim:"LSD",
-     weight:2350, hp:142, susp:50, drive:"RWD", lbhp:16.55, whp:56.73, pi:56.6, approx:false, cls:"T1", ipax:"Touring B-Spec", champ:null, calc:true,
-     note:"In a PIP Schedule with a 180 lb driver this car calculates to PI 53.5 / T2 — the base list uses curb weight only (see My Saved Cars)."},
+     weight:2350, hp:142, susp:50, drive:"RWD", lbhp:16.55, whp:56.73, pi:56.6, approx:false, cls:"Touring B-Spec", ipax:"Touring B-Spec", champ:null, calc:true,
+     note:"In a PIP Schedule with a 180 lb driver this car calculates to PI 53.5, Touring B-Spec — the base list uses curb weight only (see My Saved Cars)."},
     {name:"2004 Mazda Mazdaspeed MX-5 Miata LSD", make:"Mazda", model:"Mazdaspeed MX-5 Miata", years:"2004", yearsFrom:"2004", yearsTo:"2004", trim:"LSD",
-     weight:2425, hp:178, susp:55, drive:"RWD", lbhp:13.62, whp:66.82, pi:65.1, approx:false, cls:"GT3", ipax:"Grand Touring C-Spec", champ:null, calc:true,
-     note:"Factory turbo. With a 180 lb driver its schedule calculates to PI 62.7 / GT4."},
+     weight:2425, hp:178, susp:55, drive:"RWD", lbhp:13.62, whp:66.82, pi:65.1, approx:false, cls:"Grand Touring C-Spec", ipax:"Grand Touring C-Spec", champ:null, calc:true,
+     note:"Factory turbo. With a 180 lb driver its schedule calculates to PI 62.7, Touring A-Spec."},
     {name:"1997 Acura Integra Type R", make:"Acura", model:"Integra Type R", years:"1997", yearsFrom:"1997", yearsTo:"1997", trim:"—",
-     weight:2560, hp:195, susp:50, drive:"FWD", lbhp:13.13, whp:68.52, pi:64.8, approx:false, cls:"GT4", ipax:"Touring A-Spec", champ:null, calc:false,
+     weight:2560, hp:195, susp:50, drive:"FWD", lbhp:13.13, whp:68.52, pi:64.8, approx:false, cls:"Touring A-Spec", ipax:"Touring A-Spec", champ:null, calc:false,
      note:null},
     {name:"1991 Acura NSX", make:"Acura", model:"NSX", years:"1991", yearsFrom:"1991", yearsTo:"1991", trim:"—",
-     weight:3009, hp:270, susp:60, drive:"RWD", lbhp:11.14, whp:75.36, pi:72.6, approx:false, cls:"GT2", ipax:"Grand Touring B-Spec", champ:null, calc:false,
+     weight:3009, hp:270, susp:60, drive:"RWD", lbhp:11.14, whp:75.36, pi:72.6, approx:false, cls:"Grand Touring B-Spec", ipax:"Grand Touring B-Spec", champ:null, calc:false,
      note:null},
     {name:"1966 Austin-Healey Sprite", make:"Austin-Healey", model:"Sprite", years:"1966", yearsFrom:"1966", yearsTo:"1966", trim:"—",
-     weight:1502, hp:43, susp:20, drive:"RWD", lbhp:34.93, whp:0.00, pi:7.9, approx:false, cls:"T3", ipax:"Touring B-Spec", champ:null, calc:false, clamp:true,
-     note:"Raw PI of 7.9 is below the PI 35 class floor, so the car classes in T3. Its W/HP Index computes negative at 34.93 lb/hp and the CCDB clamps it to 0.00 — the rulebook doesn't state a clamp (audit Finding 9.2)."},
+     weight:1502, hp:43, susp:20, drive:"RWD", lbhp:34.93, whp:0.00, pi:7.9, approx:false, cls:"Touring B-Spec", ipax:"Touring B-Spec", champ:null, calc:false, clamp:true,
+     note:"Raw PI of 7.9 is below the PI 35 class floor, so the car classes in Touring B-Spec. Its W/HP Index computes negative at 34.93 lb/hp and the CCDB clamps it to 0.00 — the rulebook doesn't state a clamp (audit Finding 9.2)."},
     {name:"2020 Chevrolet Corvette", make:"Chevrolet", model:"Corvette", years:"2020", yearsFrom:"2020", yearsTo:"2020", trim:"Z51, Magnetic Shocks",
-     weight:3647, hp:495, susp:90, drive:"RWD", lbhp:7.37, whp:88.39, pi:90.7, approx:false, cls:"SGT1", ipax:"Super Grand Touring A-Spec", champ:null, calc:false,
+     weight:3647, hp:495, susp:90, drive:"RWD", lbhp:7.37, whp:88.39, pi:90.7, approx:false, cls:"Super Grand Touring A-Spec", ipax:"Super Grand Touring A-Spec", champ:null, calc:false,
      note:null},
     {name:"2024– Ford Mustang GT 6MT", make:"Ford", model:"Mustang GT", years:"2024–", yearsFrom:"2024", yearsTo:"— (open-ended)", trim:"6MT",
-     weight:3827, hp:486, susp:60, drive:"RWD", lbhp:7.87, whp:86.64, pi:80.5, approx:false, cls:"SGT3",
-     ipax:"Grand Touring A-Spec", champ:"PI 80.5 — CCDB class SGT3 — races in Grand Touring A-Spec (iPAX 75.0–81.9) under the OTA Regulations 2026, §6.4. SGT3 straddles two iPAX categories; at 80.5 this car is on the Grand Touring A-Spec side. The CCDB still shows only SGT3 as its Starting Class.", calc:false,
-     note:"HP matches the factory figure exactly. iPAX: PI 80.5 — CCDB SGT3 — races in Grand Touring A-Spec (75.0–81.9) under the OTA Regulations 2026, §6.4. Caution from the audit: the CCDB also carries a conflicting duplicate of the 2024 Mustang GT PP 6MT under a test make (3,933 lb, PI 83.0) — one car, two classifications."},
+     weight:3827, hp:486, susp:60, drive:"RWD", lbhp:7.87, whp:86.64, pi:80.5, approx:false, cls:"Grand Touring A-Spec",
+     ipax:"Grand Touring A-Spec", champ:"PI 80.5 — Grand Touring A-Spec (75.0–81.9) under the OTA Regulations 2026, §6.4.", calc:false,
+     note:"HP matches the factory figure exactly. Class: PI 80.5 — Grand Touring A-Spec (75.0–81.9) under the OTA Regulations 2026, §6.4. Caution from the audit: the CCDB also carries a conflicting duplicate of the 2024 Mustang GT PP 6MT under a test make (3,933 lb, PI 83.0) — one car, two classifications."},
     {name:"2023– Honda Civic Type R", make:"Honda", model:"Civic Type R", years:"2023–", yearsFrom:"2023", yearsTo:"— (open-ended)", trim:"—",
-     weight:3183, hp:340, susp:65, drive:"FWD", lbhp:9.36, whp:81.51, pi:78.4, approx:false, cls:"GT1", ipax:"Grand Touring A-Spec", champ:null, calc:false,
+     weight:3183, hp:340, susp:65, drive:"FWD", lbhp:9.36, whp:81.51, pi:78.4, approx:false, cls:"Grand Touring A-Spec", ipax:"Grand Touring A-Spec", champ:null, calc:false,
      note:"The CCDB lists 340 hp; Honda's factory figure for the FL5 is 315 hp. The CCDB publishes no source or methodology for the difference (audit Finding 6) — the redesign adds an HP Source field to every row."},
     {name:"2021–2026 Toyota Supra GR AT", make:"Toyota", model:"Supra GR", years:"2021–2026", yearsFrom:"2021", yearsTo:"2026", trim:"AT",
-     weight:3389, hp:450, susp:70, drive:"RWD", lbhp:7.53, whp:87.82, pi:84.3, approx:false, cls:"SGT3",
-     ipax:"Super Grand Touring B-Spec", champ:"PI 84.3 — CCDB class SGT3 — races in Super Grand Touring B-Spec (iPAX 82.0–89.9) under the OTA Regulations 2026, §6.4. SGT3 straddles two iPAX categories; at 84.3 this car is on the Super Grand Touring B-Spec side. The CCDB still shows only SGT3 as its Starting Class.", calc:false,
-     note:"The CCDB lists 450 hp; Toyota's factory figure is 382 hp — the largest unexplained deviation in the audit sample (Finding 6). iPAX: PI 84.3 — CCDB SGT3 — races in Super Grand Touring B-Spec (82.0–89.9) under the OTA Regulations 2026, §6.4."}
+     weight:3389, hp:450, susp:70, drive:"RWD", lbhp:7.53, whp:87.82, pi:84.3, approx:false, cls:"Super Grand Touring B-Spec",
+     ipax:"Super Grand Touring B-Spec", champ:"PI 84.3 — Super Grand Touring B-Spec (82.0–89.9) under the OTA Regulations 2026, §6.4.", calc:false,
+     note:"The CCDB lists 450 hp; Toyota's factory figure is 382 hp — the largest unexplained deviation in the audit sample (Finding 6). Class: PI 84.3 — Super Grand Touring B-Spec (82.0–89.9) under the OTA Regulations 2026, §6.4."}
   ];
 
   /* ---------- base car list ---------- */
@@ -1060,10 +1047,10 @@
   var makes = [], classes = [];
   CARS.forEach(function(c){
     if (makes.indexOf(c.make) < 0) makes.push(c.make);
-    if (c.cls && classes.indexOf(c.cls) < 0) classes.push(c.cls);
+    if (c.ipax && classes.indexOf(c.ipax) < 0) classes.push(c.ipax);
   });
   makes.sort(); 
-  var bandOrder = ["T3","T2","T1","GT4","GT3","GT2","GT1","SGT3","SGT2","SGT1","Mod3","Mod2","Mod1","Open"];
+  var bandOrder = ["Touring B-Spec","Touring A-Spec","Grand Touring C-Spec","Grand Touring B-Spec","Grand Touring A-Spec","Super Grand Touring B-Spec","Super Grand Touring A-Spec","Open/Modified"];
   classes.sort(function(a,b){ return bandOrder.indexOf(a)-bandOrder.indexOf(b); });
   makes.forEach(function(m){ var o=document.createElement("option"); o.value=m; o.textContent=m; makeEl.appendChild(o); });
   classes.forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; classEl.appendChild(o); });
@@ -1074,7 +1061,7 @@
     return CARS.filter(function(c){
       if (q && c.name.toLowerCase().indexOf(q) < 0) return false;
       if (m && c.make !== m) return false;
-      if (cl && c.cls !== cl) return false;
+      if (cl && c.ipax !== cl) return false;
       return true;
     });
   }
@@ -1108,7 +1095,7 @@
         "<td data-lbl='Drive'>" + c.drive + "</td>" +
         "<td class='num' data-lbl='SUSP'>" + fmt(c.susp) + "</td>" +
         "<td class='num' data-lbl='Base PI'>" + piTxt + "</td>" +
-        "<td data-lbl='Class'>" + (c.cls ? "<span class='class-pill'>" + c.cls + "</span>" : "<span class='class-pill grey'>—</span>") + "</td>";
+        "<td data-lbl='Class'>" + (c.ipax ? "<span class='ipax-pill'>" + c.ipax + "</span>" : "<span class='class-pill grey'>—</span>") + "</td>";
       tr.addEventListener("click", function(){ openCarDetail(idx); });
       tr.addEventListener("keydown", function(e){
         if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openCarDetail(idx); }
@@ -1174,8 +1161,7 @@
       dg("LBS per HP", c.lbhp.toFixed(2)) +
       dg("W/HP Index", c.whp.toFixed(2)) +
       dg("Base PI", c.pi.toFixed(1)) +
-      dg("Base Class (CCDB)", "<span class='class-pill'>" + c.cls + "</span>") +
-      dg("iPAX Category (2026) — races in", c.ipax ? "<span class='ipax-pill'>" + c.ipax + "</span>" : "—") +
+      dg("Class", c.ipax ? "<span class='ipax-pill'>" + c.ipax + "</span>" : "—") +
     "</div>";
 
     html += "<h4 class='detail-sec'>How this PI is calculated</h4>" +
@@ -1186,7 +1172,7 @@
       "<p class='note' style='margin-top:.55rem'>Base PI uses curb weight only. In a PIP Schedule the driver weight is added before lb/hp is computed, which lowers the PI — that's why a schedule PI can differ from the base-list PI for the same car.</p>";
 
     if (c.champ){
-      html += "<div class='champ-callout'><b>iPAX category — the class this car actually races in:</b> " + c.champ + "</div>";
+      html += "<div class='champ-callout'><b>Class:</b> " + c.champ + "</div>";
     }
     if (c.note){
       html += "<div class='detail-note'><b>Notes:</b> " + c.note + "</div>";
@@ -1231,11 +1217,10 @@
 
   /* ---------- PIP calculator ---------- */
   var BANDS = [
-    {name:"T3", min:0, max:49.9}, {name:"T2", min:50, max:54.9}, {name:"T1", min:55, max:59.9},
-    {name:"GT4", min:60, max:64.9}, {name:"GT3", min:65, max:69.9}, {name:"GT2", min:70, max:74.9},
-    {name:"GT1", min:75, max:79.9}, {name:"SGT3", min:80, max:84.9}, {name:"SGT2", min:85, max:89.9},
-    {name:"SGT1", min:90, max:94.9}, {name:"Mod3", min:95, max:99.9}, {name:"Mod2", min:100, max:109.9},
-    {name:"Mod1", min:110, max:129.9}, {name:"Open", min:130, max:Infinity}
+    {name:"Touring B-Spec", min:0, max:57.9}, {name:"Touring A-Spec", min:58, max:64.9},
+    {name:"Grand Touring C-Spec", min:65, max:69.9}, {name:"Grand Touring B-Spec", min:70, max:74.9},
+    {name:"Grand Touring A-Spec", min:75, max:81.9}, {name:"Super Grand Touring B-Spec", min:82, max:89.9},
+    {name:"Super Grand Touring A-Spec", min:90, max:99.9}, {name:"Open/Modified", min:100, max:Infinity}
   ];
   function classFor(pi){
     for (var i=0;i<BANDS.length;i++){ if (pi <= BANDS[i].max) return BANDS[i]; }
@@ -1307,13 +1292,8 @@
     document.getElementById("startPiOut").value = startPi.toFixed(1);
     document.getElementById("calcCarNote").textContent = note;
     document.getElementById("finalPi").textContent = finalPi.toFixed(1);
-    document.getElementById("finalClass").textContent =
-      band.name + (finalPi < 35 ? " · floor 35 applies" : "");
-    var ipaxBand = ipaxFor(finalPi);
     var ipaxEl = document.getElementById("finalIpax");
-    if (ipaxEl) ipaxEl.textContent = ipaxBand.name;
-    var bothEl = document.getElementById("finalBoth");
-    if (bothEl) bothEl.textContent = "Class (CCDB): " + band.name + " · Championship (iPAX): " + ipaxBand.name;
+    if (ipaxEl) ipaxEl.textContent = band.name + (finalPi < 35 ? " · floor 35 applies" : "");
     document.getElementById("rStart").textContent = startPi.toFixed(1);
     document.getElementById("rTires").textContent = fmtPip(tires);
     document.getElementById("rSusp").textContent = fmtPip(suspP);
