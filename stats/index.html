@@ -41,6 +41,8 @@ tbody tr:hover{background:#f2f0e8}
 .note{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.5}
 .refs{display:grid;grid-template-columns:1fr auto;row-gap:6px;font-size:15px}
 footer{color:var(--muted);font-size:13px;margin-top:32px;line-height:1.6}
+select{font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%;max-width:420px}
+.sitelabel{font-size:13px;color:var(--muted);margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -48,11 +50,13 @@ footer{color:var(--muted);font-size:13px;margin-top:32px;line-height:1.6}
 <h1>Stats Dashboard</h1>
 <div class="sub">Last updated: December 9, 2026 · Play data as of Dec 7–8, 2026 (Play reports lag 1–2 days)</div>
 
-<h2>Ontario Vendor Events page traffic</h2>
-<div id="oveTraffic"></div>
-
-<h2>Ontario Track Days+ page traffic</h2>
-<div id="otdTraffic"></div>
+<h2>Page traffic</h2>
+<div class="sitelabel">Site</div>
+<select id="siteSel">
+  <option value="ove">Ontario Vendor Events</option>
+  <option value="otd">Ontario Track Days+</option>
+</select>
+<div id="traffic" style="margin-top:12px"></div>
 
 <h2>Google Play apps — 8292116 Canada Inc.</h2>
 <div class="panel">
@@ -67,16 +71,17 @@ footer{color:var(--muted);font-size:13px;margin-top:32px;line-height:1.6}
 <footer>Sources: GoatCounter (page traffic) and Google Play Console (app stats), read December 9, 2026. Purchases: Play shows $0.00 revenue and no purchase data for every app so far. This page is a snapshot — figures are refreshed when the stats are next read.</footer>
 </div>
 <script>
-const OVE = [["2026-10-24", 31], ["2026-10-25", 34], ["2026-10-26", 13], ["2026-10-27", 18], ["2026-10-28", 15], ["2026-10-29", 51], ["2026-10-30", 27], ["2026-10-31", 15], ["2026-11-01", 70], ["2026-11-02", 75], ["2026-11-03", 55], ["2026-11-04", 26], ["2026-11-05", 34], ["2026-11-06", 82], ["2026-11-07", 136], ["2026-11-08", 74], ["2026-11-09", 48], ["2026-11-10", 85], ["2026-11-11", 82], ["2026-11-12", 46], ["2026-11-13", 54], ["2026-11-14", 51], ["2026-11-15", 50], ["2026-11-16", 66], ["2026-11-17", 25], ["2026-11-18", 34], ["2026-11-19", 31], ["2026-11-20", 28], ["2026-11-21", 41], ["2026-11-22", 61], ["2026-11-23", 42], ["2026-11-24", 40], ["2026-11-25", 35], ["2026-11-26", 40], ["2026-11-27", 60], ["2026-11-28", 103], ["2026-11-29", 96], ["2026-11-30", 54], ["2026-12-01", 47], ["2026-12-02", 32], ["2026-12-03", 36], ["2026-12-04", 25], ["2026-12-05", 44], ["2026-12-06", 32], ["2026-12-07", 38], ["2026-12-08", 32], ["2026-12-09", 14]];
-const OTD = [["2026-11-18", 6], ["2026-11-19", 12], ["2026-11-20", 13], ["2026-11-21", 0], ["2026-11-22", 1], ["2026-11-23", 0], ["2026-11-24", 10], ["2026-11-25", 5], ["2026-11-26", 2], ["2026-11-27", 1], ["2026-11-28", 0], ["2026-11-29", 4], ["2026-11-30", 0], ["2026-12-01", 1], ["2026-12-02", 0], ["2026-12-03", 0], ["2026-12-04", 0], ["2026-12-05", 2], ["2026-12-06", 0], ["2026-12-07", 1], ["2026-12-08", 0]];
+const SITES = {
+  ove: { series: [["2026-10-24", 31], ["2026-10-25", 34], ["2026-10-26", 13], ["2026-10-27", 18], ["2026-10-28", 15], ["2026-10-29", 51], ["2026-10-30", 27], ["2026-10-31", 15], ["2026-11-01", 70], ["2026-11-02", 75], ["2026-11-03", 55], ["2026-11-04", 26], ["2026-11-05", 34], ["2026-11-06", 82], ["2026-11-07", 136], ["2026-11-08", 74], ["2026-11-09", 48], ["2026-11-10", 85], ["2026-11-11", 82], ["2026-11-12", 46], ["2026-11-13", 54], ["2026-11-14", 51], ["2026-11-15", 50], ["2026-11-16", 66], ["2026-11-17", 25], ["2026-11-18", 34], ["2026-11-19", 31], ["2026-11-20", 28], ["2026-11-21", 41], ["2026-11-22", 61], ["2026-11-23", 42], ["2026-11-24", 40], ["2026-11-25", 35], ["2026-11-26", 40], ["2026-11-27", 60], ["2026-11-28", 103], ["2026-11-29", 96], ["2026-11-30", 54], ["2026-12-01", 47], ["2026-12-02", 32], ["2026-12-03", 36], ["2026-12-04", 25], ["2026-12-05", 44], ["2026-12-06", 32], ["2026-12-07", 38], ["2026-12-08", 32], ["2026-12-09", 14]], refs: [["Facebook",570],["ChatGPT",498],["No referrer",269],["Google",34],["Internal (site links)",28],["Instagram (ig)",21],["Bing",19],["Instagram (l.instagram.com)",13]], since: 'since Oct 24' },
+  otd: { series: [["2026-11-18", 6], ["2026-11-19", 12], ["2026-11-20", 13], ["2026-11-21", 0], ["2026-11-22", 1], ["2026-11-23", 0], ["2026-11-24", 10], ["2026-11-25", 5], ["2026-11-26", 2], ["2026-11-27", 1], ["2026-11-28", 0], ["2026-11-29", 4], ["2026-11-30", 0], ["2026-12-01", 1], ["2026-12-02", 0], ["2026-12-03", 0], ["2026-12-04", 0], ["2026-12-05", 2], ["2026-12-06", 0], ["2026-12-07", 1], ["2026-12-08", 0]], refs: [["Facebook",29],["No referrer",21]], since: 'since Nov 18' }
+};
 const APPS = [{"name": "Ontario Vendor Events", "active": 33, "activeDate": "Dec 8", "monthly": [9, 30, 4], "mad": 37, "note": "Dashboard last-28-days installs: 28. Install base 82.4%."}, {"name": "FreezerStash", "active": 2, "activeDate": "Dec 7", "monthly": [4, 23, 4], "mad": 9, "note": "Device acquisitions up 82% in the last 28 days."}, {"name": "TripShare: Vacation Countdown", "active": 6, "activeDate": "Dec 7", "monthly": [1, 24, 2], "mad": 3, "note": ""}, {"name": "BoothTag: Price Sign Maker", "active": 2, "activeDate": "Dec 7", "monthly": [1, 3, null], "mad": 3, "note": "December figure not displayed by Play yet."}, {"name": "RowMinder: Row Counter", "active": 1, "activeDate": "Dec 7", "monthly": [1, null, null], "mad": 1, "note": "Only October's monthly figure is displayed by Play."}, {"name": "GrubVerdict: Dinner Decider", "active": 1, "activeDate": "Dec 7", "monthly": null, "mad": null, "note": "Live Dec 3, 2026 \u2014 Play shows only Dec 5\u20137 so far; monthly download figures not displayed yet."}, {"name": "MapleMargin", "active": 1, "activeDate": "Dec 7", "monthly": null, "mad": 2, "note": "Play does not display monthly download figures for this app yet."}, {"name": "BITS \u2014 Blood in the Snow", "active": 1, "activeDate": "Dec 7", "monthly": null, "mad": 1, "note": "No purchase products set up on this app."}, {"name": "WiggleAwake: Dance Alarm", "active": null, "activeDate": "", "monthly": null, "mad": null, "note": "Live Dec 8, 2026 \u2014 Play data not populated yet."}];
-const REFS_OVE = [["Facebook",570],["ChatGPT",498],["No referrer",269],["Google",34],["Internal (site links)",28],["Instagram (ig)",21],["Bing",19],["Instagram (l.instagram.com)",13]];
-const REFS_OTD = [["Facebook",29],["No referrer",21]];
 const fmt = n => n.toLocaleString('en-CA');
 const sum = a => a.reduce((x,y)=>x+y,0);
 
-function trafficSection(elId, series, refs, sinceLabel){
-  const el = document.getElementById(elId);
+function renderTraffic(site){
+  const {series, refs, since} = SITES[site];
+  const el = document.getElementById('traffic');
   const totalAll = sum(series.map(d=>d[1]));
   const today = series[series.length-1][1];
   const last7 = sum(series.slice(-7).map(d=>d[1]));
@@ -87,7 +92,7 @@ function trafficSection(elId, series, refs, sinceLabel){
     + '<div class="card"><div class="n">'+fmt(today)+'</div><div class="l">Visits today</div></div>'
     + '<div class="card"><div class="n">'+fmt(last7)+'</div><div class="l">Last 7 days</div></div>'
     + '<div class="card"><div class="n">'+fmt(last30)+'</div><div class="l">Last 30 days</div></div>'
-    + '<div class="card"><div class="n">'+fmt(totalAll)+'</div><div class="l">All time ('+sinceLabel+')</div></div>'
+    + '<div class="card"><div class="n">'+fmt(totalAll)+'</div><div class="l">All time ('+since+')</div></div>'
     + '<div class="card"><div class="n">'+peak[1]+' · '+peak[0]+'</div><div class="l">Busiest day</div></div>'
     + '</div>'
     + '<div class="panel"><div class="btns">'
@@ -115,8 +120,8 @@ function trafficSection(elId, series, refs, sinceLabel){
   const refsEl = el.querySelector('.refs');
   refs.forEach(([n,c])=>{ const a=document.createElement('div'); a.textContent=n; const b=document.createElement('div'); b.textContent=fmt(c); refsEl.append(a,b); });
 }
-trafficSection('oveTraffic', OVE, REFS_OVE, 'since Oct 24');
-trafficSection('otdTraffic', OTD, REFS_OTD, 'since Nov 18');
+document.getElementById('siteSel').onchange = e => renderTraffic(e.target.value);
+renderTraffic('ove');
 
 const MONTHS=['Oct 2026','Nov 2026','Dec 2026'];
 const body = document.getElementById('appsBody');
