@@ -25,7 +25,8 @@ h2{font-size:19px;margin:28px 0 10px}
 .bar{flex:1 0 6px;background:var(--accent2);border-radius:3px 3px 0 0;min-height:2px;cursor:pointer}
 .bar:hover,.bar.sel{background:var(--accent)}
 .readout{font-size:14px;color:var(--muted);margin-top:10px;min-height:20px}
-table{width:100%;border-collapse:collapse;font-size:15px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:580px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:600;font-size:13px}
 tbody tr{cursor:pointer}
@@ -68,10 +69,12 @@ select{font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radiu
 
 <h2>Google Play apps — 8292116 Canada Inc.</h2>
 <div class="panel">
+  <div class="tablewrap">
   <table>
     <thead><tr><th>App</th><th class="num">Downloads*</th><th class="num">Active installs</th><th class="num">Monthly active devices</th><th>Purchases</th></tr></thead>
     <tbody id="appsBody"></tbody>
   </table>
+  </div>
   <div class="note">*Play shows no single all-time total. Downloads = Play's monthly device-acquisition figures for Oct–Dec 2026 summed. Active installs = Play's “Installed audience” (latest). Tap an app for its monthly drill-down.</div>
   <div class="drill" id="drill"></div>
 </div>
