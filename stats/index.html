@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stats Dashboard — Paul Murray</title>
-<meta name="description" content="Traffic and Google Play stats for Paul Murray's sites and apps: Ontario Vendor Events page visits, downloads, active installs and purchases.">
+<meta name="description" content="Traffic and Google Play stats for Paul Murray's sites and apps: Ontario Vendor Events and Ontario Track Days+ page visits, downloads, active installs and purchases.">
 <style>
 :root{--bg:#f7f5f0;--card:#fff;--ink:#22271f;--muted:#6b7263;--line:#e3e0d5;--accent:#5F7052;--accent2:#8aa07e}
 *{box-sizing:border-box}
@@ -17,7 +17,7 @@ h2{font-size:19px;margin:28px 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
 .card .n{font-size:26px;font-weight:700}
 .card .l{color:var(--muted);font-size:13px;margin-top:2px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
 .btns{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .btns button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
 .btns button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -49,26 +49,10 @@ footer{color:var(--muted);font-size:13px;margin-top:32px;line-height:1.6}
 <div class="sub">Last updated: December 9, 2026 · Play data as of Dec 7–8, 2026 (Play reports lag 1–2 days)</div>
 
 <h2>Ontario Vendor Events page traffic</h2>
-<div class="cards">
-  <div class="card"><div class="n" id="cToday">–</div><div class="l">Visits today</div></div>
-  <div class="card"><div class="n" id="c7">–</div><div class="l">Last 7 days</div></div>
-  <div class="card"><div class="n" id="c30">–</div><div class="l">Last 30 days</div></div>
-  <div class="card"><div class="n" id="cAll">–</div><div class="l">All time (since Oct 24)</div></div>
-  <div class="card"><div class="n" id="cPeak">–</div><div class="l">Busiest day</div></div>
-</div>
-<div class="panel" style="margin-top:12px">
-  <div class="btns">
-    <button data-range="7">7 days</button>
-    <button data-range="30" class="on">30 days</button>
-    <button data-range="0">All history</button>
-  </div>
-  <div class="chart" id="chart"></div>
-  <div class="readout" id="readout">Tap a bar to see that day.</div>
-</div>
-<div class="panel" style="margin-top:12px">
-  <div class="refs" id="refs"></div>
-  <div class="note">Top referrers, last 30 days (GoatCounter).</div>
-</div>
+<div id="oveTraffic"></div>
+
+<h2>Ontario Track Days+ page traffic</h2>
+<div id="otdTraffic"></div>
 
 <h2>Google Play apps — 8292116 Canada Inc.</h2>
 <div class="panel">
@@ -83,38 +67,57 @@ footer{color:var(--muted);font-size:13px;margin-top:32px;line-height:1.6}
 <footer>Sources: GoatCounter (page traffic) and Google Play Console (app stats), read December 9, 2026. Purchases: Play shows $0.00 revenue and no purchase data for every app so far. This page is a snapshot — figures are refreshed when the stats are next read.</footer>
 </div>
 <script>
-const SERIES = [["2026-10-24", 31], ["2026-10-25", 34], ["2026-10-26", 13], ["2026-10-27", 18], ["2026-10-28", 15], ["2026-10-29", 51], ["2026-10-30", 27], ["2026-10-31", 15], ["2026-11-01", 70], ["2026-11-02", 75], ["2026-11-03", 55], ["2026-11-04", 26], ["2026-11-05", 34], ["2026-11-06", 82], ["2026-11-07", 136], ["2026-11-08", 74], ["2026-11-09", 48], ["2026-11-10", 85], ["2026-11-11", 82], ["2026-11-12", 46], ["2026-11-13", 54], ["2026-11-14", 51], ["2026-11-15", 50], ["2026-11-16", 66], ["2026-11-17", 25], ["2026-11-18", 34], ["2026-11-19", 31], ["2026-11-20", 28], ["2026-11-21", 41], ["2026-11-22", 61], ["2026-11-23", 42], ["2026-11-24", 40], ["2026-11-25", 35], ["2026-11-26", 40], ["2026-11-27", 60], ["2026-11-28", 103], ["2026-11-29", 96], ["2026-11-30", 54], ["2026-12-01", 47], ["2026-12-02", 32], ["2026-12-03", 36], ["2026-12-04", 25], ["2026-12-05", 44], ["2026-12-06", 32], ["2026-12-07", 38], ["2026-12-08", 32], ["2026-12-09", 14]];
+const OVE = [["2026-10-24", 31], ["2026-10-25", 34], ["2026-10-26", 13], ["2026-10-27", 18], ["2026-10-28", 15], ["2026-10-29", 51], ["2026-10-30", 27], ["2026-10-31", 15], ["2026-11-01", 70], ["2026-11-02", 75], ["2026-11-03", 55], ["2026-11-04", 26], ["2026-11-05", 34], ["2026-11-06", 82], ["2026-11-07", 136], ["2026-11-08", 74], ["2026-11-09", 48], ["2026-11-10", 85], ["2026-11-11", 82], ["2026-11-12", 46], ["2026-11-13", 54], ["2026-11-14", 51], ["2026-11-15", 50], ["2026-11-16", 66], ["2026-11-17", 25], ["2026-11-18", 34], ["2026-11-19", 31], ["2026-11-20", 28], ["2026-11-21", 41], ["2026-11-22", 61], ["2026-11-23", 42], ["2026-11-24", 40], ["2026-11-25", 35], ["2026-11-26", 40], ["2026-11-27", 60], ["2026-11-28", 103], ["2026-11-29", 96], ["2026-11-30", 54], ["2026-12-01", 47], ["2026-12-02", 32], ["2026-12-03", 36], ["2026-12-04", 25], ["2026-12-05", 44], ["2026-12-06", 32], ["2026-12-07", 38], ["2026-12-08", 32], ["2026-12-09", 14]];
+const OTD = [["2026-11-18", 6], ["2026-11-19", 12], ["2026-11-20", 13], ["2026-11-21", 0], ["2026-11-22", 1], ["2026-11-23", 0], ["2026-11-24", 10], ["2026-11-25", 5], ["2026-11-26", 2], ["2026-11-27", 1], ["2026-11-28", 0], ["2026-11-29", 4], ["2026-11-30", 0], ["2026-12-01", 1], ["2026-12-02", 0], ["2026-12-03", 0], ["2026-12-04", 0], ["2026-12-05", 2], ["2026-12-06", 0], ["2026-12-07", 1], ["2026-12-08", 0]];
 const APPS = [{"name": "Ontario Vendor Events", "active": 33, "activeDate": "Dec 8", "monthly": [9, 30, 4], "mad": 37, "note": "Dashboard last-28-days installs: 28. Install base 82.4%."}, {"name": "FreezerStash", "active": 2, "activeDate": "Dec 7", "monthly": [4, 23, 4], "mad": 9, "note": "Device acquisitions up 82% in the last 28 days."}, {"name": "TripShare: Vacation Countdown", "active": 6, "activeDate": "Dec 7", "monthly": [1, 24, 2], "mad": 3, "note": ""}, {"name": "BoothTag: Price Sign Maker", "active": 2, "activeDate": "Dec 7", "monthly": [1, 3, null], "mad": 3, "note": "December figure not displayed by Play yet."}, {"name": "RowMinder: Row Counter", "active": 1, "activeDate": "Dec 7", "monthly": [1, null, null], "mad": 1, "note": "Only October's monthly figure is displayed by Play."}, {"name": "GrubVerdict: Dinner Decider", "active": 1, "activeDate": "Dec 7", "monthly": null, "mad": null, "note": "Live Dec 3, 2026 \u2014 Play shows only Dec 5\u20137 so far; monthly download figures not displayed yet."}, {"name": "MapleMargin", "active": 1, "activeDate": "Dec 7", "monthly": null, "mad": 2, "note": "Play does not display monthly download figures for this app yet."}, {"name": "BITS \u2014 Blood in the Snow", "active": 1, "activeDate": "Dec 7", "monthly": null, "mad": 1, "note": "No purchase products set up on this app."}, {"name": "WiggleAwake: Dance Alarm", "active": null, "activeDate": "", "monthly": null, "mad": null, "note": "Live Dec 8, 2026 \u2014 Play data not populated yet."}];
-const REFS = [["Facebook",570],["ChatGPT",498],["No referrer",269],["Google",34],["Internal (site links)",28],["Instagram (ig)",21],["Bing",19],["Instagram (l.instagram.com)",13]];
+const REFS_OVE = [["Facebook",570],["ChatGPT",498],["No referrer",269],["Google",34],["Internal (site links)",28],["Instagram (ig)",21],["Bing",19],["Instagram (l.instagram.com)",13]];
+const REFS_OTD = [["Facebook",29],["No referrer",21]];
 const fmt = n => n.toLocaleString('en-CA');
 const sum = a => a.reduce((x,y)=>x+y,0);
-const totalAll = sum(SERIES.map(d=>d[1]));
-document.getElementById('cAll').textContent = fmt(totalAll);
-document.getElementById('cToday').textContent = fmt(SERIES[SERIES.length-1][1]);
-document.getElementById('c7').textContent = fmt(sum(SERIES.slice(-7).map(d=>d[1])));
-document.getElementById('c30').textContent = fmt(sum(SERIES.slice(-30).map(d=>d[1])));
-const peak = SERIES.reduce((a,b)=> b[1]>a[1]?b:a);
-document.getElementById('cPeak').textContent = peak[1] + ' · ' + peak[0];
-const chart = document.getElementById('chart'), readout = document.getElementById('readout');
-function draw(range){
-  const data = range===0 ? SERIES : SERIES.slice(-range);
-  const max = Math.max(...data.map(d=>d[1]),1);
-  chart.innerHTML='';
-  data.forEach(([day,v])=>{
-    const b=document.createElement('div'); b.className='bar';
-    b.style.height = Math.max(2, Math.round(v/max*150))+'px';
-    b.title = day+': '+v;
-    b.onclick=()=>{ document.querySelectorAll('.bar').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); readout.textContent = day+' — '+v+' visit'+(v===1?'':'s'); };
-    chart.appendChild(b);
+
+function trafficSection(elId, series, refs, sinceLabel){
+  const el = document.getElementById(elId);
+  const totalAll = sum(series.map(d=>d[1]));
+  const today = series[series.length-1][1];
+  const last7 = sum(series.slice(-7).map(d=>d[1]));
+  const last30 = sum(series.slice(-30).map(d=>d[1]));
+  const peak = series.reduce((a,b)=> b[1]>a[1]?b:a);
+  el.innerHTML =
+    '<div class="cards">'
+    + '<div class="card"><div class="n">'+fmt(today)+'</div><div class="l">Visits today</div></div>'
+    + '<div class="card"><div class="n">'+fmt(last7)+'</div><div class="l">Last 7 days</div></div>'
+    + '<div class="card"><div class="n">'+fmt(last30)+'</div><div class="l">Last 30 days</div></div>'
+    + '<div class="card"><div class="n">'+fmt(totalAll)+'</div><div class="l">All time ('+sinceLabel+')</div></div>'
+    + '<div class="card"><div class="n">'+peak[1]+' · '+peak[0]+'</div><div class="l">Busiest day</div></div>'
+    + '</div>'
+    + '<div class="panel"><div class="btns">'
+    + '<button data-range="7">7 days</button><button data-range="30" class="on">30 days</button><button data-range="0">All history</button></div>'
+    + '<div class="chart"></div><div class="readout">Tap a bar to see that day.</div></div>'
+    + '<div class="panel"><div class="refs"></div><div class="note">Top referrers, last 30 days (GoatCounter).</div></div>';
+  const chart = el.querySelector('.chart'), readout = el.querySelector('.readout');
+  function draw(range){
+    const data = range===0 ? series : series.slice(-range);
+    const max = Math.max(...data.map(d=>d[1]),1);
+    chart.innerHTML='';
+    data.forEach(([day,v])=>{
+      const b=document.createElement('div'); b.className='bar';
+      b.style.height = Math.max(2, Math.round(v/max*150))+'px';
+      b.title = day+': '+v;
+      b.onclick=()=>{ chart.querySelectorAll('.bar').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); readout.textContent = day+' — '+v+' visit'+(v===1?'':'s'); };
+      chart.appendChild(b);
+    });
+    readout.textContent = 'Showing '+data.length+' days · total '+fmt(sum(data.map(d=>d[1])))+' visits. Tap a bar to see that day.';
+  }
+  el.querySelectorAll('.btns button').forEach(btn=>{
+    btn.onclick=()=>{ el.querySelectorAll('.btns button').forEach(x=>x.classList.remove('on')); btn.classList.add('on'); draw(parseInt(btn.dataset.range)); };
   });
-  readout.textContent = 'Showing '+data.length+' days · total '+fmt(sum(data.map(d=>d[1])))+' visits. Tap a bar to see that day.';
+  draw(30);
+  const refsEl = el.querySelector('.refs');
+  refs.forEach(([n,c])=>{ const a=document.createElement('div'); a.textContent=n; const b=document.createElement('div'); b.textContent=fmt(c); refsEl.append(a,b); });
 }
-document.querySelectorAll('.btns button').forEach(btn=>{
-  btn.onclick=()=>{ document.querySelectorAll('.btns button').forEach(x=>x.classList.remove('on')); btn.classList.add('on'); draw(parseInt(btn.dataset.range)); };
-});
-draw(30);
-const refsEl = document.getElementById('refs');
-REFS.forEach(([n,c])=>{ const a=document.createElement('div'); a.textContent=n; const b=document.createElement('div'); b.textContent=fmt(c); refsEl.append(a,b); });
+trafficSection('oveTraffic', OVE, REFS_OVE, 'since Oct 24');
+trafficSection('otdTraffic', OTD, REFS_OTD, 'since Nov 18');
+
 const MONTHS=['Oct 2026','Nov 2026','Dec 2026'];
 const body = document.getElementById('appsBody');
 APPS.map(a=>({...a, dl: a.monthly? sum(a.monthly.filter(v=>v!==null)) : null}))
