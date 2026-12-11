@@ -14,33 +14,77 @@
 {"@context":"https://schema.org","@type":"Organization","name":"8292116 Canada Inc.","url":"https://m00sechw.github.io/","email":"paul.murrayp@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Whitby","addressRegion":"ON","addressCountry":"CA"}}
 </script>
 <style>
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:880px;margin:0 auto;padding:24px 18px 48px;color:#1a1a1a;line-height:1.55}
-h1{font-size:2rem;margin:.2em 0}.sub{color:#555;margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:24px}
-.card{border:1px solid #ddd;border-radius:14px;padding:18px}
-.card h2{font-size:1.15rem;margin:.1em 0 .3em}.card p{margin:.3em 0 .8em;color:#444}
-.btn{display:inline-block;background:#1a73e8;color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:600}
-.more{color:#1a73e8;text-decoration:none;font-weight:600}
-footer{margin-top:40px;color:#666;font-size:.9rem;border-top:1px solid #eee;padding-top:16px}
+:root{--bg:#f7f5f0;--mint:#e6f3ec;--card:#fffdf8;--ink:#1d2421;--mut:#6f6a5f;--teal:#00695c;--teal2:#009688;--line:#e5ded2;--cream:#fff3d9}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);margin:0;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:22px 18px 52px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.9rem;color:var(--mut)}
+.brand{font-weight:900;color:var(--ink);text-decoration:none}.brand b{color:var(--teal)}
+.hero{text-align:center;background:linear-gradient(180deg,var(--mint),rgba(230,243,236,0));border-radius:24px;padding:42px 22px 30px;margin-top:16px}
+.eyebrow{font-size:.68rem;letter-spacing:.17em;font-weight:900;color:var(--teal);text-transform:uppercase}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:2.7rem;line-height:1.05;letter-spacing:-.02em;margin:.25em 0 .3em}
+h1 span{color:var(--teal2)}
+.sub{color:var(--mut);max-width:560px;margin:0 auto 18px;font-size:1.05rem}
+.cta{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 22px}
+.cta:hover{background:var(--teal2)}
+.trust{font-size:.85rem;color:var(--mut);margin-top:14px}.trust b{color:var(--teal)}
+h2.sec{font-family:Georgia,"Times New Roman",serif;font-size:1.7rem;margin:34px 0 2px}
+.lede{color:var(--mut);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:0 8px 24px rgba(0,60,50,.06);display:flex;flex-direction:column}
+.card.featured{background:var(--cream)}
+.tag{align-self:flex-start;background:var(--mint);color:var(--teal);border-radius:999px;padding:4px 10px;font-size:.62rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.card h2{font-family:Georgia,"Times New Roman",serif;font-size:1.3rem;margin:.55em 0 .25em;line-height:1.2}
+.card p{color:var(--mut);margin:.2em 0 .8em;font-size:.95rem}
+.price{font-size:.85rem;font-weight:800;margin:auto 0 12px}
+.btn{display:inline-block;align-self:flex-start;background:var(--teal);color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:700;font-size:.92rem}
+.btn:hover{background:var(--teal2)}
+.links{margin-top:12px;font-size:.9rem}
+.more{color:var(--teal);text-decoration:none;font-weight:700}
+.more:hover{text-decoration:underline}
+.also{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:18px;margin-top:26px}
+.also p{margin:0;color:var(--mut)}
+footer{margin-top:36px;color:var(--mut);font-size:.9rem;border-top:1px solid var(--line);padding-top:16px;text-align:center}
+footer a{color:var(--teal)}
+/* app pages */
+.appwrap{max-width:780px}
+.back a{color:var(--teal);text-decoration:none;font-weight:700;font-size:.92rem}
+.apphero{background:linear-gradient(180deg,var(--mint),rgba(230,243,236,0));border-radius:24px;padding:34px 26px 26px;margin-top:14px}
+.apphero h1{font-size:2.3rem}
+.lead{font-size:1.12rem;margin:.2em 0 .6em}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:20px 24px;margin-top:16px;box-shadow:0 8px 24px rgba(0,60,50,.05)}
+.panel h2{font-family:Georgia,"Times New Roman",serif;margin:.1em 0 .35em;font-size:1.35rem}
+.panel p,.panel li{color:#3d443f}
+a{color:var(--teal)}
+@media(max-width:560px){h1{font-size:2.1rem}.apphero h1{font-size:1.8rem}.hero{padding:32px 16px 24px}}
 </style>
 </head>
 <body>
-<header>
-<h1>Android Apps by 8292116 Canada Inc.</h1>
-<p class="sub">Practical, private, device-only Android apps — made in Whitby, Ontario, and available on Google Play. No accounts, and no data collected by the apps themselves.</p>
+<div class="wrap">
+<div class="top"><a class="brand" href="./"><b>8292116</b> Canada Inc.</a><span>Android apps · Whitby, Ontario</span></div>
+<header class="hero">
+<div class="eyebrow">Made in Whitby, Ontario</div>
+<h1>Small apps for <span>busy makers.</span></h1>
+<p class="sub">Find the market, price the product, print the sign — then find out if the day actually paid.</p>
+<a class="cta" href="#apps">Browse the apps</a>
+<div class="trust"><b>✓</b> No accounts &nbsp;·&nbsp; <b>✓</b> Data stays on your phone &nbsp;·&nbsp; <b>✓</b> Mostly one-time unlocks, not subscriptions</div>
+<p class="sub" style="margin-top:16px;font-size:.95rem">Practical, private, device-only Android apps by 8292116 Canada Inc. — available on Google Play. No accounts, and no data collected by the apps themselves.</p>
 </header>
+<h2 class="sec" id="apps">Start with the market</h2>
+<p class="lede">One job each. No bloated all-in-one.</p>
 <div class="grid">
-<section class="card"><h2>Ontario Vendor Events</h2><p>Find craft shows, vendor markets and maker events across Ontario — dates, locations, vendor fees and how to apply.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.ontariovendorevents.app">Get it on Google Play</a><br><br><a class="more" href="apps/ontario-vendor-events/">About this app →</a></section>
-<section class="card"><h2>BoothTag: Price Sign Maker</h2><p>Make clean, readable price signs for your market booth, quickly and offline.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.boothtag.app">Get it on Google Play</a><br><br><a class="more" href="apps/boothtag/">About this app →</a> · <a class="more" href="boothtag-privacy.html">Privacy policy</a></section>
-<section class="card"><h2>TripShare: Vacation Countdown</h2><p>Count down to your trip, plan it together, and share the countdown with travel companions — receiving is always free.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.tripsharecountdown.app">Get it on Google Play</a><br><br><a class="more" href="apps/tripshare/">About this app →</a> · <a class="more" href="tripshare-privacy.html">Privacy policy</a></section>
-<section class="card"><h2>MapleMargin: Maker Pricing Calculator</h2><p>Price handmade products properly in Canada — materials, channel fees for Square and Etsy, and provincial tax, without counting tax as profit.</p><a class="btn" href="https://play.google.com/store/apps/details?id=ca.maplemargin.app">Get it on Google Play</a><br><br><a class="more" href="apps/maplemargin/">About this app →</a> · <a class="more" href="maplemargin-privacy.html">Privacy policy</a></section>
-<section class="card"><h2>FreezerStash</h2><p>Know what is in your freezer. Log food with barcode scanning and photos, and use it before it goes to waste.</p><a class="btn" href="https://play.google.com/store/apps/details?id=ca.freezerstash.app">Get it on Google Play</a><br><br><a class="more" href="apps/freezerstash/">About this app →</a> · <a class="more" href="freezerstash-privacy.html">Privacy policy</a></section>
-<section class="card"><h2>GrubVerdict: Dinner Decider</h2><p>End the "what's for dinner?" loop — a pass-and-play decider for 2–4 people on one phone. Swipe, match, eat.</p><a class="btn" href="https://play.google.com/store/apps/details?id=ca.grubverdict.app">Get it on Google Play</a><br><br><a class="more" href="apps/grubverdict/">About this app →</a> · <a class="more" href="privacy-grubverdict.html">Privacy policy</a></section>
-<section class="card"><h2>WiggleAwake: Dance Alarm</h2><p>An alarm clock you can't snooze your way out of — dance, squat or jump in front of the camera to stop it. Snooze is rationed.</p><a class="btn" href="https://play.google.com/store/apps/details?id=ca.wiggleawake.app">Get it on Google Play</a><br><br><a class="more" href="apps/wiggleawake/">About this app →</a> · <a class="more" href="wiggleawake-privacy.html">Privacy policy</a></section>
-<section class="card"><h2>Ontario Track Days+</h2><p>Ontario car track days in one place — HPDE, open lapping, driver schools and Time Attack dates with fees, reminders and new-date digests. Free, no account.</p><a class="btn" href="https://play.google.com/store/apps/details?id=ca.ontariotrackdays.app">Get it on Google Play</a><br><br><a class="more" href="apps/ontario-track-days/">About this app →</a> · <a class="more" href="https://ontariotrackdays.github.io/privacy.html">Privacy policy</a></section>
-<section class="card"><h2>RowMinder</h2><p>Row counters and project tracking for knitters and crocheters, with photos and notes — all on your device.</p><a class="btn" href="https://play.google.com/store/apps/details?id=ca.rowminder.app">Get it on Google Play</a><br><br><a class="more" href="apps/rowminder/">About this app →</a> · <a class="more" href="privacy-rowminder.html">Privacy policy</a></section>
+<section class="card featured"><span class="tag">For vendors</span><h2>Ontario Vendor Events</h2><p>Find craft shows, vendor markets and maker events across Ontario — dates, locations, vendor fees and how to apply.</p><div class="price">Free · Booth Buddy Pro $29.99/yr CAD</div><a class="btn" href="https://play.google.com/store/apps/details?id=com.ontariovendorevents.app">Get it on Google Play</a><div class="links"><a class="more" href="apps/ontario-vendor-events/">About this app →</a></div></section>
+<section class="card"><span class="tag">Booth display</span><h2>BoothTag: Price Sign Maker</h2><p>Make clean, readable price signs for your market booth, quickly and offline.</p><div class="price">Free · CA$9.99 one-time unlock</div><a class="btn" href="https://play.google.com/store/apps/details?id=com.boothtag.app">Get it on Google Play</a><div class="links"><a class="more" href="apps/boothtag/">About this app →</a> · <a class="more" href="boothtag-privacy.html">Privacy policy</a></div></section>
+<section class="card"><span class="tag">Travel</span><h2>TripShare: Vacation Countdown</h2><p>Count down to your trip, plan it together, and share the countdown with travel companions — receiving is always free.</p><div class="price">Free · US$0.99 one-time unlock</div><a class="btn" href="https://play.google.com/store/apps/details?id=com.tripsharecountdown.app">Get it on Google Play</a><div class="links"><a class="more" href="apps/tripshare/">About this app →</a> · <a class="more" href="tripshare-privacy.html">Privacy policy</a></div></section>
+<section class="card"><span class="tag">Pricing</span><h2>MapleMargin: Maker Pricing Calculator</h2><p>Price handmade products properly in Canada — materials, channel fees for Square and Etsy, and provincial tax, without counting tax as profit.</p><div class="price">Free · CA$4.99 one-time unlock</div><a class="btn" href="https://play.google.com/store/apps/details?id=ca.maplemargin.app">Get it on Google Play</a><div class="links"><a class="more" href="apps/maplemargin/">About this app →</a> · <a class="more" href="maplemargin-privacy.html">Privacy policy</a></div></section>
+<section class="card"><span class="tag">At home</span><h2>FreezerStash</h2><p>Know what is in your freezer. Log food with barcode scanning and photos, and use it before it goes to waste.</p><div class="price">Free · CA$4.99 one-time unlock</div><a class="btn" href="https://play.google.com/store/apps/details?id=ca.freezerstash.app">Get it on Google Play</a><div class="links"><a class="more" href="apps/freezerstash/">About this app →</a> · <a class="more" href="freezerstash-privacy.html">Privacy policy</a></div></section>
+<section class="card"><span class="tag">Dinner</span><h2>GrubVerdict: Dinner Decider</h2><p>End the "what's for dinner?" loop — a pass-and-play decider for 2–4 people on one phone. Swipe, match, eat.</p><div class="price">Free · CA$4.99 one-time unlock</div><a class="btn" href="https://play.google.com/store/apps/details?id=ca.grubverdict.app">Get it on Google Play</a><div class="links"><a class="more" href="apps/grubverdict/">About this app →</a> · <a class="more" href="privacy-grubverdict.html">Privacy policy</a></div></section>
+<section class="card"><span class="tag">Wake up</span><h2>WiggleAwake: Dance Alarm</h2><p>An alarm clock you can't snooze your way out of — dance, squat or jump in front of the camera to stop it. Snooze is rationed.</p><div class="price">Free · CA$4.99 one-time unlock</div><a class="btn" href="https://play.google.com/store/apps/details?id=ca.wiggleawake.app">Get it on Google Play</a><div class="links"><a class="more" href="apps/wiggleawake/">About this app →</a> · <a class="more" href="wiggleawake-privacy.html">Privacy policy</a></div></section>
+<section class="card"><span class="tag">Track days</span><h2>Ontario Track Days+</h2><p>Ontario car track days in one place — HPDE, open lapping, driver schools and Time Attack dates with fees, reminders and new-date digests. Free, no account.</p><div class="price">Always free</div><a class="btn" href="https://play.google.com/store/apps/details?id=ca.ontariotrackdays.app">Get it on Google Play</a><div class="links"><a class="more" href="apps/ontario-track-days/">About this app →</a> · <a class="more" href="https://ontariotrackdays.github.io/privacy.html">Privacy policy</a></div></section>
+<section class="card"><span class="tag">Knitting & crochet</span><h2>RowMinder</h2><p>Row counters and project tracking for knitters and crocheters, with photos and notes — all on your device.</p><div class="price">Free · CA$0.99 one-time unlock</div><a class="btn" href="https://play.google.com/store/apps/details?id=ca.rowminder.app">Get it on Google Play</a><div class="links"><a class="more" href="apps/rowminder/">About this app →</a> · <a class="more" href="privacy-rowminder.html">Privacy policy</a></div></section>
 </div>
-<p style="margin-top:28px">Also from 8292116 Canada Inc.: <a class="more" href="pj/">PJ's Imagination Station</a> — a children's picture-book series by Paul Murray. All four adventures — <em>A Space Adventure</em>, <em>A Grand Prix Adventure</em>, <em>An Ocean Adventure</em> and <em>A Dinosaur Adventure</em> — are out now in paperback and Kindle editions.</p>
+<div class="also"><p>Also from 8292116 Canada Inc.: Also from 8292116 Canada Inc.: <a class="more" href="pj/">PJ's Imagination Station</a> — a children's picture-book series by Paul Murray. All four adventures — <em>A Space Adventure</em>, <em>A Grand Prix Adventure</em>, <em>An Ocean Adventure</em> and <em>A Dinosaur Adventure</em> — are out now in paperback and Kindle editions.</p></div>
 <footer><p>8292116 Canada Inc. · Whitby, Ontario, Canada · <a href="mailto:paul.murrayp@gmail.com">paul.murrayp@gmail.com</a></p><p>Address: 25 Brookdale Cres, Whitby, ON L1P 1J4, Canada</p></footer>
+</div>
 </body>
 </html>
