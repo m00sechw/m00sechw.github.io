@@ -14,27 +14,73 @@
 {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "GrubVerdict: Dinner Decider", "operatingSystem": "Android", "applicationCategory": "LifestyleApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "author": {"@type": "Organization", "name": "8292116 Canada Inc.", "url": "https://m00sechw.github.io/"}, "url": "https://m00sechw.github.io/apps/grubverdict/", "downloadUrl": "https://play.google.com/store/apps/details?id=ca.grubverdict.app"}
 </script>
 <style>
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px 18px 48px;color:#1a1a1a;line-height:1.6}
-.btn{display:inline-block;background:#1a73e8;color:#fff;text-decoration:none;padding:12px 18px;border-radius:9px;font-weight:700;font-size:1.05rem}
-a{color:#1a73e8}footer{margin-top:40px;color:#666;font-size:.9rem;border-top:1px solid #eee;padding-top:16px}
+:root{--bg:#f7f5f0;--mint:#e6f3ec;--card:#fffdf8;--ink:#1d2421;--mut:#6f6a5f;--teal:#00695c;--teal2:#009688;--line:#e5ded2;--cream:#fff3d9}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);margin:0;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:22px 18px 52px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.9rem;color:var(--mut)}
+.brand{font-weight:900;color:var(--ink);text-decoration:none}.brand b{color:var(--teal)}
+.hero{text-align:center;background:linear-gradient(180deg,var(--mint),rgba(230,243,236,0));border-radius:24px;padding:42px 22px 30px;margin-top:16px}
+.eyebrow{font-size:.68rem;letter-spacing:.17em;font-weight:900;color:var(--teal);text-transform:uppercase}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:2.7rem;line-height:1.05;letter-spacing:-.02em;margin:.25em 0 .3em}
+h1 span{color:var(--teal2)}
+.sub{color:var(--mut);max-width:560px;margin:0 auto 18px;font-size:1.05rem}
+.cta{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 22px}
+.cta:hover{background:var(--teal2)}
+.trust{font-size:.85rem;color:var(--mut);margin-top:14px}.trust b{color:var(--teal)}
+h2.sec{font-family:Georgia,"Times New Roman",serif;font-size:1.7rem;margin:34px 0 2px}
+.lede{color:var(--mut);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:0 8px 24px rgba(0,60,50,.06);display:flex;flex-direction:column}
+.card.featured{background:var(--cream)}
+.tag{align-self:flex-start;background:var(--mint);color:var(--teal);border-radius:999px;padding:4px 10px;font-size:.62rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.card h2{font-family:Georgia,"Times New Roman",serif;font-size:1.3rem;margin:.55em 0 .25em;line-height:1.2}
+.card p{color:var(--mut);margin:.2em 0 .8em;font-size:.95rem}
+.price{font-size:.85rem;font-weight:800;margin:auto 0 12px}
+.btn{display:inline-block;align-self:flex-start;background:var(--teal);color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:700;font-size:.92rem}
+.btn:hover{background:var(--teal2)}
+.links{margin-top:12px;font-size:.9rem}
+.more{color:var(--teal);text-decoration:none;font-weight:700}
+.more:hover{text-decoration:underline}
+.also{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:18px;margin-top:26px}
+.also p{margin:0;color:var(--mut)}
+footer{margin-top:36px;color:var(--mut);font-size:.9rem;border-top:1px solid var(--line);padding-top:16px;text-align:center}
+footer a{color:var(--teal)}
+/* app pages */
+.appwrap{max-width:780px}
+.back a{color:var(--teal);text-decoration:none;font-weight:700;font-size:.92rem}
+.apphero{background:linear-gradient(180deg,var(--mint),rgba(230,243,236,0));border-radius:24px;padding:34px 26px 26px;margin-top:14px}
+.apphero h1{font-size:2.3rem}
+.lead{font-size:1.12rem;margin:.2em 0 .6em}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:20px 24px;margin-top:16px;box-shadow:0 8px 24px rgba(0,60,50,.05)}
+.panel h2{font-family:Georgia,"Times New Roman",serif;margin:.1em 0 .35em;font-size:1.35rem}
+.panel p,.panel li{color:#3d443f}
+a{color:var(--teal)}
+@media(max-width:560px){h1{font-size:2.1rem}.apphero h1{font-size:1.8rem}.hero{padding:32px 16px 24px}}
 </style>
 </head>
 <body>
-<p><a href="../../">← All apps by 8292116 Canada Inc.</a></p>
+<div class="wrap appwrap">
+<header class="apphero">
+<p class="back"><a href="../../">← All apps by 8292116 Canada Inc.</a></p>
+<div class="eyebrow">Dinner</div>
 <h1>GrubVerdict: Dinner Decider</h1>
-<p><strong>Dinner, decided. No arguing.</strong></p>
+<p class="lead"><strong>Dinner, decided. No arguing.</strong></p>
 <p>GrubVerdict ends the nightly "What do you want for dinner?" loop in about a minute. It's a pass-and-play decider for 2 to 4 people on one phone: pick a mode — Make It (cook at home), Take Out, or Eat Out — each player swipes the same dinner cards blind, and the first dinner everyone said yes to is the verdict. If nobody agrees, Sudden Death and the wheel settle it. Allergies are hard exclusions and Preferences &amp; Allergies settings are always free.</p>
 <p><a class="btn" href="https://play.google.com/store/apps/details?id=ca.grubverdict.app">Get GrubVerdict on Google Play</a></p>
-<h2>Who it is for</h2>
-<p>Couples, families and roommates who are tired of deciding dinner by committee every single night.</p>
-<h2>Good to know</h2>
+<div class="price">Free · CA$4.99 one-time unlock</div>
+</header>
+<section class="panel"><h2>Who it is for</h2>
+<p>Couples, families and roommates who are tired of deciding dinner by committee every single night.</p></section>
+<section class="panel"><h2>Good to know</h2>
 <ul>
 <li>Free to download on Google Play: unlimited 2-player rounds, all 3 modes, all standard decks, and the full Preferences, Allergies and Dislikes settings.</li>
 <li>One-time unlock is CA$4.99 — no subscription, no ads. Unlock adds 3–4 players, custom cards, full history and stats, and the Sudden Death and wheel tiebreakers.</li>
 <li>No account, no analytics, works fully offline. Your history and preferences never leave your phone.</li>
 <li>Privacy policy: https://m00sechw.github.io/privacy-grubverdict.html</li>
-</ul>
+</ul></section>
 <p><a href="../../privacy-grubverdict.html">Privacy policy</a></p>
 <footer><p>8292116 Canada Inc. · Whitby, Ontario, Canada · <a href="mailto:Paul.dev.murray@gmail.com">Paul.dev.murray@gmail.com</a></p></footer>
+</div>
 </body>
 </html>
