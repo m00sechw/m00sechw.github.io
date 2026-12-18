@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evergreen &amp; Ember — Get Cozy | Hand-Poured in Whitby, Ontario</title>
+<meta name="description" content="Design mockup: Evergreen & Ember wax melts, room sprays and car diffusers, hand-poured in Whitby, Ontario. Get Cozy.">
+<style>
+  :root{
+    --cream:#F7F7F4;
+    --green:rgb(23,58,40);
+    --green-deep:#12291c;
+    --flame:rgb(233,104,25);
+    --flame-soft:#f6e3d3;
+    --taupe:rgb(110,100,90);
+    --ink:#26302a;
+    --card:#ffffff;
+    --line:#e3e0d6;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--cream);color:var(--ink);line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;color:var(--green)}
+  a{color:var(--green)}
+  img,svg{display:block;max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .announce{
+    background:var(--green);color:var(--cream);text-align:center;
+    font-size:.82rem;letter-spacing:.04em;padding:9px 16px;
+  }
+  .announce strong{color:#f4b183;font-weight:600}
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(247,247,244,.96);
+    border-bottom:1px solid var(--line);backdrop-filter:blur(6px);
+  }
+  .header-in{display:flex;align-items:center;gap:16px;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+  .logo-mark{width:38px;height:38px}
+  .logo-text{line-height:1.1}
+  .logo-text .name{font-family:Georgia,serif;font-size:1.22rem;color:var(--green);letter-spacing:.01em}
+  .logo-text .tag{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--flame)}
+  nav{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  nav a{
+    text-decoration:none;color:var(--ink);font-size:.92rem;padding:8px 10px;border-radius:999px;
+  }
+  nav a:hover{background:var(--flame-soft);color:var(--green)}
+  nav a.soon{color:var(--taupe)}
+  nav a.soon em{font-style:normal;color:var(--flame);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+  .cart-btn{
+    display:inline-flex;align-items:center;gap:7px;background:var(--green);color:var(--cream) !important;
+    padding:9px 16px !important;border-radius:999px;font-weight:600;
+  }
+  .cart-btn:hover{background:var(--green-deep)}
+  .cart-btn svg{width:16px;height:16px}
+  .hero{
+    background:
+      radial-gradient(ellipse 70% 90% at 85% 10%, rgba(233,104,25,.20), transparent 60%),
+      radial-gradient(ellipse 60% 80% at 8% 95%, rgba(23,58,40,.16), transparent 60%),
+      linear-gradient(160deg,#fdfcf8 0%,var(--cream) 55%,#efe9dc 100%);
+    border-bottom:1px solid var(--line);overflow:hidden;
+  }
+  .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:64px 0 72px}
+  .eyebrow{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--flame);font-weight:700;margin-bottom:14px}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.04;margin-bottom:18px}
+  .hero h1 .accent{color:var(--flame)}
+  .hero p.lede{font-size:1.13rem;color:#43514a;max-width:32rem;margin-bottom:28px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:600;border-radius:999px;
+    padding:14px 28px;font-size:1rem;transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--flame);color:#fff}
+  .btn-primary:hover{background:#cf5710}
+  .btn-ghost{background:transparent;color:var(--green);border:2px solid var(--green)}
+  .btn-ghost:hover{background:var(--green);color:var(--cream)}
+  .hero-note{margin-top:20px;font-size:.9rem;color:var(--taupe)}
+  .hero-panel{
+    background:linear-gradient(165deg,var(--green) 0%,var(--green-deep) 100%);
+    border-radius:24px;padding:34px 28px 26px;color:var(--cream);
+    box-shadow:0 24px 50px rgba(18,41,28,.28);
+  }
+  .hero-panel .panel-title{font-family:Georgia,serif;font-size:1.3rem;margin-bottom:4px}
+  .hero-panel .panel-sub{font-size:.9rem;color:#c9d6cc;margin-bottom:20px}
+  .ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+  .ladder div{background:rgba(247,247,244,.08);border:1px solid rgba(247,247,244,.16);border-radius:14px;padding:14px 6px}
+  .ladder .n{font-family:Georgia,serif;font-size:1.5rem;color:#f4b183}
+  .ladder .p{font-size:.95rem;font-weight:600}
+  .ladder .u{font-size:.72rem;color:#c9d6cc;text-transform:uppercase;letter-spacing:.08em}
+  .hero-panel .panel-foot{margin-top:18px;font-size:.88rem;color:#c9d6cc;text-align:center}
+  section{padding:64px 0}
+  .section-head{text-align:center;max-width:40rem;margin:0 auto 40px}
+  .section-head h2{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:10px}
+  .section-head p{color:#43514a}
+  .collections{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .collection{
+    border-radius:var(--radius);padding:30px 26px;min-height:230px;color:var(--cream);
+    display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;
+    text-decoration:none;
+  }
+  .collection svg{position:absolute;top:18px;right:18px;width:74px;height:74px;opacity:.9}
+  .collection .kicker{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+  .collection h3{color:var(--cream);font-size:1.55rem;margin-bottom:6px}
+  .collection p{font-size:.93rem;opacity:.92;max-width:16rem}
+  .collection .go{margin-top:14px;font-weight:700;font-size:.9rem;letter-spacing:.04em}
+  .collection.winter{background:linear-gradient(155deg,#1d4a32,var(--green-deep))}
+  .collection.everyday{background:linear-gradient(155deg,#8a6a4a,#5f4630)}
+  .collection.candles{background:linear-gradient(155deg,#c2540f,#8a3a08)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .product{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+  }
+  .product .art{height:170px;display:flex;align-items:center;justify-content:center;position:relative}
+  .product .art svg{height:128px;width:auto}
+  .badge{
+    position:absolute;top:12px;left:12px;background:var(--flame);color:#fff;font-size:.68rem;
+    font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;
+  }
+  .badge.green{background:var(--green)}
+  .product .body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
+  .product .cat{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe);margin-bottom:5px}
+  .product h3{font-size:1.22rem;margin-bottom:6px}
+  .product .desc{font-size:.93rem;color:#43514a;flex:1}
+  .product .price-row{display:flex;align-items:baseline;justify-content:space-between;margin-top:16px;gap:10px}
+  .price{font-family:Georgia,serif;font-size:1.3rem;color:var(--green)}
+  .price small{font-size:.8rem;color:var(--taupe);font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+  .shop-link{font-weight:700;text-decoration:none;color:var(--flame);white-space:nowrap}
+  .shop-link:hover{text-decoration:underline}
+  .scent-list{margin-top:10px;font-size:.86rem;color:var(--taupe);line-height:1.7}
+  .soon-band{
+    background:linear-gradient(150deg,var(--green-deep),var(--green) 60%,#1d4a32);
+    color:var(--cream);border-radius:24px;padding:48px 40px;
+    display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;
+  }
+  .soon-band h2{color:var(--cream);font-size:clamp(1.8rem,3.6vw,2.4rem);margin-bottom:10px}
+  .soon-band p{color:#d7e2d9;max-width:34rem}
+  .soon-band .scents{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+  .soon-band .scents span{
+    border:1px solid rgba(247,247,244,.4);border-radius:999px;padding:6px 14px;font-size:.88rem;
+  }
+  .soon-band .jar-art{width:150px}
+  .story{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  .story-art{
+    background:linear-gradient(160deg,#f3ecdd,#e9dfc9);border-radius:24px;padding:36px;
+    display:flex;align-items:center;justify-content:center;min-height:320px;
+  }
+  .story-art svg{width:min(300px,80%)}
+  .story h2{font-size:clamp(1.9rem,4vw,2.5rem);margin-bottom:16px}
+  .story p{color:#43514a;margin-bottom:14px}
+  .story .sig{font-family:Georgia,serif;font-style:italic;color:var(--flame);font-size:1.15rem}
+  .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .info{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;
+  }
+  .info .icon{
+    width:48px;height:48px;border-radius:14px;background:var(--flame-soft);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .info .icon svg{width:26px;height:26px}
+  .info h3{font-size:1.2rem;margin-bottom:8px}
+  .info p,.info li{font-size:.95rem;color:#43514a}
+  .info ul{list-style:none}
+  .info li{padding:5px 0;border-bottom:1px dashed var(--line)}
+  .info li:last-child{border-bottom:none}
+  .info li strong{color:var(--green)}
+  .favours{
+    background:linear-gradient(150deg,#fdf6ec,#f6e9d6);border:1px solid #ecdcc2;
+    border-radius:24px;padding:48px 40px;text-align:center;
+  }
+  .favours h2{font-size:clamp(1.8rem,3.6vw,2.4rem);margin-bottom:12px}
+  .favours p{color:#43514a;max-width:36rem;margin:0 auto 24px}
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .review{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+  }
+  .stars{color:var(--flame);letter-spacing:.18em;font-size:1rem;margin-bottom:12px}
+  .review blockquote{font-family:Georgia,serif;font-size:1.05rem;color:var(--ink);margin-bottom:14px;line-height:1.5}
+  .review .who{font-size:.85rem;color:var(--taupe)}
+  .sample-tag{
+    display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    background:#efe9dc;color:var(--taupe);border-radius:999px;padding:3px 9px;margin-bottom:12px;
+  }
+  .newsletter{background:var(--green);color:var(--cream);border-radius:24px;padding:52px 40px;text-align:center}
+  .newsletter h2{color:var(--cream);font-size:clamp(1.8rem,3.6vw,2.4rem);margin-bottom:10px}
+  .newsletter p{color:#d7e2d9;max-width:32rem;margin:0 auto 26px}
+  .newsletter form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .newsletter input{
+    font:inherit;padding:14px 20px;border-radius:999px;border:none;min-width:min(320px,85vw);
+    background:var(--cream);color:var(--ink);
+  }
+  .newsletter button{
+    font:inherit;font-weight:700;padding:14px 30px;border-radius:999px;border:none;
+    background:var(--flame);color:#fff;cursor:pointer;
+  }
+  .newsletter .fine{margin-top:16px;font-size:.82rem;color:#a9bdae}
+  footer{background:var(--green-deep);color:#c9d6cc;padding:56px 0 34px;margin-top:64px}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:40px}
+  footer h3{color:var(--cream);font-size:1.15rem;margin-bottom:14px}
+  footer p,footer li{font-size:.93rem}
+  footer ul{list-style:none}
+  footer li{padding:4px 0}
+  footer a{color:#f4b183;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .footer-logo{font-family:Georgia,serif;font-size:1.5rem;color:var(--cream);margin-bottom:8px}
+  .stay-cozy{font-family:Georgia,serif;font-style:italic;color:#f4b183;font-size:1.1rem;margin-top:14px}
+  .footer-bottom{
+    border-top:1px solid rgba(247,247,244,.15);padding-top:22px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem;
+  }
+  .mock-note{
+    background:rgba(233,104,25,.16);border:1px solid rgba(233,104,25,.45);color:#f6c9a8;
+    border-radius:10px;padding:10px 16px;font-size:.86rem;margin-bottom:26px;text-align:center;
+  }
+  @media (max-width:880px){
+    .hero-in{grid-template-columns:1fr;padding:44px 0 52px}
+    .collections,.grid,.info-grid,.reviews{grid-template-columns:1fr}
+    .story{grid-template-columns:1fr}
+    .soon-band{grid-template-columns:1fr;padding:38px 26px}
+    .soon-band .jar-art{margin:0 auto}
+    .footer-grid{grid-template-columns:1fr}
+    nav a{padding:7px 8px;font-size:.88rem}
+    .logo-text .name{font-size:1.08rem}
+    section{padding:46px 0}
+    .favours,.newsletter{padding:38px 24px}
+  }
+  @media (min-width:881px) and (max-width:1020px){
+    .grid,.info-grid,.reviews{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">Free local delivery on orders <strong>$35+</strong> &nbsp;·&nbsp; Free Canada-wide shipping on orders <strong>$100+</strong> &nbsp;·&nbsp; Hand-poured in Whitby, Ontario</div>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="Evergreen and Ember home">
+      <svg class="logo-mark" viewBox="0 0 48 48" role="img" aria-label="Evergreen tree and ember flame mark">
+        <path d="M24 4 L34 20 H28.5 L37 33 H11 L19.5 20 H14 Z" fill="rgb(23,58,40)"/>
+        <rect x="22" y="33" width="4" height="6" fill="rgb(110,100,90)"/>
+        <path d="M24 24 c3.2 3.4 4.6 5.6 4.6 8 a4.6 4.6 0 1 1 -9.2 0 c0-2.4 1.4-4.6 4.6-8z" fill="rgb(233,104,25)"/>
+      </svg>
+      <span class="logo-text">
+        <span class="name">Evergreen &amp; Ember</span><br>
+        <span class="tag">Get Cozy</span>
+      </span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#melts">Shop Melts</a>
+      <a href="#sprays">Room Sprays</a>
+      <a href="#diffusers">Car Diffusers</a>
+      <a href="#candles" class="soon">Candles <em>Coming Soon</em></a>
+      <a href="#favours">Favours</a>
+      <a href="#story">Our Story</a>
+      <a class="cart-btn" href="https://evergreen-n-ember.square.site/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Shop
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow">Hand-poured in Whitby, Ontario</p>
+        <h1>Get <span class="accent">Cozy.</span></h1>
+        <p class="lede">Small-batch wax melts, room sprays, and car diffusers poured by hand in Whitby — warm, familiar scents made to turn an ordinary evening into the best part of the day.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://evergreen-n-ember.square.site/" target="_blank" rel="noopener">Shop the Collection</a>
+          <a class="btn btn-ghost" href="#candles">Candles — Coming Soon</a>
+        </div>
+        <p class="hero-note">No tax added at checkout — the price you see is the price you pay.</p>
+      </div>
+      <div class="hero-art">
+        <div class="hero-panel">
+          <p class="panel-title">Wax Melt Bundle Ladder</p>
+          <p class="panel-sub">Mix and match any scents — the more you cozy up with, the less each one costs.</p>
+          <div class="ladder">
+            <div><div class="n">1</div><div class="p">$10</div><div class="u">melt</div></div>
+            <div><div class="n">2</div><div class="p">$19</div><div class="u">melts</div></div>
+            <div><div class="n">3</div><div class="p">$27</div><div class="u">melts</div></div>
+            <div><div class="n">4</div><div class="p">$34</div><div class="u">melts</div></div>
+          </div>
+          <p class="panel-foot">Wickless melts for your favourite warmer — all of the scent, none of the flame.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section aria-label="Collections">
+    <div class="wrap">
+      <div class="collections">
+        <a class="collection winter" href="#melts">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 6 L54 30 H46 L60 52 H20 L34 30 H26 Z" fill="rgba(247,247,244,.9)"/><rect x="37" y="52" width="6" height="9" fill="rgba(247,247,244,.7)"/><circle cx="18" cy="18" r="2.4" fill="#f4b183"/><circle cx="64" cy="14" r="2" fill="#f4b183"/><circle cx="58" cy="66" r="2.2" fill="#f4b183"/></svg>
+          <span class="kicker">Limited Season</span>
+          <h3>Winter Collection</h3>
+          <p>Frosted Forest, Christmas Morning, Candy Cane Mochaccino and friends — here while the snow is.</p>
+          <span class="go">Shop Winter →</span>
+        </a>
+        <a class="collection everyday" href="#melts">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="18" y="26" width="44" height="38" rx="6" fill="rgba(247,247,244,.92)"/><rect x="18" y="26" width="44" height="10" rx="5" fill="#f4b183"/><circle cx="30" cy="50" r="5" fill="rgb(23,58,40)"/><circle cx="50" cy="50" r="5" fill="rgb(233,104,25)"/></svg>
+          <span class="kicker">Year-Round Favourites</span>
+          <h3>Everyday Scents</h3>
+          <p>The melts, sprays, and diffusers our regulars reorder — cozy for every season, not just December.</p>
+          <span class="go">Shop Everyday →</span>
+        </a>
+        <a class="collection candles" href="#candles">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="24" y="30" width="32" height="40" rx="4" fill="rgba(247,247,244,.92)"/><rect x="24" y="30" width="32" height="8" rx="4" fill="rgb(23,58,40)"/><path d="M40 10 c4 4.4 5.8 7.2 5.8 10.4 a5.8 5.8 0 1 1 -11.6 0 C34.2 17.2 36 14.4 40 10z" fill="#ffd9a8"/></svg>
+          <span class="kicker">In the Works</span>
+          <h3>Candles Coming Soon</h3>
+          <p>Our first wicked candles are in testing now. Join the list and be first to light one.</p>
+          <span class="go">Join the List →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="melts" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Customer Favourites</p>
+        <h2>Bestsellers</h2>
+        <p>Poured in small batches, priced simply, and ready for pickup, local delivery, or shipping anywhere in Canada.</p>
+      </div>
+      <div class="grid">
+
+        <article class="product">
+          <div class="art" style="background:linear-gradient(160deg,#eef3ec,#dfe9dc)">
+            <span class="badge">Bundle &amp; Save</span>
+            <svg viewBox="0 0 120 110" role="img" aria-label="Illustrated wax melt clamshell">
+              <rect x="22" y="18" width="76" height="78" rx="8" fill="#fff" stroke="rgb(23,58,40)" stroke-width="3"/>
+              <rect x="22" y="18" width="76" height="18" rx="8" fill="rgb(23,58,40)"/>
+              <circle cx="42" cy="56" r="9" fill="rgb(233,104,25)"/><circle cx="66" cy="56" r="9" fill="#c98a4b"/>
+              <circle cx="42" cy="80" r="9" fill="#7a9a7e"/><circle cx="66" cy="80" r="9" fill="rgb(110,100,90)"/>
+              <rect x="84" y="48" width="4" height="40" rx="2" fill="rgb(23,58,40)" opacity=".35"/>
+            </svg>
+          </div>
+          <div class="body">
+            <p class="cat">Wax Melts · Wickless</p>
+            <h3>Signature Wax Melts</h3>
+            <p class="desc">Hand-poured melts for your warmer. Mix and match: 1 for $10, 2 for $19, 3 for $27, 4 for $34.</p>
+            <p class="scent-list">Snickerdoodle · Spiced Winter Cider · Winter Berry · Frosted Forest · Christmas Gingerbread · Christmas Morning · Fireside Ember · Pink Tinsel · Winter Citrus · Candy Cane Mochaccino · O'Christmas Tree</p>
+            <div class="price-row">
+              <span class="price">$10 <small>each · bundles to $34</small></span>
+              <a class="shop-link" href="https://evergreen-n-ember.square.site/" target="_blank" rel="noopener">Shop →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" id="sprays">
+          <div class="art" style="background:linear-gradient(160deg,#fdf3e3,#f6e3d3)">
+            <svg viewBox="0 0 120 110" role="img" aria-label="Illustrated room spray bottle">
+              <rect x="52" y="8" width="16" height="14" rx="3" fill="rgb(23,58,40)"/>
+              <path d="M60 22 v10" stroke="rgb(23,58,40)" stroke-width="5"/>
+              <rect x="40" y="32" width="40" height="66" rx="9" fill="#fff" stroke="rgb(23,58,40)" stroke-width="3"/>
+              <rect x="40" y="52" width="40" height="30" fill="rgb(233,104,25)"/>
+              <circle cx="60" cy="67" r="8" fill="#fff"/>
+              <path d="M60 61 c2.4 2.6 3.4 4.2 3.4 6 a3.4 3.4 0 1 1 -6.8 0 c0-1.8 1-3.4 3.4-6z" fill="rgb(233,104,25)"/>
+              <circle cx="88" cy="20" r="2.4" fill="rgb(110,100,90)"/><circle cx="96" cy="30" r="1.8" fill="rgb(110,100,90)"/><circle cx="84" cy="34" r="1.5" fill="rgb(110,100,90)"/>
+            </svg>
+          </div>
+          <div class="body">
+            <p class="cat">Room Sprays</p>
+            <h3>Room Sprays</h3>
+            <p class="desc">A quick spritz of cozy for linens, entryways, and anywhere that needs a lift. Two for $25.</p>
+            <p class="scent-list">Clean Lemon · Lavender</p>
+            <div class="price-row">
+              <span class="price">$14 <small>· 2 for $25</small></span>
+              <a class="shop-link" href="https://evergreen-n-ember.square.site/" target="_blank" rel="noopener">Shop →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" id="diffusers">
+          <div class="art" style="background:linear-gradient(160deg,#eef3ec,#e2ebdf)">
+            <svg viewBox="0 0 120 110" role="img" aria-label="Illustrated hanging car diffuser">
+              <path d="M60 6 v22" stroke="rgb(110,100,90)" stroke-width="3" stroke-dasharray="4 4"/>
+              <rect x="48" y="28" width="24" height="12" rx="3" fill="rgb(110,100,90)"/>
+              <rect x="42" y="40" width="36" height="52" rx="10" fill="#fff" stroke="rgb(23,58,40)" stroke-width="3"/>
+              <path d="M42 62 h36 v20 a10 10 0 0 1 -10 10 h-16 a10 10 0 0 1 -10 -10 z" fill="rgb(233,104,25)" opacity=".85"/>
+              <path d="M60 50 c3 3.2 4.4 5.2 4.4 7.6 a4.4 4.4 0 1 1 -8.8 0 c0-2.4 1.4-4.4 4.4-7.6z" fill="rgb(23,58,40)"/>
+            </svg>
+          </div>
+          <div class="body">
+            <p class="cat">Car Diffusers</p>
+            <h3>Hanging Car Diffusers</h3>
+            <p class="desc">Take the cozy on the road. Hangs from your mirror, refills available when it runs low. Two for $18.</p>
+            <p class="scent-list">Refills $8</p>
+            <div class="price-row">
+              <span class="price">$10 <small>· 2 for $18</small></span>
+              <a class="shop-link" href="https://evergreen-n-ember.square.site/" target="_blank" rel="noopener">Shop →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product">
+          <div class="art" style="background:linear-gradient(160deg,#f3ecdd,#e9dfc9)">
+            <span class="badge green">Gift Ready</span>
+            <svg viewBox="0 0 120 110" role="img" aria-label="Illustrated gift bundle">
+              <rect x="26" y="44" width="68" height="52" rx="6" fill="rgb(23,58,40)"/>
+              <rect x="26" y="44" width="68" height="14" rx="6" fill="rgb(233,104,25)"/>
+              <rect x="55" y="44" width="10" height="52" fill="#f4b183"/>
+              <path d="M60 44 c-14 2 -20 -6 -16 -14 c3.4 -6.8 14 -2 16 14z M60 44 c14 2 20 -6 16 -14 c-3.4 -6.8 -14 -2 -16 14z" fill="none" stroke="rgb(233,104,25)" stroke-width="4"/>
+            </svg>
+          </div>
+          <div class="body">
+            <p class="cat">Gift Bundle</p>
+            <h3>Christmas Bundle</h3>
+            <p class="desc">One of everything cozy: a wax melt, a warmer, a car diffuser, and a room spray — ready to give (or keep).</p>
+            <div class="price-row">
+              <span class="price">$40 <small>complete set</small></span>
+              <a class="shop-link" href="https://evergreen-n-ember.square.site/" target="_blank" rel="noopener">Shop →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product">
+          <div class="art" style="background:linear-gradient(160deg,#fdf3e3,#f3e2cb)">
+            <svg viewBox="0 0 120 110" role="img" aria-label="Illustrated wax warmer">
+              <path d="M34 34 h52 l-6 20 h-40 z" fill="rgb(110,100,90)"/>
+              <ellipse cx="60" cy="34" rx="26" ry="6" fill="#8a7a68"/>
+              <ellipse cx="60" cy="33" rx="17" ry="4" fill="rgb(233,104,25)"/>
+              <path d="M44 54 h32 l4 34 a6 6 0 0 1 -6 7 h-28 a6 6 0 0 1 -6 -7 z" fill="#fff" stroke="rgb(23,58,40)" stroke-width="3"/>
+              <path d="M60 64 c3.4 3.6 5 6 5 8.8 a5 5 0 1 1 -10 0 c0-2.8 1.6-5.2 5-8.8z" fill="rgb(233,104,25)"/>
+            </svg>
+          </div>
+          <div class="body">
+            <p class="cat">Warmers &amp; Holders</p>
+            <h3>Holders &amp; Warmers</h3>
+            <p class="desc">Handmade holders made right here in Whitby, plus warmers we've sourced to pair perfectly with our melts.</p>
+            <p class="scent-list">Holders $5 / $8 · handmade</p>
+            <div class="price-row">
+              <span class="price">From $5</span>
+              <a class="shop-link" href="https://evergreen-n-ember.square.site/" target="_blank" rel="noopener">Shop →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product">
+          <div class="art" style="background:linear-gradient(160deg,#e8efe9,#d5e2d6)">
+            <span class="badge">Coming Soon</span>
+            <svg viewBox="0 0 120 110" role="img" aria-label="Illustrated candle jar">
+              <rect x="38" y="36" width="44" height="60" rx="6" fill="#fff" stroke="rgb(23,58,40)" stroke-width="3"/>
+              <rect x="38" y="36" width="44" height="12" rx="6" fill="rgb(23,58,40)"/>
+              <rect x="38" y="66" width="44" height="30" fill="#f3ecdd"/>
+              <path d="M60 12 c4.4 4.8 6.4 7.8 6.4 11.4 a6.4 6.4 0 1 1 -12.8 0 c0-3.6 2-6.6 6.4-11.4z" fill="rgb(233,104,25)"/>
+              <path d="M60 48 v10" stroke="rgb(110,100,90)" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="body">
+            <p class="cat">Wicked Candles</p>
+            <h3>Candles — In Testing</h3>
+            <p class="desc">Our first wicked candles are being test-burned now. Pricing to come — join the list below to hear first.</p>
+            <p class="scent-list">Clean Lemon · Lavender · White Pumpkin &amp; Caramel</p>
+            <div class="price-row">
+              <span class="price">Soon <small>join the list</small></span>
+              <a class="shop-link" href="#newsletter">Notify Me →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="candles" style="padding-top:0">
+    <div class="wrap">
+      <div class="soon-band">
+        <div>
+          <p class="eyebrow" style="color:#f4b183">Coming Soon</p>
+          <h2>Our First Wicked Candles</h2>
+          <p>We've poured melts for a while now — candles are next. Test burns are underway in the workshop, dialing in the perfect wick for each scent before a single one is sold. No shortcuts, no guessing: when they launch, they'll burn the way a candle should.</p>
+          <div class="scents">
+            <span>Clean Lemon</span><span>Lavender</span><span>White Pumpkin &amp; Caramel</span>
+          </div>
+          <p style="margin-top:20px"><a class="btn btn-primary" href="#newsletter">Join the Launch List</a></p>
+        </div>
+        <svg class="jar-art" viewBox="0 0 120 140" role="img" aria-label="Illustrated candle jar with flame">
+          <rect x="30" y="48" width="60" height="80" rx="8" fill="rgba(247,247,244,.96)"/>
+          <rect x="30" y="48" width="60" height="16" rx="8" fill="#12291c"/>
+          <rect x="30" y="92" width="60" height="36" fill="#f3ecdd"/>
+          <path d="M60 14 c6 6.6 8.8 10.8 8.8 15.8 a8.8 8.8 0 1 1 -17.6 0 c0-5 2.8-9.2 8.8-15.8z" fill="rgb(233,104,25)"/>
+          <path d="M60 64 v14" stroke="rgb(110,100,90)" stroke-width="4"/>
+          <text x="60" y="114" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="rgb(23,58,40)">Get Cozy</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="story" style="padding-top:0">
+    <div class="wrap story">
+      <div class="story-art" aria-hidden="true">
+        <svg viewBox="0 0 300 240">
+          <path d="M70 30 L105 92 H88 L118 140 H22 L52 92 H35 Z" fill="rgb(23,58,40)"/>
+          <rect x="64" y="140" width="12" height="22" fill="rgb(110,100,90)"/>
+          <path d="M225 55 L252 102 H239 L262 140 H188 L211 102 H198 Z" fill="#2c5a3e"/>
+          <rect x="220" y="140" width="10" height="20" fill="rgb(110,100,90)"/>
+          <rect x="118" y="120" width="64" height="78" rx="8" fill="#fff" stroke="rgb(23,58,40)" stroke-width="4"/>
+          <rect x="118" y="120" width="64" height="16" rx="8" fill="rgb(23,58,40)"/>
+          <path d="M150 78 c7.4 8 10.8 13 10.8 19 a10.8 10.8 0 1 1 -21.6 0 c0-6 3.4-11 10.8-19z" fill="rgb(233,104,25)"/>
+          <path d="M150 140 v16" stroke="rgb(110,100,90)" stroke-width="4"/>
+          <ellipse cx="150" cy="214" rx="118" ry="10" fill="rgba(23,58,40,.12)"/>
+        </svg>
+      </div>
+      <div>
+        <p class="eyebrow">Our Story</p>
+        <h2>Poured by Hand, Right Here in Whitby</h2>
+        <p>Evergreen &amp; Ember started with a simple idea: home should smell like the best moments in it — fresh baking, a walk through the pines, the first fire of the season. Every melt, spray, and diffuser is made in small batches in Whitby, Ontario, so what arrives at your door was poured, labelled, and packed by hand, not pulled off a warehouse shelf.</p>
+        <p>We keep the lineup tight and the pricing honest. No tax surprises, no inflated "sale" prices — just scents we love, made carefully, priced fairly. When our candles join the family, they'll be held to the same standard: tested properly before they ever reach your table.</p>
+        <p class="sig">Stay Cozy — the Evergreen &amp; Ember workshop</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" aria-label="How it works and delivery">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Good to Know</p>
+        <h2>How It Works</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgb(233,104,25)" stroke-width="2" stroke-linecap="round"><path d="M12 3c2.5 2.8 3.8 4.7 3.8 6.8a3.8 3.8 0 1 1-7.6 0C8.2 7.7 9.5 5.8 12 3z"/><path d="M5 21h14"/></svg></div>
+          <h3>Melts, the Easy Way</h3>
+          <p>Our wax melts are <strong>wickless</strong> — pop one into any electric or tealight warmer and let it melt. All of the scent, none of the flame to watch. When the fragrance fades, let it cool, pop it out, and drop in a fresh one.</p>
+        </div>
+        <div class="info">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgb(233,104,25)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg></div>
+          <h3>Delivery &amp; Pickup</h3>
+          <ul>
+            <li><strong>Local delivery</strong> — Mon &amp; Thu, 5–8pm, within 15 km of Whitby</li>
+            <li><strong>Free delivery</strong> on orders $35+</li>
+            <li><strong>Pickup</strong> — Mon–Fri, 9am–5pm</li>
+          </ul>
+        </div>
+        <div class="info">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgb(233,104,25)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+          <h3>Shipping Across Canada</h3>
+          <ul>
+            <li><strong>$12 flat</strong> on orders under $100</li>
+            <li><strong>Free shipping</strong> on orders $100+</li>
+            <li><strong>No tax added</strong> — totals are totals</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="favours" style="padding-top:0">
+    <div class="wrap">
+      <div class="favours">
+        <p class="eyebrow">Weddings &amp; Parties</p>
+        <h2>Custom Favours, Made to Match Your Day</h2>
+        <p>Car diffusers and room sprays make favours guests actually keep. Choose your scent, add a custom label with your names and date — the label design is always free — and we'll hand-pour the batch for your celebration.</p>
+        <a class="btn btn-primary" href="https://evergreen-n-ember.square.site/event-favours-and-custom-gifts" target="_blank" rel="noopener">See Favours &amp; Custom Gifts</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" aria-label="Customer reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">From Our Customers</p>
+        <h2>Cozy Words</h2>
+        <p>Sample reviews shown for this design mockup — real customer reviews will appear here on the live site.</p>
+      </div>
+      <div class="reviews">
+        <div class="review">
+          <span class="sample-tag">Sample Review</span>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"The whole house smells like Christmas morning. I've already ordered four more."</blockquote>
+          <p class="who">Sample review — placeholder for mockup</p>
+        </div>
+        <div class="review">
+          <span class="sample-tag">Sample Review</span>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"Clean Lemon spray is my go-to before guests arrive. Fresh without being overpowering."</blockquote>
+          <p class="who">Sample review — placeholder for mockup</p>
+        </div>
+        <div class="review">
+          <span class="sample-tag">Sample Review</span>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"Ordered Monday, delivered Thursday evening. Local, handmade, and it shows."</blockquote>
+          <p class="who">Sample review — placeholder for mockup</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="newsletter" style="padding-top:0">
+    <div class="wrap">
+      <div class="newsletter">
+        <p class="eyebrow" style="color:#f4b183">The Cozy List</p>
+        <h2>Be First to Know</h2>
+        <p>New scents, seasonal collections, market dates — and first dibs when our wicked candles launch. One friendly email now and then, never spam.</p>
+        <form action="#" method="get" onsubmit="return false" aria-label="Newsletter signup (mockup)">
+          <input type="email" name="email" placeholder="Your email address" aria-label="Email address">
+          <button type="submit">Join the List</button>
+        </form>
+        <p class="fine">Mockup form — signup will be connected on the live site.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="mock-note">Design mockup — not the live store. Shopping happens at our Square store; product artwork above is illustration, not photography.</p>
+    <div class="footer-grid">
+      <div>
+        <p class="footer-logo">Evergreen &amp; Ember</p>
+        <p>Hand-poured wax melts, room sprays, and car diffusers from Whitby, Ontario. Small batches, honest prices, scents that feel like home.</p>
+        <p class="stay-cozy">Stay Cozy.</p>
+      </div>
+      <div>
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="#melts">Wax Melts</a></li>
+          <li><a href="#sprays">Room Sprays</a></li>
+          <li><a href="#diffusers">Car Diffusers</a></li>
+          <li><a href="#candles">Candles — Coming Soon</a></li>
+          <li><a href="https://evergreen-n-ember.square.site/event-favours-and-custom-gifts" target="_blank" rel="noopener">Favours &amp; Custom Gifts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Delivery &amp; Shipping</h3>
+        <ul>
+          <li>Local delivery Mon &amp; Thu 5–8pm (15 km of Whitby)</li>
+          <li>Free local delivery on orders $35+</li>
+          <li>Pickup Mon–Fri 9am–5pm</li>
+          <li>Canada-wide shipping $12 · free $100+</li>
+          <li>No tax added — totals are totals</li>
+        </ul>
+        <h3 style="margin-top:22px">Follow Along</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/evergreen.n.ember/" target="_blank" rel="noopener">Instagram @evergreen.n.ember</a></li>
+          <li>Facebook @evergreen.n.ember</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Evergreen &amp; Ember · Whitby, Ontario</span>
+      <span>Get Cozy · Stay Cozy</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
