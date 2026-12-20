@@ -83,7 +83,7 @@
   .today-strip a{margin-left:auto;color:var(--wine-deep);font-weight:700;text-underline-offset:3px;padding:6px 0}
 
   /* ---------- sections ---------- */
-  section{padding:52px 0}
+  section{padding:52px 0;scroll-margin-top:64px}
   .sec-head{max-width:40rem;margin-bottom:28px}
   .sec-head h2{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:900;color:var(--wine-deep)}
   .sec-head h2 em{font-style:italic;font-weight:600;color:var(--wine-bright)}
@@ -129,6 +129,27 @@
   @media(min-width:880px){.food-photos img{height:340px}}
   .food-photos figcaption{font-size:.86rem;color:#e3cdb4;margin-top:8px;text-align:center;font-style:italic;
     font-family:"Playfair Display",Georgia,serif}
+
+  /* order direct */
+  .order-paths{display:grid;gap:14px}
+  @media(min-width:880px){.order-paths{grid-template-columns:repeat(3,1fr)}}
+  .order-path{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;
+    display:flex;flex-direction:column}
+  .order-path .step{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;
+    color:var(--brass);font-size:1rem;margin-bottom:8px}
+  .order-path h3{font-size:1.35rem;color:var(--wine-deep);margin-bottom:8px}
+  .order-path p{color:var(--muted);font-size:.96rem;margin:0 0 18px}
+  .order-path .btn{margin-top:auto;justify-content:center;text-align:center}
+  .order-path.is-now{background:var(--wine);border-color:var(--wine);color:var(--cream);
+    box-shadow:0 10px 28px rgba(74,14,30,.30)}
+  .order-path.is-now h3{color:#fff}
+  .order-path.is-now p{color:#f0dfd0}
+  .order-path.is-now .step{color:var(--brass-soft)}
+  .concept-tag{align-self:flex-start;background:var(--cream-2);color:var(--wine);
+    font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    padding:3px 10px;border-radius:999px;margin-bottom:12px}
+  .order-note{margin:18px auto 0;max-width:44rem;text-align:center;color:var(--muted);font-size:.97rem}
+  .order-note strong{color:var(--wine-deep)}
 
   /* entertainment */
   .ent-grid{display:grid;gap:26px;align-items:center}
@@ -193,6 +214,7 @@
     <nav class="topnav" aria-label="Page sections">
       <a href="#specials">Specials</a>
       <a href="#menu">Menu</a>
+      <a href="#order">Order Direct</a>
       <a href="#entertainment">Live Music</a>
       <a href="#visit">Hours &amp; Location</a>
     </nav>
@@ -292,6 +314,48 @@
     </div>
   </section>
 
+  <!-- ORDER DIRECT -->
+  <section id="order">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>Hungry? Order <em>direct.</em></h2>
+        <p>Skip the delivery apps — no marked-up prices, no mystery menus. Order
+          straight from the pub and pay what you'd pay at the bar, daily specials
+          included.</p>
+      </div>
+      <div class="order-paths">
+        <article class="order-path is-now">
+          <div class="step">One — today</div>
+          <h3>Call for takeout</h3>
+          <p>The way it works right now: ring the pub, tell us what you're craving,
+            and it'll be hot and ready when you swing by Mary Street.</p>
+          <a class="btn btn-call" href="tel:+19054305699">Call 905-430-5699</a>
+        </article>
+        <article class="order-path">
+          <span class="concept-tag">Coming with the new site</span>
+          <div class="step">Two</div>
+          <h3>Order online for pickup</h3>
+          <p>Browse the menu, tap in your order, pay online, and pick it up at the
+            pub — no phone tag, no app markup on your wings.</p>
+          <a class="btn btn-wine" href="tel:+19054305699">Start a pickup order</a>
+        </article>
+        <article class="order-path">
+          <span class="concept-tag">Coming with the new site</span>
+          <div class="step">Three</div>
+          <h3>Delivered by local drivers</h3>
+          <p>Order here and a local driver network — services like DoorDash Drive,
+            Uber Direct or SkipGo — brings it to your door for a flat fee of
+            roughly $7–$11, instead of the apps taking a 20–30% commission.</p>
+          <a class="btn btn-outline" href="tel:+19054305699">Ask about delivery</a>
+        </article>
+      </div>
+      <p class="order-note"><strong>Ordering direct keeps more money in the pub</strong>
+        and your prices at in-store levels — the kitchen wins, you win, and nobody
+        pays a middleman for a burger.</p>
+    </div>
+  </section>
+
   <!-- ENTERTAINMENT -->
   <section id="entertainment">
     <div class="wrap">
@@ -376,7 +440,7 @@
 
 <nav class="mobile-bar" aria-label="Quick actions">
   <a class="call" href="tel:+19054305699">Call</a>
-  <a href="#specials">Specials</a>
+  <a href="#order">Order</a>
   <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Pearson+Pub+101+Mary+St+W+Whitby+ON+L1N+2R4" target="_blank" rel="noopener">Directions</a>
 </nav>
 
