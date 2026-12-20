@@ -12,9 +12,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --green:#173d2c; --green-deep:#0f2b1f; --burgundy:#7a1f2b; --burgundy-bright:#96283a;
-    --cream:#f6efe1; --cream-2:#efe4cd; --paper:#fbf7ec; --brass:#b98a3c; --brass-soft:#d9b878;
-    --ink:#2a2118; --muted:#6d5f4c; --line:#ddd0b4;
+    --wine:#6d1a2d; --wine-deep:#4a0e1e; --wine-bright:#96283a;
+    --cream:#f7f0e2; --cream-2:#f0e3cb; --paper:#fdf8ee; --brass:#b98a3c; --brass-soft:#d9b878;
+    --ink:#2b1a1a; --muted:#71594e; --line:#e2d0b6;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -29,7 +29,7 @@
   .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
 
   /* ---------- top bar ---------- */
-  .topbar{background:var(--green-deep);color:var(--cream);position:sticky;top:0;z-index:40;
+  .topbar{background:var(--wine-deep);color:var(--cream);position:sticky;top:0;z-index:40;
     border-bottom:3px solid var(--brass)}
   .topbar .wrap{display:flex;align-items:center;gap:16px;min-height:58px}
   .wordmark{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:1.15rem;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
@@ -37,13 +37,13 @@
   .topnav{display:none;margin-left:auto;gap:4px}
   .topnav a{text-decoration:none;font-size:.92rem;font-weight:600;padding:10px 12px;border-radius:6px;color:var(--cream-2)}
   .topnav a:hover{background:rgba(246,239,225,.12);color:#fff}
-  .top-call{margin-left:auto;background:var(--burgundy);color:#fff;text-decoration:none;font-weight:700;
+  .top-call{margin-left:auto;background:var(--brass-soft);color:var(--wine-deep);text-decoration:none;font-weight:700;
     padding:10px 16px;border-radius:999px;font-size:.92rem;white-space:nowrap}
-  .top-call:hover{background:var(--burgundy-bright)}
+  .top-call:hover{background:#e6c98f}
   @media(min-width:760px){.topnav{display:flex}.top-call{margin-left:8px}}
 
   /* ---------- hero ---------- */
-  .hero{background:var(--green);color:var(--cream)}
+  .hero{background:var(--wine);color:var(--cream)}
   .hero-grid{display:grid;gap:0}
   .hero-copy{padding:38px 20px 34px;max-width:1060px;margin:0 auto;width:100%}
   .est{display:inline-flex;align-items:center;gap:10px;color:var(--brass-soft);font-weight:700;
@@ -52,22 +52,22 @@
   .hero h1{font-size:clamp(2.5rem,8vw,4.4rem);font-weight:900;margin:14px 0 6px}
   .hero h1 em{font-style:italic;font-weight:600;color:var(--brass-soft)}
   .hero .tag{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(1.15rem,3.4vw,1.5rem);color:var(--cream-2);margin:0 0 16px}
-  .hero p.lede{max-width:34rem;color:#e8dfca;margin:0 0 22px;font-size:1.02rem}
+  .hero p.lede{max-width:34rem;color:#f0dfd0;margin:0 0 22px;font-size:1.02rem}
   .status{display:inline-flex;align-items:center;gap:9px;background:rgba(0,0,0,.28);
     border:1px solid rgba(217,184,120,.45);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.92rem;margin-bottom:22px}
   .dot{width:10px;height:10px;border-radius:50%;background:#8a8a8a;flex:none}
   .dot.open{background:#5fd08a;box-shadow:0 0 0 4px rgba(95,208,138,.22)}
-  .dot.closed{background:#e0705f;box-shadow:0 0 0 4px rgba(224,112,95,.2)}
+  .dot.closed{background:#ff9d8a;box-shadow:0 0 0 4px rgba(255,157,138,.22)}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px}
   .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;
     padding:14px 24px;border-radius:999px;font-size:1rem;min-height:48px}
-  .btn-call{background:var(--burgundy);color:#fff}
-  .btn-call:hover{background:var(--burgundy-bright)}
+  .btn-call{background:var(--brass-soft);color:var(--wine-deep)}
+  .btn-call:hover{background:#e6c98f}
   .btn-ghost{border:2px solid var(--brass-soft);color:var(--cream)}
   .btn-ghost:hover{background:rgba(217,184,120,.15)}
   .hero-photo{position:relative}
   .hero-photo img{width:100%;height:100%;min-height:260px;max-height:460px;object-fit:cover;object-position:center 38%}
-  .hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(15,43,31,.88);color:var(--cream-2);
+  .hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(64,13,26,.88);color:var(--cream-2);
     font-size:.82rem;padding:7px 13px;border-radius:999px}
   @media(min-width:900px){
     .hero-grid{grid-template-columns:1.05fr .95fr;align-items:stretch}
@@ -76,17 +76,17 @@
   }
 
   /* ---------- today strip ---------- */
-  .today-strip{background:var(--burgundy);color:#fff}
+  .today-strip{background:linear-gradient(90deg,#cfa75e,var(--brass-soft));color:var(--wine-deep)}
   .today-strip .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding-top:16px;padding-bottom:16px}
-  .today-strip .label{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.15rem;color:#f3d9b8}
+  .today-strip .label{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--wine)}
   .today-strip .deal{font-weight:700;font-size:1.05rem}
-  .today-strip a{margin-left:auto;color:#fff;font-weight:700;text-underline-offset:3px;padding:6px 0}
+  .today-strip a{margin-left:auto;color:var(--wine-deep);font-weight:700;text-underline-offset:3px;padding:6px 0}
 
   /* ---------- sections ---------- */
   section{padding:52px 0}
   .sec-head{max-width:40rem;margin-bottom:28px}
-  .sec-head h2{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:900;color:var(--green-deep)}
-  .sec-head h2 em{font-style:italic;font-weight:600;color:var(--burgundy)}
+  .sec-head h2{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:900;color:var(--wine-deep)}
+  .sec-head h2 em{font-style:italic;font-weight:600;color:var(--wine-bright)}
   .sec-head p{color:var(--muted);margin:10px 0 0}
   .rule{width:64px;height:3px;background:var(--brass);border-radius:2px;margin-bottom:18px}
 
@@ -95,39 +95,39 @@
   @media(min-width:640px){.specials-grid{grid-template-columns:repeat(2,1fr)}}
   @media(min-width:980px){.specials-grid{grid-template-columns:repeat(4,1fr)}}
   .day-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
-  .day-card h3{font-size:1.25rem;color:var(--green);margin-bottom:12px}
+  .day-card h3{font-size:1.25rem;color:var(--wine);margin-bottom:12px}
   .day-card ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
   .day-card li{display:flex;justify-content:space-between;gap:12px;font-size:.96rem}
-  .day-card .price{font-weight:700;color:var(--burgundy);white-space:nowrap}
-  .day-card.is-today{background:var(--green);border-color:var(--green);color:var(--cream);
-    box-shadow:0 10px 28px rgba(15,43,31,.28)}
+  .day-card .price{font-weight:700;color:var(--wine-bright);white-space:nowrap}
+  .day-card.is-today{background:var(--wine);border-color:var(--wine);color:var(--cream);
+    box-shadow:0 10px 28px rgba(74,14,30,.30)}
   .day-card.is-today h3{color:#fff}
   .day-card.is-today .price{color:var(--brass-soft)}
-  .today-badge{position:absolute;top:-11px;right:16px;background:var(--burgundy);color:#fff;
+  .today-badge{position:absolute;top:-11px;right:16px;background:var(--brass-soft);color:var(--wine-deep);
     font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
     padding:4px 12px;border-radius:999px}
   .late-night{margin-top:16px;background:var(--cream-2);border:1px dashed var(--brass);border-radius:14px;
     padding:16px 20px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
-  .late-night strong{font-family:"Playfair Display",Georgia,serif;font-size:1.15rem;color:var(--green-deep)}
-  .late-night .price{font-weight:700;color:var(--burgundy)}
+  .late-night strong{font-family:"Playfair Display",Georgia,serif;font-size:1.15rem;color:var(--wine-deep)}
+  .late-night .price{font-weight:700;color:var(--wine-bright)}
 
   /* menu favourites */
-  .menu-band{background:var(--green-deep);color:var(--cream)}
+  .menu-band{background:var(--wine-deep);color:var(--cream)}
   .menu-band .sec-head h2{color:var(--cream)}
   .menu-band .sec-head h2 em{color:var(--brass-soft)}
-  .menu-band .sec-head p{color:#cfc3a6}
+  .menu-band .sec-head p{color:#e3cdb4}
   .menu-grid{display:grid;gap:26px}
   @media(min-width:880px){.menu-grid{grid-template-columns:1fr 1fr;align-items:start}}
   .fav-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
   .fav-list li{display:flex;align-items:baseline;gap:12px;padding:11px 2px;border-bottom:1px solid rgba(217,184,120,.22);font-size:1.02rem}
   .fav-list li::before{content:"";width:7px;height:7px;background:var(--brass);transform:rotate(45deg);flex:none;position:relative;top:-2px}
-  .diet-note{margin-top:18px;color:#cfc3a6;font-size:.95rem}
+  .diet-note{margin-top:18px;color:#e3cdb4;font-size:.95rem}
   .diet-note strong{color:var(--brass-soft)}
   .food-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .food-photos figure{margin:0}
   .food-photos img{width:100%;height:280px;object-fit:cover;border-radius:14px;border:3px solid rgba(217,184,120,.5)}
   @media(min-width:880px){.food-photos img{height:340px}}
-  .food-photos figcaption{font-size:.86rem;color:#cfc3a6;margin-top:8px;text-align:center;font-style:italic;
+  .food-photos figcaption{font-size:.86rem;color:#e3cdb4;margin-top:8px;text-align:center;font-style:italic;
     font-family:"Playfair Display",Georgia,serif}
 
   /* entertainment */
@@ -139,9 +139,9 @@
   .ent-photo figcaption{font-size:.86rem;color:var(--muted);margin-top:8px;font-style:italic;font-family:"Playfair Display",Georgia,serif}
   .ent-rows{display:grid;gap:14px}
   .ent-row{display:flex;gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;align-items:center}
-  .ent-day{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:1.5rem;color:var(--burgundy);
+  .ent-day{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:1.5rem;color:var(--wine-bright);
     min-width:64px;text-align:center;border-right:1px solid var(--line);padding-right:16px}
-  .ent-row h3{font-size:1.2rem;color:var(--green-deep)}
+  .ent-row h3{font-size:1.2rem;color:var(--wine-deep)}
   .ent-row p{margin:3px 0 0;color:var(--muted);font-size:.95rem}
 
   /* visit */
@@ -152,22 +152,22 @@
   .visit-photo img{width:100%;height:320px;object-fit:cover;border-radius:16px}
   .visit-photo figcaption{font-size:.86rem;color:var(--muted);margin-top:8px;font-style:italic;font-family:"Playfair Display",Georgia,serif}
   .hours-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px}
-  .hours-card h3{font-size:1.35rem;color:var(--green-deep);margin-bottom:6px}
+  .hours-card h3{font-size:1.35rem;color:var(--wine-deep);margin-bottom:6px}
   .addr{color:var(--muted);margin:0 0 16px}
   .hours-table{width:100%;border-collapse:collapse;font-size:.98rem}
   .hours-table td{padding:8px 0;border-bottom:1px solid var(--line)}
   .hours-table td:last-child{text-align:right;font-weight:600;white-space:nowrap}
-  .hours-table tr.is-today td{color:var(--burgundy);font-weight:700}
+  .hours-table tr.is-today td{color:var(--wine-bright);font-weight:700}
   .visit-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-  .btn-green{background:var(--green);color:#fff}
-  .btn-green:hover{background:var(--green-deep)}
-  .btn-outline{border:2px solid var(--green);color:var(--green-deep)}
-  .btn-outline:hover{background:rgba(23,61,44,.08)}
+  .btn-wine{background:var(--wine);color:#fff}
+  .btn-wine:hover{background:var(--wine-deep)}
+  .btn-outline{border:2px solid var(--wine);color:var(--wine-deep)}
+  .btn-outline:hover{background:rgba(109,26,45,.08)}
   .socials{margin-top:18px;font-size:.95rem;color:var(--muted)}
-  .socials a{font-weight:700;color:var(--burgundy);text-underline-offset:3px;padding:4px 0;display:inline-block}
+  .socials a{font-weight:700;color:var(--wine-bright);text-underline-offset:3px;padding:4px 0;display:inline-block}
 
   /* footer */
-  footer{background:var(--green-deep);color:#cfc3a6;padding:36px 0 44px;text-align:center}
+  footer{background:var(--wine-deep);color:#e3cdb4;padding:36px 0 44px;text-align:center}
   footer .fmark{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:1.4rem;color:var(--cream)}
   footer .fmark span{color:var(--brass-soft)}
   footer p{margin:8px auto 0;max-width:36rem;font-size:.92rem}
@@ -175,13 +175,13 @@
   footer .concept a{color:var(--brass-soft);font-weight:600}
 
   /* sticky mobile bar */
-  .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--green-deep);
+  .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--wine-deep);
     border-top:3px solid var(--brass);display:grid;grid-template-columns:1fr 1fr 1fr;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   .mobile-bar a{color:var(--cream);text-decoration:none;text-align:center;font-weight:700;font-size:.95rem;
     padding:15px 6px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:7px}
   .mobile-bar a + a{border-left:1px solid rgba(217,184,120,.25)}
-  .mobile-bar a.call{background:var(--burgundy);color:#fff}
+  .mobile-bar a.call{background:var(--brass-soft);color:var(--wine-deep)}
   @media(min-width:760px){.mobile-bar{display:none}}
 </style>
 </head>
@@ -341,7 +341,7 @@
         <div class="hours-card">
           <h3>Find us</h3>
           <p class="addr">101 Mary St W, Whitby, ON L1N 2R4<br />
-            <a href="tel:+19054305699" style="font-weight:700;color:var(--burgundy)">905-430-5699</a></p>
+            <a href="tel:+19054305699" style="font-weight:700;color:var(--wine-bright)">905-430-5699</a></p>
           <table class="hours-table" id="hoursTable" aria-label="Opening hours">
             <tr data-day="1"><td>Monday</td><td>11 AM – 12 AM</td></tr>
             <tr data-day="2"><td>Tuesday</td><td>11 AM – 12 AM</td></tr>
@@ -352,7 +352,7 @@
             <tr data-day="0"><td>Sunday</td><td>11 AM – 2 AM</td></tr>
           </table>
           <div class="visit-ctas">
-            <a class="btn btn-green" href="tel:+19054305699">Call the pub</a>
+            <a class="btn btn-wine" href="tel:+19054305699">Call the pub</a>
             <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=The+Pearson+Pub+101+Mary+St+W+Whitby+ON+L1N+2R4" target="_blank" rel="noopener">Get directions</a>
           </div>
           <p class="socials">Follow along:
