@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Curated best-of food recommendations across Durham Region, Ontario — tacos, poutine, pizza, wings, sushi, shawarma, onion rings and more, by category and town.">
+<link rel="icon" href="data:,">
+<title>Durham Region Food Recommendations</title>
+<style>
+  :root{
+    --bg:#f4f6f5; --surface:#ffffff; --ink:#17211d; --muted:#5b6a63;
+    --line:#dde4e0; --green:#14532d; --green-soft:#e3efe6; --paprika:#bc3f16;
+    --paprika-soft:#fbe9e2; --gold:#8a5a00; --gold-soft:#fdf0d3;
+    --chip:#eef2f0; --shadow:0 1px 3px rgba(23,33,29,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101613; --surface:#1a211d; --ink:#eef3f0; --muted:#a7b5ad;
+      --line:#2c3731; --green:#7fc79b; --green-soft:#1e3327; --paprika:#f0926e;
+      --paprika-soft:#3a241b; --gold:#e8c26a; --gold-soft:#38300f;
+      --chip:#232c27; --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-system,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  a{color:var(--green)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+
+  header.hero{padding:34px 0 10px}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:22px;align-items:center}
+  @media (min-width:860px){ .hero-grid{grid-template-columns:1.05fr .95fr} }
+  .hero h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.12;margin:0 0 12px;letter-spacing:-.01em}
+  .hero h1 .accent{color:var(--paprika)}
+  .hero p.lede{font-size:1.08rem;color:var(--muted);max-width:42rem;margin:0 0 16px}
+  .hero img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}
+  .towns{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+  .towns li{background:var(--chip);border:1px solid var(--line);border-radius:999px;
+    padding:3px 11px;font-size:.86rem;color:var(--muted)}
+  .stats{display:flex;flex-wrap:wrap;gap:18px;margin:0 0 4px}
+  .stats div b{display:block;font-size:1.35rem;line-height:1.1}
+  .stats div span{color:var(--muted);font-size:.86rem}
+  .cta{display:inline-block;background:var(--paprika);color:#fff;font-weight:700;
+    text-decoration:none;padding:12px 20px;border-radius:10px;margin-top:14px}
+  @media (prefers-color-scheme: dark){ .cta{color:#2a130a} }
+
+  .controls{background:var(--bg);padding:14px 0 12px;border-bottom:1px solid var(--line);margin-top:18px}
+  @media (min-width:760px){ .controls{position:sticky;top:0;z-index:5} }
+  .controls .row{display:flex;flex-wrap:wrap;gap:10px}
+  .controls input[type="search"],.controls select{
+    min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);
+    color:var(--ink);font:inherit;padding:0 12px}
+  .controls input[type="search"]{flex:1 1 200px}
+  .result-count{color:var(--muted);font-size:.9rem;margin:10px 0 0}
+
+  section{padding:30px 0 6px}
+  h2{font-size:1.45rem;margin:0 0 6px;letter-spacing:-.01em}
+  .section-note{color:var(--muted);margin:0 0 16px;max-width:44rem}
+  .count-chip{display:inline-block;background:var(--paprika-soft);color:var(--paprika);
+    font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    padding:2px 9px;border-radius:999px;vertical-align:middle;margin-left:8px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+  .card h3{margin:0;font-size:1.08rem;line-height:1.3}
+  .card .meta{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:.78rem;font-weight:600;background:var(--green-soft);color:var(--green);
+    padding:2px 9px;border-radius:999px}
+  .tag.town{background:var(--chip);color:var(--muted)}
+  .card p{margin:0;color:var(--muted);font-size:.94rem}
+  .card .addr{color:var(--ink);font-size:.94rem}
+  .card .foot{margin-top:auto;padding-top:8px;font-size:.9rem}
+  .card .foot a{font-weight:600;text-decoration:none;padding:6px 0;display:inline-block}
+  .card .foot a:hover{text-decoration:underline}
+  .verify{font-size:.84rem;color:var(--gold);font-weight:600}
+  [hidden]{display:none !important}
+  .empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;
+    padding:22px;text-align:center;color:var(--muted);margin-top:24px}
+
+  .method{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .method .step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .method .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+    border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:.9rem;margin-bottom:8px}
+  @media (prefers-color-scheme: dark){ .method .num{color:#0d1a12} }
+  .method h3{margin:0 0 6px;font-size:1rem}
+  .method p{margin:0;color:var(--muted);font-size:.94rem}
+
+  .recommend-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .recommend-box p{margin:0 0 10px;color:var(--muted);max-width:44rem}
+  .cat-list{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px;padding:0;list-style:none}
+  .cat-list li{background:var(--chip);border:1px solid var(--line);border-radius:999px;
+    padding:3px 11px;font-size:.86rem;color:var(--muted)}
+
+  footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.92rem}
+  footer p{margin:0 0 6px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Durham Region<br>Food <span class="accent">Recommendations</span></h1>
+      <p class="lede">The “best tacos?”, “best poutine?”, “best onion rings?” questions, answered in
+      one searchable place — curated local places to try, by category and by town, across Durham
+      Region, Ontario. Order within a category is not a ranking.</p>
+      <ul class="towns" aria-label="Towns covered">
+        <li>Whitby</li><li>Oshawa</li><li>Ajax</li><li>Pickering</li>
+        <li>Courtice</li><li>Bowmanville</li><li>Port Perry</li><li>Uxbridge</li>
+      </ul>
+      <div class="stats" aria-label="Site totals">
+        <div><b id="stat-places">–</b><span>category listings</span></div>
+        <div><b id="stat-cats">–</b><span>best-of categories</span></div>
+        <div><b>8</b><span>towns covered</span></div>
+      </div>
+      <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdzDK7tQEmDZbiBjnC-bNmXwoeXf05DxxlDU3tk08ER_Dz-HQ/viewform" target="_blank" rel="noopener">Recommend a place ↗</a>
+    </div>
+    <img src="assets/hero-food.webp" alt="Illustrated overhead spread of tacos, poutine, sushi, wings, pizza, shawarma, fish and chips, onion rings, coffee, a croissant and ice cream" width="1792" height="1024">
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="row">
+      <input type="search" id="q" placeholder="Search a place or category…" aria-label="Search places">
+      <select id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
+      <select id="town" aria-label="Filter by town">
+        <option value="">All towns</option>
+        <option>Whitby</option><option>Oshawa</option><option>Ajax</option><option>Pickering</option>
+        <option>Courtice</option><option>Bowmanville</option><option>Port Perry</option><option>Uxbridge</option>
+      </select>
+    </div>
+    <p class="result-count" id="count" aria-live="polite"></p>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="sections"></div>
+
+  <div class="empty" id="empty" hidden>
+    <p><strong>No places match that search yet.</strong></p>
+    <p>Try clearing the search, or pick another category or town — or
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdzDK7tQEmDZbiBjnC-bNmXwoeXf05DxxlDU3tk08ER_Dz-HQ/viewform" target="_blank" rel="noopener">recommend the place we're missing</a>.</p>
+  </div>
+
+  <section aria-labelledby="h-how">
+    <h2 id="h-how">How this list works</h2>
+    <p class="section-note">These are curated local recommendations — places to try — not a
+    definitive ranking and not a vote count. Here's how a place gets on the page:</p>
+    <div class="method">
+      <div class="step">
+        <span class="num">1</span>
+        <h3>Public listings only</h3>
+        <p>Every place is checked against public listings and the business's own site for town,
+        address and still-open status. Nothing is copied from private Facebook groups — no member
+        names, posts, comments, photos or recommendation counts.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h3>Category fit, verified</h3>
+        <p>A place is listed under a category only where a public menu or listing shows it actually
+        serves that food. Anything that can't be verified is marked or left out.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h3>Positive only</h3>
+        <p>This is a “where should I try?” list, not a review site. No negative reviews are carried,
+        and no ratings, prices or hours are shown — check the restaurant's own page for those.</p>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <h3>Your picks, reviewed</h3>
+        <p>Recommendations submitted through the form are reviewed and checked against public
+        listings before being added, so the list grows with places people actually chose to share.</p>
+      </div>
+    </div>
+    <p class="section-note" style="margin-top:16px">Listings were checked against public sources
+    December 19–21, 2026. Details can change — confirm with the restaurant before you go.</p>
+  </section>
+
+  <section aria-labelledby="h-rec">
+    <h2 id="h-rec">Recommend a place</h2>
+    <div class="recommend-box">
+      <p>Know a Durham Region spot that belongs here? Send it in — tell us the place, its town,
+      the category it fits and what you order there. Recommendations are reviewed and checked
+      against public listings before being added.</p>
+      <ul class="cat-list" id="rec-cats" aria-label="Recommendation categories"></ul>
+      <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdzDK7tQEmDZbiBjnC-bNmXwoeXf05DxxlDU3tk08ER_Dz-HQ/viewform" target="_blank" rel="noopener">Open the recommendation form ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Durham Region Food Recommendations</strong> — curated places to try across Whitby,
+    Oshawa, Ajax, Pickering, Courtice, Bowmanville, Port Perry and Uxbridge.</p>
+    <p>By Four Corners Web Studio, Whitby. Places checked against public listings December 19–21,
+    2026; details can change, so confirm with the restaurant before you go.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // [category, name, town, address, description, link, link label]
+  var PLACES = [
+    ["Tacos","MexiTaco","Oshawa","74 Simcoe St N, Oshawa","Mexican cantina in downtown Oshawa; public listing shows birria tacos among its offerings.","https://mexitaco.com/mexitaco-oshawa","Restaurant website"],
+    ["Tacos","Ghost Taco","Whitby","4150 Garden St, Unit 9, Whitby","Fast-casual taco spot; public listing shows birria quesa and Baja fish tacos.","https://ghosttaco.ca/","Restaurant website"],
+    ["Tacos","Dos Coronas","Whitby","4100 Garden St, Whitby","Mexican food truck in north Whitby, per public listings.","",""],
+    ["Tacos","Cactus Mexican Food","Oshawa","253 Simcoe St S, Oshawa","Family-run Mexican restaurant (also listed as Cactus Cocina Mexicana), reopened at this address in 2026.","https://www.cactuscocinamexicana.ca/","Restaurant website"],
+
+    ["Poutine","La La D's Food Truck","Oshawa","121 Court St, Oshawa","Family-run food truck serving fresh-cut fries and poutine; listed in Durham Region's own food-truck guide.","https://www.durham.ca/news/posts/the-ultimate-guide-to-food-truck-season-in-durham-region/","Durham Region food-truck guide"],
+    ["Poutine","Big Bone BBQ & Wicked Wings","Whitby","701 Rossland Rd E, Whitby","Southern BBQ spot; poutine is on the menu alongside ribs, brisket and wings.","http://www.bigbonebbq.ca/whitby/","Restaurant website"],
+
+    ["Buffet","India's Taste","Oshawa","2620 Simcoe St N, Oshawa","Indian restaurant advertising an all-day buffet at its Oshawa location.","https://indiastaste.ca/locations/indias-taste-oshawa/","Restaurant website"],
+    ["Buffet","Sultan Ahmet Turkish Cuisine","Ajax","235 Salem Rd S, Ajax","Turkish restaurant in Ajax. <span class=\"verify\">Buffet format to be confirmed.</span>","https://ajax.sultanahmet.ca/","Restaurant website"],
+
+    ["Thai","Ayothaya Thai Kitchen","Pickering","1450 Kingston Rd, Unit 16, Pickering","Thai restaurant; also has an Oshawa location on Taunton Rd E.","https://ayothaya.ca/","Restaurant website"],
+    ["Thai","Thai on Brock","Whitby","443 Brock St N, Whitby","Thai restaurant with table service on Brock Street North.","https://thaionbrock.com/","Restaurant website"],
+    ["Thai","Thai Room Grand","Pickering","1899 Brock Rd, Pickering","Thai restaurant that opened its Pickering location in 2025.","https://thairoomgrand.com/","Restaurant website"],
+
+    ["Pizza","La Pizza & Pasta","Oshawa","30 Taunton Rd E, Oshawa","Family-owned pizzeria known for European thin-crust pies, plus pastas like fettuccine alfredo.","http://www.lapizzaandpasta.ca/","Restaurant website"],
+    ["Pizza","Papas Pizzaland","Bowmanville","136 King St E, Bowmanville","Downtown Bowmanville pizza shop known for specialty pizzas, panzerotti and wings.","https://papasbowmanville.meemup.com/","Restaurant website"],
+    ["Pizza","Crusty Pizza","Port Perry","1869 Scugog St, Port Perry","Port Perry pizza place serving pepperoni pizza and garlic cheese bread.","http://www.crustypizza.ca/","Restaurant website"],
+    ["Pizza","Papa's Pizzaland","Uxbridge","28 Toronto St S, Suite 7, Uxbridge","Cozy Uxbridge pizza restaurant on Toronto Street South.","https://www.restaurantji.com/on/uxbridge/papas-pizzaland-uxbridge-/","Public listing"],
+
+    ["Wings","Wing House Express","Whitby","165 Garrard Rd, Whitby","Takeout wing spot advertising over 150 flavours, plus Mexican fries and family combos.","http://www.winghouse.ca/","Restaurant website"],
+    ["Wings","Wow! Wing House","Oshawa","767 Taunton Rd E, Oshawa","Wing house on Taunton Road East; menu runs from Wow! wings to Jaffna fries and poutine.","https://wowwinghouse.com/","Restaurant website"],
+    ["Wings","The Courtyard","Courtice","1437 King St E, Courtice","Courtice bar and grill; public listing shows honey hot wings and 1 lb wings & fries among customer favourites.","https://www.restaurantji.com/on/courtice/the-courtyard-/","Public listing"],
+
+    ["Breakfast","The White Apron","Oshawa","10 Bond St W, Oshawa","Downtown Oshawa diner for breakfast and brunch — peameal eggs Benedict, French toast and blueberry pancakes.","https://www.thewhiteapron.ca/","Restaurant website"],
+    ["Breakfast","Pür & Simple","Whitby","4071 Thickson Rd, Whitby","Breakfast and brunch spot serving benedicts, pancakes and French toast crisp.","https://pursimple.com/","Restaurant website"],
+    ["Breakfast","Sweet Maple","Port Perry","20 Water St, Port Perry","Waterfront breakfast and lunch spot — stuffed French toast, scramblers and eggs Benedict.","http://sweetmapleportperry.ca/","Restaurant website"],
+    ["Breakfast","Stacked Pancake & Breakfast House","Courtice","1414 King St E, Unit 11, Courtice","Pancake stacks, French toast stacks and family breakfast combos in Courtice.","https://mainmenus.com/courtice-on-restaurants/","Public listing"],
+
+    ["Sushi","Younee Sushi","Whitby","701 Rossland Rd E, Whitby","Modern Japanese sushi spot — salmon tartare, specialty rolls and sashimi.","http://younee.ca/","Restaurant website"],
+    ["Sushi","Rainbow Sushi","Oshawa","1180 Simcoe St N, Oshawa","All-you-can-eat sushi in Oshawa, with maki rolls, sashimi and teriyaki.","https://rainbowsushi.ca/","Restaurant website"],
+    ["Sushi","Umi Sushi","Ajax","15 Westney Rd N, Ajax","Ajax sushi restaurant serving an Ajax roll alongside dragon and dynamite rolls.","http://www.umisushiajax.ca/","Restaurant website"],
+    ["Sushi","Sakura Sushi","Pickering","1550 Kingston Rd, Unit 3, Pickering","Pickering Japanese restaurant — Sakura roll, spicy crunch crab roll and sashimi dinners.","http://www.sakurasushipickering.com/","Restaurant website"],
+
+    ["Indian","Chingari Indian Restaurant","Whitby","30 Broadleaf Ave, Whitby","Tandoor and curry kitchen — butter chicken, dal makhani, samosas and fresh naan.","https://chingari.ca/","Restaurant website"],
+    ["Indian","Simply South","Oshawa","472 Taunton Rd W, Unit 5, Oshawa","South Indian restaurant covering five states — masala dosa and Hyderabadi biryani.","https://simplysouth.ca/","Restaurant website"],
+    ["Indian","Mumbay Grill","Ajax","619 Kingston Rd W, Ajax","Classical Indian cuisine in Ajax with an all-you-can-eat buffet plus à la carte curries.","http://www.mumbaygrill.com/","Restaurant website"],
+    ["Indian","Milanu's Tandoori Grill","Pickering","705 Kingston Rd, Unit 2, Pickering","Indian and Hakka Chinese spot with tandoor specialties, curries and momos.","http://www.milanustandoorigrill.ca/","Restaurant website"],
+
+    ["Italian","Bella Notte Ristorante","Whitby","3570 Brock St N, Whitby","Family-run Italian dining — gnocchi, veal marsala and tiramisu, with catering and private parties.","https://bellanotte.ca/","Restaurant website"],
+    ["Italian","Casa Verde Ristorante","Ajax","49 Old Kingston Rd, Ajax","Family-owned Italian spot in a heritage home in Pickering Village; homemade pastas and a summer patio.","https://casaverderestaurant.ca/","Restaurant website"],
+    ["Italian","Amici","Pickering","1305 Pickering Pkwy, Pickering","Family-owned Italian trattoria — pasta, pizza and seafood, with gluten-free options.","http://amicipickering.com/","Restaurant website"],
+    ["Italian","East Side Mario's","Bowmanville","101 Clarington Blvd, Bowmanville","Italian-American family restaurant — chicken parmigiana, spaghetti and meatballs, pizzas and calzones.","https://location.com/categories/food-and-dining/ca/on/bowmanville/east-side-mario-s-337189484","Public listing"],
+
+    ["Bakery","Hank's Pastries","Port Perry","204 Queen St, Port Perry","Scratch-baking Port Perry bakery known for oversized apple fritters and cinnamon buns.","http://www.hankspastries.ca/","Bakery website"],
+    ["Bakery","Krumbs Breadery and Stuff","Bowmanville","422 Lake Rd, Bowmanville","Natural-ingredient bakery — sourdough, danishes, cinnamon rolls and Portuguese tarts.","https://www.krumbsbreadery.ca/","Bakery website"],
+    ["Bakery","Mitchel's Cake and Dessert Company","Whitby","93 Bach Ave, Whitby","Buttercream cakes, cupcakes and cookie favours for special events.","http://www.mitchels.ca/","Bakery website"],
+    ["Bakery","Little Thief Bakery Co.","Uxbridge","12 Brock St W, Uxbridge","Small-batch artisan bakery specializing in sourdough breads and doughnuts; open Thursday to Sunday.","https://www.littlethiefbakeryco.com/","Bakery website"],
+
+    ["Coffee","Jacked Up Coffee","Whitby","132 Brock St N, Whitby","Downtown Whitby café roasting its own beans — flat whites, tea lattes and baked treats.","http://www.jackedupcoffee.com/","Café website"],
+    ["Coffee","Roam Coffee","Bowmanville","62 King St W, Bowmanville","Third-wave coffee shop inside Markets Ontario in historic downtown Bowmanville.","https://www.roamcoffee.ca/find-us","Café website"],
+    ["Coffee","The Bridge Social","Uxbridge","64 Brock St W, Uxbridge","Independent café and artisan market serving organic, locally sourced coffee and baked goods.","https://www.livingindurham.com/blog/the-bridge-social-uxbridge-community-spotlight/","Public listing"],
+    ["Coffee","Bean & Basket","Ajax","62 Old Kingston Rd, Ajax","Pickering Village café and shop — iced lattes and matcha alongside locally made goods.","https://downtownsofdurham.ca/instagrammable-cafes-and-coffees-in-durhams-downtowns/","Downtowns of Durham listing"],
+
+    ["Ice Cream","Reid's Dairy","Whitby","1200 Rossland Rd E, Whitby","Family dairy and ice cream parlour — hand-scooped ice cream, soft-serve, shakes and sundaes.","https://reidsdairy.com/","Shop website"],
+    ["Ice Cream","Marble Slab Creamery","Oshawa","1445 Harmony Rd N, Unit 800, Oshawa","Ice cream shop mixing flavours and toppings to order.","http://www.marbleslab.ca/","Shop website"],
+    ["Ice Cream","Enniskillen General Store","Bowmanville","46 King St W, Bowmanville","Downtown Bowmanville stop for scooped Kawartha Dairy ice cream, milkshakes and take-home tubs.","https://enniskillengeneralstore.com/bowmanville/","Shop website"],
+    ["Ice Cream","Kawartha Dairy","Uxbridge","304 Toronto St S, Uxbridge","Kawartha Dairy ice cream shop — cones, milkshakes and flavours like campfire s'mores.","http://www.kawarthadairy.com/","Shop website"],
+
+    ["Fish & Chips","Schooner Fish & Chips","Oshawa","1337 King St E, Oshawa","Family-owned since 1970 — halibut, haddock and cod and chips, with a gluten-free menu and dedicated fryer.","http://www.schoonerfishandchips.ca/","Restaurant website"],
+    ["Fish & Chips","Captain Georges Fish & Chips","Oshawa","355 Wentworth St W, Oshawa","Oshawa fish and chips shop serving haddock & chips and poutine.","http://www.captaingeorgeoshawa.ca/","Restaurant website"],
+    ["Fish & Chips","Halibut House Fish and Chips","Whitby","5560 Baldwin St S, Whitby","Halibut, cod and haddock and chips with fresh-cut fries in Brooklin.","https://halibuthouse.ca/","Restaurant website"],
+    ["Fish & Chips","The Fisherman Fish & Chips","Courtice","2727 Courtice Rd, Courtice","Courtice fish and chips shop on Courtice Road.","https://www.restaurantji.com/on/courtice/","Public listing"],
+
+    ["Shawarma","Reetaj Middle Eastern Restaurant","Oshawa","7 Nassau St, Oshawa","Syrian shawarma house — chicken shawarma in fresh saj bread, kababs, hummus and garlic sauce.","http://reetajrestaurant.com/","Restaurant website"],
+    ["Shawarma","Tahini's","Whitby","4160 Baldwin St S, Unit K3, Whitby","Halal Mediterranean kitchen — chicken and beef shawarma wraps, rice bowls and shawarma poutine.","http://www.tahinis.com/","Restaurant website"],
+    ["Shawarma","Pita Land","Ajax","314 Harwood Ave S, Ajax","Halal Middle Eastern spot serving chicken and beef shawarma near Harwood Plaza.","https://pitaland.ca/locations/pita-land-ajax-best-shawarma-restaurant-in-ajax/","Restaurant website"],
+
+    ["BBQ","Big Bone BBQ & Wicked Wings","Whitby","701 Rossland Rd E, Whitby","Southern BBQ cooked for over 20 years — slow-smoked ribs, brisket, pulled pork and wicked wings.","http://www.bigbonebbq.ca/whitby/","Restaurant website"],
+    ["BBQ","Northern Smokes","Whitby","404 Brock St S, Whitby","Halal barbecue spot — brisket sandwiches, Korean short ribs and brisket poutine.","https://www.northernsmokes.com/","Restaurant website"],
+    ["BBQ","Big Ed's Chicken and Ribs","Oshawa","92 Wolfe St, Oshawa","Oshawa barbecue restaurant serving smoky BBQ ribs, BBQ chicken and family meals.","https://www.bigedsrestaurant.com/","Restaurant website"],
+    ["BBQ","Montana's BBQ","Oshawa","1377 Harmony Rd N, Oshawa","Canadian BBQ restaurant and sports bar — in-house smoked ribs and beef brisket.","https://www.montanas.ca/en/locations/on/oshawa/1377-harmony-rd-n","Restaurant website"],
+
+    ["Onion Rings","Mr Burger","Oshawa","314 Bloor St W, Oshawa","Oshawa diner since 1976, home of homemade burgers and house-made onion rings.","http://www.mrburgeroshawa.ca/","Restaurant website"],
+    ["Onion Rings","The Tap & Tankard","Whitby","224 Brock St S, Whitby","Downtown Whitby pub; onion rings are on the menu as a snack, a side upgrade and a party platter.","https://www.thetapandtankard.com/whitby-downtown-whitby-tap-and-tankard-food-menu","Menu"],
+    ["Onion Rings","Talk of the Town","Bowmanville","62 King St W, Bowmanville","Bowmanville comfort-food spot; public posts show onion rings in its sampler boxes alongside wings and loaded fries.","https://restaurantguru.com/Talk-of-the-Town-Clarington-Ontario","Public listing"]
+  ];
+
+  var NOTES = {
+    "Tacos":"Curated taco spots across Oshawa and Whitby.",
+    "Poutine":"Fresh-cut fries, curds and gravy — two verified names so far, more welcome.",
+    "Buffet":"All-you-can-eat options verified against public listings; one format still to be confirmed.",
+    "Thai":"Thai kitchens across Pickering and Whitby.",
+    "Pizza":"Independent and local pizza from Oshawa to Port Perry and Uxbridge.",
+    "Wings":"Wing houses and a Courtice pub favourite.",
+    "Breakfast":"Diners and brunch spots from downtown Oshawa to the Port Perry waterfront.",
+    "Sushi":"Sushi and Japanese kitchens across Whitby, Oshawa, Ajax and Pickering.",
+    "Indian":"North and South Indian kitchens across four towns.",
+    "Italian":"Family-run Italian dining, from a heritage home in Pickering Village to Bowmanville.",
+    "Bakery":"Scratch bakeries, sourdough and doughnuts across the region's main streets.",
+    "Coffee":"Independent cafés worth the detour, Whitby to Uxbridge.",
+    "Ice Cream":"Scoops, shakes and sundaes — including two Kawartha Dairy stops.",
+    "Fish & Chips":"Halibut, haddock and cod, Oshawa to Courtice.",
+    "Shawarma":"Saj-wrapped and pita-wrapped shawarma in Oshawa, Whitby and Ajax.",
+    "BBQ":"Smoked ribs, brisket and pulled pork in Whitby and Oshawa.",
+    "Onion Rings":"House-made rings, pub rings and sampler-box rings."
+  };
+
+  var cats = [];
+  PLACES.forEach(function(p){ if (cats.indexOf(p[0]) === -1) cats.push(p[0]); });
+
+  var catSelect = document.getElementById('cat');
+  cats.forEach(function(c){
+    var o = document.createElement('option'); o.textContent = c; catSelect.appendChild(o);
+  });
+  var recCats = document.getElementById('rec-cats');
+  cats.forEach(function(c){
+    var li = document.createElement('li'); li.textContent = c; recCats.appendChild(li);
+  });
+  document.getElementById('stat-places').textContent = PLACES.length;
+  document.getElementById('stat-cats').textContent = cats.length;
+
+  var sectionsEl = document.getElementById('sections');
+  var cards = [], sectionEls = [];
+  cats.forEach(function(c){
+    var sec = document.createElement('section');
+    sec.setAttribute('aria-label', 'Best ' + c);
+    var inCat = PLACES.filter(function(p){ return p[0] === c; });
+    var h = document.createElement('h2');
+    h.textContent = 'Best ' + c + ' ';
+    var chip = document.createElement('span');
+    chip.className = 'count-chip';
+    chip.textContent = inCat.length + (inCat.length === 1 ? ' place' : ' places to try');
+    h.appendChild(chip);
+    sec.appendChild(h);
+    var note = document.createElement('p');
+    note.className = 'section-note';
+    note.textContent = NOTES[c] || '';
+    sec.appendChild(note);
+    var grid = document.createElement('div');
+    grid.className = 'grid';
+    inCat.forEach(function(p){
+      var card = document.createElement('article');
+      card.className = 'card';
+      card.dataset.cat = p[0]; card.dataset.town = p[2];
+      card.dataset.search = (p[1] + ' ' + p[0] + ' ' + p[2] + ' ' + p[3]).toLowerCase();
+      var title = document.createElement('h3'); title.textContent = p[1]; card.appendChild(title);
+      var meta = document.createElement('div'); meta.className = 'meta';
+      var t1 = document.createElement('span'); t1.className = 'tag'; t1.textContent = p[0];
+      var t2 = document.createElement('span'); t2.className = 'tag town'; t2.textContent = p[2];
+      meta.appendChild(t1); meta.appendChild(t2); card.appendChild(meta);
+      var addr = document.createElement('p'); addr.className = 'addr'; addr.textContent = p[3]; card.appendChild(addr);
+      var desc = document.createElement('p'); desc.innerHTML = p[4]; card.appendChild(desc);
+      if (p[5]) {
+        var foot = document.createElement('p'); foot.className = 'foot';
+        var a = document.createElement('a');
+        a.href = p[5]; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = (p[6] || 'Website') + ' ↗';
+        foot.appendChild(a); card.appendChild(foot);
+      }
+      grid.appendChild(card);
+      cards.push(card);
+    });
+    sec.appendChild(grid);
+    sectionsEl.appendChild(sec);
+    sectionEls.push(sec);
+  });
+
+  var q = document.getElementById('q');
+  var town = document.getElementById('town');
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+
+  function apply(){
+    var term = q.value.trim().toLowerCase();
+    var t = town.value, c = catSelect.value, shown = 0;
+    cards.forEach(function(card){
+      var ok = (!c || card.dataset.cat === c)
+        && (!t || card.dataset.town === t)
+        && (!term || card.dataset.search.indexOf(term) !== -1);
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    sectionEls.forEach(function(sec){
+      sec.hidden = sec.querySelectorAll('.card:not([hidden])').length === 0;
+    });
+    empty.hidden = shown !== 0;
+    count.textContent = shown === cards.length
+      ? 'Showing all ' + shown + ' listings across ' + cats.length + ' categories.'
+      : 'Showing ' + shown + ' of ' + cards.length + ' listings.';
+  }
+  q.addEventListener('input', apply);
+  town.addEventListener('change', apply);
+  catSelect.addEventListener('change', apply);
+  apply();
+})();
+</script>
+</body>
+</html>
