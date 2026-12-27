@@ -98,6 +98,7 @@
 
   footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.92rem}
   footer p{margin:0 0 6px}
+  .tag.rec{background:var(--gold-soft);color:var(--gold);font-weight:700}
 </style>
 </head>
 <body>
@@ -108,7 +109,7 @@
       <h1>Durham Region<br>Food <span class="accent">Recommendations</span></h1>
       <p class="lede">The “best tacos?”, “best poutine?”, “best onion rings?” questions, answered in
       one searchable place — curated local places to try, by category and by town, across Durham
-      Region, Ontario. Order within a category is not a ranking.</p>
+      Region, Ontario. Places with a ★ count were recommended that many times by <a href="https://www.facebook.com/groups/1317043601965766/" target="_blank" rel="noopener">Durham Region Food Reviews</a> members in the past year, and are shown first.</p>
       <ul class="towns" aria-label="Towns covered">
         <li>Whitby</li><li>Oshawa</li><li>Ajax</li><li>Pickering</li>
         <li>Courtice</li><li>Bowmanville</li><li>Port Perry</li><li>Uxbridge</li>
@@ -116,7 +117,7 @@
       <div class="stats" aria-label="Site totals">
         <div><b id="stat-places">–</b><span>category listings</span></div>
         <div><b id="stat-cats">–</b><span>best-of categories</span></div>
-        <div><b>8</b><span>towns covered</span></div>
+        <div><b>69</b><span>places with recommendation counts</span></div>
       </div>
       <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdzDK7tQEmDZbiBjnC-bNmXwoeXf05DxxlDU3tk08ER_Dz-HQ/viewform" target="_blank" rel="noopener">Recommend a place ↗</a>
     </div>
@@ -132,7 +133,7 @@
       <select id="town" aria-label="Filter by town">
         <option value="">All towns</option>
         <option>Whitby</option><option>Oshawa</option><option>Ajax</option><option>Pickering</option>
-        <option>Courtice</option><option>Bowmanville</option><option>Port Perry</option><option>Uxbridge</option>
+        <option>Courtice</option><option>Bowmanville</option><option>Port Perry</option><option>Uxbridge</option><option>Clarington</option><option>Hampton</option>
       </select>
     </div>
     <p class="result-count" id="count" aria-live="polite"></p>
@@ -150,15 +151,18 @@
 
   <section aria-labelledby="h-how">
     <h2 id="h-how">How this list works</h2>
-    <p class="section-note">These are curated local recommendations — places to try — not a
-    definitive ranking and not a vote count. Here's how a place gets on the page:</p>
+    <p class="section-note">These are curated local recommendations — places to try. "
+    "★ counts show how often a place was positively recommended in the past year by members of "
+    "<a href="https://www.facebook.com/groups/1317043601965766/" target="_blank" rel="noopener">Durham Region Food Reviews</a>, "
+    "counted anonymously with the group's permission. Here's how a place gets on the page:</p>
     <div class="method">
       <div class="step">
         <span class="num">1</span>
-        <h3>Public listings only</h3>
+        <h3>Checked against public listings</h3>
         <p>Every place is checked against public listings and the business's own site for town,
-        address and still-open status. Nothing is copied from private Facebook groups — no member
-        names, posts, comments, photos or recommendation counts.</p>
+        address and still-open status. Recommendation counts were tallied anonymously from
+        Durham Region Food Reviews with an admin's permission — no member names, posts, comments
+        or photos are shown, and only places recommended at least 3 times carry a count.</p>
       </div>
       <div class="step">
         <span class="num">2</span>
@@ -180,7 +184,9 @@
       </div>
     </div>
     <p class="section-note" style="margin-top:16px">Listings were checked against public sources
-    December 19–21, 2026. Details can change — confirm with the restaurant before you go.</p>
+    December 19–21, 2026. Counts are a signal, not a precise vote: they cover recommendations
+    found in the past year, and someone naming the same place more than once could be counted
+    more than once. Details can change — confirm with the restaurant before you go.</p>
   </section>
 
   <section aria-labelledby="h-rec">
@@ -199,91 +205,143 @@
   <div class="wrap">
     <p><strong>Durham Region Food Recommendations</strong> — curated places to try across Whitby,
     Oshawa, Ajax, Pickering, Courtice, Bowmanville, Port Perry and Uxbridge.</p>
-    <p>By Four Corners Web Studio, Whitby. Places checked against public listings December 19–21,
-    2026; details can change, so confirm with the restaurant before you go.</p>
+    <p>By Four Corners Web Studio, Whitby. Recommendation counts thanks to
+    <a href="https://www.facebook.com/groups/1317043601965766/" target="_blank" rel="noopener">Durham Region Food Reviews</a>.
+    Places checked against public listings December 19–21, 2026; details can change, so confirm
+    with the restaurant before you go.</p>
   </div>
 </footer>
 
 <script>
 (function(){
-  // [category, name, town, address, description, link, link label]
+  // [category, name, town, address, description, link, link label, recommendation count]
   var PLACES = [
-    ["Tacos","MexiTaco","Oshawa","74 Simcoe St N, Oshawa","Mexican cantina in downtown Oshawa; public listing shows birria tacos among its offerings.","https://mexitaco.com/mexitaco-oshawa","Restaurant website"],
-    ["Tacos","Ghost Taco","Whitby","4150 Garden St, Unit 9, Whitby","Fast-casual taco spot; public listing shows birria quesa and Baja fish tacos.","https://ghosttaco.ca/","Restaurant website"],
-    ["Tacos","Dos Coronas","Whitby","4100 Garden St, Whitby","Mexican food truck in north Whitby, per public listings.","",""],
-    ["Tacos","Cactus Mexican Food","Oshawa","253 Simcoe St S, Oshawa","Family-run Mexican restaurant (also listed as Cactus Cocina Mexicana), reopened at this address in 2026.","https://www.cactuscocinamexicana.ca/","Restaurant website"],
+    ["Tacos", "MexiTaco", "Oshawa", "74 Simcoe St N, Oshawa", "Mexican cantina in downtown Oshawa; public listing shows birria tacos among its offerings.", "https://mexitaco.com/mexitaco-oshawa", "Restaurant website", 0],
+    ["Tacos", "Ghost Taco", "Whitby", "4150 Garden St, Unit 9, Whitby", "Fast-casual taco spot; public listing shows birria quesa and Baja fish tacos.", "https://ghosttaco.ca/", "Restaurant website", 0],
+    ["Tacos", "Dos Coronas", "Whitby", "4100 Garden St, Whitby", "Mexican food truck in north Whitby, per public listings.", "", "", 0],
+    ["Tacos", "Cactus Mexican Food", "Oshawa", "253 Simcoe St S, Oshawa", "Family-run Mexican restaurant (also listed as Cactus Cocina Mexicana), reopened at this address in 2026.", "https://www.cactuscocinamexicana.ca/", "Restaurant website", 5],
+    ["Tacos", "Viva Burrito", "Oshawa", "12 Centre St N, Oshawa", "Recommended repeatedly by Durham Region Food Reviews members for tacos.", "https://www.facebook.com/VivaBurritos/", "Website", 3],
 
-    ["Poutine","La La D's Food Truck","Oshawa","121 Court St, Oshawa","Family-run food truck serving fresh-cut fries and poutine; listed in Durham Region's own food-truck guide.","https://www.durham.ca/news/posts/the-ultimate-guide-to-food-truck-season-in-durham-region/","Durham Region food-truck guide"],
-    ["Poutine","Big Bone BBQ & Wicked Wings","Whitby","701 Rossland Rd E, Whitby","Southern BBQ spot; poutine is on the menu alongside ribs, brisket and wings.","http://www.bigbonebbq.ca/whitby/","Restaurant website"],
+    ["Poutine", "La La D's Food Truck", "Oshawa", "121 Court St, Oshawa", "Family-run food truck serving fresh-cut fries and poutine; listed in Durham Region's own food-truck guide.", "https://www.durham.ca/news/posts/the-ultimate-guide-to-food-truck-season-in-durham-region/", "Durham Region food-truck guide", 0],
+    ["Poutine", "Big Bone BBQ & Wicked Wings", "Whitby", "701 Rossland Rd E, Whitby", "Southern BBQ spot; poutine is on the menu alongside ribs, brisket and wings.", "http://www.bigbonebbq.ca/whitby/", "Restaurant website", 0],
 
-    ["Buffet","India's Taste","Oshawa","2620 Simcoe St N, Oshawa","Indian restaurant advertising an all-day buffet at its Oshawa location.","https://indiastaste.ca/locations/indias-taste-oshawa/","Restaurant website"],
-    ["Buffet","Sultan Ahmet Turkish Cuisine","Ajax","235 Salem Rd S, Ajax","Turkish restaurant in Ajax. <span class=\"verify\">Buffet format to be confirmed.</span>","https://ajax.sultanahmet.ca/","Restaurant website"],
+    ["Buffet", "India's Taste", "Oshawa", "2620 Simcoe St N, Oshawa", "Indian restaurant advertising an all-day buffet at its Oshawa location.", "https://indiastaste.ca/locations/indias-taste-oshawa/", "Restaurant website", 5],
+    ["Buffet", "Sultan Ahmet Turkish Cuisine", "Ajax", "235 Salem Rd S, Ajax", "Turkish restaurant in Ajax. <span class=\"verify\">Buffet format to be confirmed.</span>", "https://ajax.sultanahmet.ca/", "Restaurant website", 0],
 
-    ["Thai","Ayothaya Thai Kitchen","Pickering","1450 Kingston Rd, Unit 16, Pickering","Thai restaurant; also has an Oshawa location on Taunton Rd E.","https://ayothaya.ca/","Restaurant website"],
-    ["Thai","Thai on Brock","Whitby","443 Brock St N, Whitby","Thai restaurant with table service on Brock Street North.","https://thaionbrock.com/","Restaurant website"],
-    ["Thai","Thai Room Grand","Pickering","1899 Brock Rd, Pickering","Thai restaurant that opened its Pickering location in 2025.","https://thairoomgrand.com/","Restaurant website"],
+    ["Thai", "Ayothaya Thai Kitchen", "Pickering", "1450 Kingston Rd, Unit 16, Pickering", "Thai restaurant; also has an Oshawa location on Taunton Rd E.", "https://ayothaya.ca/", "Restaurant website", 8],
+    ["Thai", "Thai on Brock", "Whitby", "443 Brock St N, Whitby", "Thai restaurant with table service on Brock Street North.", "https://thaionbrock.com/", "Restaurant website", 0],
+    ["Thai", "Thai Room Grand", "Pickering", "1899 Brock Rd, Pickering", "Thai restaurant that opened its Pickering location in 2025.", "https://thairoomgrand.com/", "Restaurant website", 4],
 
-    ["Pizza","La Pizza & Pasta","Oshawa","30 Taunton Rd E, Oshawa","Family-owned pizzeria known for European thin-crust pies, plus pastas like fettuccine alfredo.","http://www.lapizzaandpasta.ca/","Restaurant website"],
-    ["Pizza","Papas Pizzaland","Bowmanville","136 King St E, Bowmanville","Downtown Bowmanville pizza shop known for specialty pizzas, panzerotti and wings.","https://papasbowmanville.meemup.com/","Restaurant website"],
-    ["Pizza","Crusty Pizza","Port Perry","1869 Scugog St, Port Perry","Port Perry pizza place serving pepperoni pizza and garlic cheese bread.","http://www.crustypizza.ca/","Restaurant website"],
-    ["Pizza","Papa's Pizzaland","Uxbridge","28 Toronto St S, Suite 7, Uxbridge","Cozy Uxbridge pizza restaurant on Toronto Street South.","https://www.restaurantji.com/on/uxbridge/papas-pizzaland-uxbridge-/","Public listing"],
+    ["Pizza", "La Pizza & Pasta", "Oshawa", "30 Taunton Rd E, Oshawa", "Family-owned pizzeria known for European thin-crust pies, plus pastas like fettuccine alfredo.", "http://www.lapizzaandpasta.ca/", "Restaurant website", 0],
+    ["Pizza", "Papas Pizzaland", "Bowmanville", "136 King St E, Bowmanville", "Downtown Bowmanville pizza shop known for specialty pizzas, panzerotti and wings.", "https://papasbowmanville.meemup.com/", "Restaurant website", 0],
+    ["Pizza", "Crusty Pizza", "Port Perry", "1869 Scugog St, Port Perry", "Port Perry pizza place serving pepperoni pizza and garlic cheese bread.", "http://www.crustypizza.ca/", "Restaurant website", 0],
+    ["Pizza", "Papa's Pizzaland", "Uxbridge", "28 Toronto St S, Suite 7, Uxbridge", "Cozy Uxbridge pizza restaurant on Toronto Street South.", "https://www.restaurantji.com/on/uxbridge/papas-pizzaland-uxbridge-/", "Public listing", 0],
+    ["Pizza", "Pizza Pino", "Ajax", "855 Westney Rd S, Ajax", "Recommended repeatedly by Durham Region Food Reviews members for pizza.", "http://www.pizzapino.ca/", "Website", 9],
+    ["Pizza", "Pizzamunno", "Oshawa", "35 King St E, Oshawa; also Whitby location", "Recommended repeatedly by Durham Region Food Reviews members for pizza.", "", "", 4],
+    ["Pizza", "Pizzeria Isabella", "Ajax", "34 Church St S, Ajax", "Recommended repeatedly by Durham Region Food Reviews members for pizza.", "https://www.pizzeriaisabella.ca/", "Website", 4],
+    ["Pizza", "Pizza House", "Oshawa", "1076 Cedar St, Oshawa", "Recommended repeatedly by Durham Region Food Reviews members for pizza.", "http://pizzahousepizza.ca/", "Website", 3],
+    ["Pizza", "Pizzaiolo", "Whitby", "850 Brock St N, Whitby", "Recommended repeatedly by Durham Region Food Reviews members for pizza.", "https://pizzaiolo.ca/locations/850-brock-st-n", "Website", 3],
 
-    ["Wings","Wing House Express","Whitby","165 Garrard Rd, Whitby","Takeout wing spot advertising over 150 flavours, plus Mexican fries and family combos.","http://www.winghouse.ca/","Restaurant website"],
-    ["Wings","Wow! Wing House","Oshawa","767 Taunton Rd E, Oshawa","Wing house on Taunton Road East; menu runs from Wow! wings to Jaffna fries and poutine.","https://wowwinghouse.com/","Restaurant website"],
-    ["Wings","The Courtyard","Courtice","1437 King St E, Courtice","Courtice bar and grill; public listing shows honey hot wings and 1 lb wings & fries among customer favourites.","https://www.restaurantji.com/on/courtice/the-courtyard-/","Public listing"],
+    ["Wings", "Wing House Express", "Whitby", "165 Garrard Rd, Whitby", "Takeout wing spot advertising over 150 flavours, plus Mexican fries and family combos.", "http://www.winghouse.ca/", "Restaurant website", 3],
+    ["Wings", "Wow! Wing House", "Oshawa", "767 Taunton Rd E, Oshawa", "Wing house on Taunton Road East; menu runs from Wow! wings to Jaffna fries and poutine.", "https://wowwinghouse.com/", "Restaurant website", 4],
+    ["Wings", "The Courtyard", "Courtice", "1437 King St E, Courtice", "Courtice bar and grill; public listing shows honey hot wings and 1 lb wings & fries among customer favourites.", "https://www.restaurantji.com/on/courtice/the-courtyard-/", "Public listing", 3],
+    ["Wings", "Crooked Uncle", "Oshawa", "1180 Simcoe St N, Oshawa", "Recommended repeatedly by Durham Region Food Reviews members for wings.", "http://www.thecrookeduncle.com/", "Website", 20],
+    ["Wings", "Charley Ronick's", "Whitby", "3050 Garden St, Whitby", "Recommended repeatedly by Durham Region Food Reviews members for wings.", "http://www.charleyronicks.ca/", "Website", 5],
+    ["Wings", "Portly Piper", "Oshawa", "557 King St E, Oshawa", "Recommended repeatedly by Durham Region Food Reviews members for wings.", "http://www.portlypiperpub.com/", "Website", 5],
+    ["Wings", "Country Perks", "Clarington", "Clarington", "Recommended repeatedly by Durham Region Food Reviews members for wings.", "", "", 4],
+    ["Wings", "Devils Savoury", "Oshawa", "600 Grandview St S, Oshawa", "Recommended repeatedly by Durham Region Food Reviews members for wings.", "https://www.facebook.com/devilssavoury/", "Website", 3],
+    ["Wings", "Frosty John's", "Bowmanville", "Bowmanville", "Recommended repeatedly by Durham Region Food Reviews members for wings.", "", "", 3],
+    ["Wings", "Hampton Bar and Grill", "Hampton", "Hampton", "Recommended repeatedly by Durham Region Food Reviews members for wings.", "", "", 3],
+    ["Wings", "Magwyers", "Ajax", "105 Bayly St W, Ajax", "Recommended repeatedly by Durham Region Food Reviews members for wings.", "https://www.facebook.com/1674682919462101", "Website", 3],
+    ["Wings", "One Eyed Jack's", "Oshawa", "33 Taunton Rd W, Oshawa", "Recommended repeatedly by Durham Region Food Reviews members for wings.", "https://oneeyedjackpub.com/", "Website", 3],
+    ["Wings", "Pearson Pub", "Whitby", "101 Mary St W, Whitby", "Recommended repeatedly by Durham Region Food Reviews members for wings.", "http://thepearsonpubwhitby.ca/", "Website", 3],
+    ["Wings", "Whiskey John's", "Oshawa", "843 King St W, Oshawa", "Recommended repeatedly by Durham Region Food Reviews members for wings.", "https://www.whiskyjohns.com/", "Website", 3],
 
-    ["Breakfast","The White Apron","Oshawa","10 Bond St W, Oshawa","Downtown Oshawa diner for breakfast and brunch — peameal eggs Benedict, French toast and blueberry pancakes.","https://www.thewhiteapron.ca/","Restaurant website"],
-    ["Breakfast","Pür & Simple","Whitby","4071 Thickson Rd, Whitby","Breakfast and brunch spot serving benedicts, pancakes and French toast crisp.","https://pursimple.com/","Restaurant website"],
-    ["Breakfast","Sweet Maple","Port Perry","20 Water St, Port Perry","Waterfront breakfast and lunch spot — stuffed French toast, scramblers and eggs Benedict.","http://sweetmapleportperry.ca/","Restaurant website"],
-    ["Breakfast","Stacked Pancake & Breakfast House","Courtice","1414 King St E, Unit 11, Courtice","Pancake stacks, French toast stacks and family breakfast combos in Courtice.","https://mainmenus.com/courtice-on-restaurants/","Public listing"],
+    ["Breakfast", "The White Apron", "Oshawa", "10 Bond St W, Oshawa", "Downtown Oshawa diner for breakfast and brunch — peameal eggs Benedict, French toast and blueberry pancakes.", "https://www.thewhiteapron.ca/", "Restaurant website", 0],
+    ["Breakfast", "Pür & Simple", "Whitby", "4071 Thickson Rd, Whitby", "Breakfast and brunch spot serving benedicts, pancakes and French toast crisp.", "https://pursimple.com/", "Restaurant website", 0],
+    ["Breakfast", "Sweet Maple", "Port Perry", "20 Water St, Port Perry", "Waterfront breakfast and lunch spot — stuffed French toast, scramblers and eggs Benedict.", "http://sweetmapleportperry.ca/", "Restaurant website", 0],
+    ["Breakfast", "Stacked Pancake & Breakfast House", "Courtice", "1414 King St E, Unit 11, Courtice", "Pancake stacks, French toast stacks and family breakfast combos in Courtice.", "https://mainmenus.com/courtice-on-restaurants/", "Public listing", 0],
+    ["Breakfast", "Breakfast Daddy", "Ajax", "Ajax", "Recommended repeatedly by Durham Region Food Reviews members for breakfast.", "", "", 4],
 
-    ["Sushi","Younee Sushi","Whitby","701 Rossland Rd E, Whitby","Modern Japanese sushi spot — salmon tartare, specialty rolls and sashimi.","http://younee.ca/","Restaurant website"],
-    ["Sushi","Rainbow Sushi","Oshawa","1180 Simcoe St N, Oshawa","All-you-can-eat sushi in Oshawa, with maki rolls, sashimi and teriyaki.","https://rainbowsushi.ca/","Restaurant website"],
-    ["Sushi","Umi Sushi","Ajax","15 Westney Rd N, Ajax","Ajax sushi restaurant serving an Ajax roll alongside dragon and dynamite rolls.","http://www.umisushiajax.ca/","Restaurant website"],
-    ["Sushi","Sakura Sushi","Pickering","1550 Kingston Rd, Unit 3, Pickering","Pickering Japanese restaurant — Sakura roll, spicy crunch crab roll and sashimi dinners.","http://www.sakurasushipickering.com/","Restaurant website"],
+    ["Sushi", "Younee Sushi", "Whitby", "701 Rossland Rd E, Whitby", "Modern Japanese sushi spot — salmon tartare, specialty rolls and sashimi.", "http://younee.ca/", "Restaurant website", 8],
+    ["Sushi", "Rainbow Sushi", "Oshawa", "1180 Simcoe St N, Oshawa", "All-you-can-eat sushi in Oshawa, with maki rolls, sashimi and teriyaki.", "https://rainbowsushi.ca/", "Restaurant website", 9],
+    ["Sushi", "Umi Sushi", "Ajax", "15 Westney Rd N, Ajax", "Ajax sushi restaurant serving an Ajax roll alongside dragon and dynamite rolls.", "http://www.umisushiajax.ca/", "Restaurant website", 0],
+    ["Sushi", "Sakura Sushi", "Pickering", "1550 Kingston Rd, Unit 3, Pickering", "Pickering Japanese restaurant — Sakura roll, spicy crunch crab roll and sashimi dinners.", "http://www.sakurasushipickering.com/", "Restaurant website", 4],
+    ["Sushi", "Midami", "Whitby", "110 Brock St N, Whitby", "Recommended repeatedly by Durham Region Food Reviews members for sushi.", "http://midamisushi.com/", "Website", 15],
+    ["Sushi", "Sushi Mountain", "Whitby", "1540 Dundas St E, Whitby", "Recommended repeatedly by Durham Region Food Reviews members for sushi.", "http://sushimountain.com/", "Website", 7],
+    ["Sushi", "Makimono", "Pickering", "1790 Liverpool Rd, Pickering", "Recommended repeatedly by Durham Region Food Reviews members for sushi.", "", "", 3],
+    ["Sushi", "Sushi Ninja", "Whitby", "20 Broadleaf Ave, Whitby", "Recommended repeatedly by Durham Region Food Reviews members for sushi.", "https://www.enjoy2eat.ca/ninja/", "Website", 3],
+    ["Sushi", "Sushi TNT", "Ajax", "25 Harwood Ave S, Ajax", "Recommended repeatedly by Durham Region Food Reviews members for sushi.", "", "", 3],
 
-    ["Indian","Chingari Indian Restaurant","Whitby","30 Broadleaf Ave, Whitby","Tandoor and curry kitchen — butter chicken, dal makhani, samosas and fresh naan.","https://chingari.ca/","Restaurant website"],
-    ["Indian","Simply South","Oshawa","472 Taunton Rd W, Unit 5, Oshawa","South Indian restaurant covering five states — masala dosa and Hyderabadi biryani.","https://simplysouth.ca/","Restaurant website"],
-    ["Indian","Mumbay Grill","Ajax","619 Kingston Rd W, Ajax","Classical Indian cuisine in Ajax with an all-you-can-eat buffet plus à la carte curries.","http://www.mumbaygrill.com/","Restaurant website"],
-    ["Indian","Milanu's Tandoori Grill","Pickering","705 Kingston Rd, Unit 2, Pickering","Indian and Hakka Chinese spot with tandoor specialties, curries and momos.","http://www.milanustandoorigrill.ca/","Restaurant website"],
+    ["Indian", "Chingari Indian Restaurant", "Whitby", "30 Broadleaf Ave, Whitby", "Tandoor and curry kitchen — butter chicken, dal makhani, samosas and fresh naan.", "https://chingari.ca/", "Restaurant website", 0],
+    ["Indian", "Simply South", "Oshawa", "472 Taunton Rd W, Unit 5, Oshawa", "South Indian restaurant covering five states — masala dosa and Hyderabadi biryani.", "https://simplysouth.ca/", "Restaurant website", 4],
+    ["Indian", "Mumbay Grill", "Ajax", "619 Kingston Rd W, Ajax", "Classical Indian cuisine in Ajax with an all-you-can-eat buffet plus à la carte curries.", "http://www.mumbaygrill.com/", "Restaurant website", 6],
+    ["Indian", "Milanu's Tandoori Grill", "Pickering", "705 Kingston Rd, Unit 2, Pickering", "Indian and Hakka Chinese spot with tandoor specialties, curries and momos.", "http://www.milanustandoorigrill.ca/", "Restaurant website", 7],
+    ["Indian", "Balti", "Whitby", "115 Brock St N, Whitby", "Recommended repeatedly by Durham Region Food Reviews members for indian.", "https://baltiindian.ca/", "Website", 10],
+    ["Indian", "Signature Indian Cuisine", "Whitby", "1121 Dundas St E #1A, Whitby", "Recommended repeatedly by Durham Region Food Reviews members for indian.", "https://signatureindia.ca/", "Website", 9],
+    ["Indian", "India's Taste", "Oshawa", "2620 Simcoe St N, Oshawa", "Recommended repeatedly by Durham Region Food Reviews members for indian.", "", "", 8],
+    ["Indian", "Panchvati", "Ajax", "18 Harwood Ave S, Ajax", "Recommended repeatedly by Durham Region Food Reviews members for indian.", "http://www.panchvati.ca/", "Website", 6],
+    ["Indian", "Royal Paan", "Pickering", "1899 Brock Rd, Pickering", "Recommended repeatedly by Durham Region Food Reviews members for indian.", "https://www.royalpaan.com/store-pickering-ontario.html", "Website", 4],
+    ["Indian", "Curry Club", "Oshawa", "38 Simcoe St N, Oshawa", "Recommended repeatedly by Durham Region Food Reviews members for indian.", "https://currycluboshawa.com/", "Website", 3],
 
-    ["Italian","Bella Notte Ristorante","Whitby","3570 Brock St N, Whitby","Family-run Italian dining — gnocchi, veal marsala and tiramisu, with catering and private parties.","https://bellanotte.ca/","Restaurant website"],
-    ["Italian","Casa Verde Ristorante","Ajax","49 Old Kingston Rd, Ajax","Family-owned Italian spot in a heritage home in Pickering Village; homemade pastas and a summer patio.","https://casaverderestaurant.ca/","Restaurant website"],
-    ["Italian","Amici","Pickering","1305 Pickering Pkwy, Pickering","Family-owned Italian trattoria — pasta, pizza and seafood, with gluten-free options.","http://amicipickering.com/","Restaurant website"],
-    ["Italian","East Side Mario's","Bowmanville","101 Clarington Blvd, Bowmanville","Italian-American family restaurant — chicken parmigiana, spaghetti and meatballs, pizzas and calzones.","https://location.com/categories/food-and-dining/ca/on/bowmanville/east-side-mario-s-337189484","Public listing"],
+    ["Italian", "Bella Notte Ristorante", "Whitby", "3570 Brock St N, Whitby", "Family-run Italian dining — gnocchi, veal marsala and tiramisu, with catering and private parties.", "https://bellanotte.ca/", "Restaurant website", 0],
+    ["Italian", "Casa Verde Ristorante", "Ajax", "49 Old Kingston Rd, Ajax", "Family-owned Italian spot in a heritage home in Pickering Village; homemade pastas and a summer patio.", "https://casaverderestaurant.ca/", "Restaurant website", 0],
+    ["Italian", "Amici", "Pickering", "1305 Pickering Pkwy, Pickering", "Family-owned Italian trattoria — pasta, pizza and seafood, with gluten-free options.", "http://amicipickering.com/", "Restaurant website", 4],
+    ["Italian", "East Side Mario's", "Bowmanville", "101 Clarington Blvd, Bowmanville", "Italian-American family restaurant — chicken parmigiana, spaghetti and meatballs, pizzas and calzones.", "https://location.com/categories/food-and-dining/ca/on/bowmanville/east-side-mario-s-337189484", "Public listing", 0],
+    ["Italian", "Antonio's", "Whitby", "105 Byron St S, Whitby", "Recommended repeatedly by Durham Region Food Reviews members for italian.", "http://antoniositaliandeli.wixsite.com/antoniositaliandeli", "Website", 7],
+    ["Italian", "Divino", "Ajax", "135 Harwood Ave N Unit B214, Ajax", "Recommended repeatedly by Durham Region Food Reviews members for italian.", "http://www.divinogroup.ca/", "Website", 5],
+    ["Italian", "Sabrina's", "Oshawa", "312 Stevenson Rd N, Oshawa", "Recommended repeatedly by Durham Region Food Reviews members for italian.", "https://www.sabrinascateringco.com/", "Website", 5],
+    ["Italian", "OGGI", "Whitby", "121 Green St, Whitby", "Recommended repeatedly by Durham Region Food Reviews members for italian.", "https://www.oggitrattoria.com/", "Website", 3],
 
-    ["Bakery","Hank's Pastries","Port Perry","204 Queen St, Port Perry","Scratch-baking Port Perry bakery known for oversized apple fritters and cinnamon buns.","http://www.hankspastries.ca/","Bakery website"],
-    ["Bakery","Krumbs Breadery and Stuff","Bowmanville","422 Lake Rd, Bowmanville","Natural-ingredient bakery — sourdough, danishes, cinnamon rolls and Portuguese tarts.","https://www.krumbsbreadery.ca/","Bakery website"],
-    ["Bakery","Mitchel's Cake and Dessert Company","Whitby","93 Bach Ave, Whitby","Buttercream cakes, cupcakes and cookie favours for special events.","http://www.mitchels.ca/","Bakery website"],
-    ["Bakery","Little Thief Bakery Co.","Uxbridge","12 Brock St W, Uxbridge","Small-batch artisan bakery specializing in sourdough breads and doughnuts; open Thursday to Sunday.","https://www.littlethiefbakeryco.com/","Bakery website"],
+    ["Bakery", "Hank's Pastries", "Port Perry", "204 Queen St, Port Perry", "Scratch-baking Port Perry bakery known for oversized apple fritters and cinnamon buns.", "http://www.hankspastries.ca/", "Bakery website", 5],
+    ["Bakery", "Krumbs Breadery and Stuff", "Bowmanville", "422 Lake Rd, Bowmanville", "Natural-ingredient bakery — sourdough, danishes, cinnamon rolls and Portuguese tarts.", "https://www.krumbsbreadery.ca/", "Bakery website", 0],
+    ["Bakery", "Mitchel's Cake and Dessert Company", "Whitby", "93 Bach Ave, Whitby", "Buttercream cakes, cupcakes and cookie favours for special events.", "http://www.mitchels.ca/", "Bakery website", 0],
+    ["Bakery", "Little Thief Bakery Co.", "Uxbridge", "12 Brock St W, Uxbridge", "Small-batch artisan bakery specializing in sourdough breads and doughnuts; open Thursday to Sunday.", "https://www.littlethiefbakeryco.com/", "Bakery website", 0],
+    ["Bakery", "Crave Doughnuts", "Whitby", "102 Lupin Dr, Whitby", "Recommended repeatedly by Durham Region Food Reviews members for bakery.", "https://cravedoughnuts.com/", "Website", 18],
+    ["Bakery", "Village Bake Shop", "Whitby", "601 Dundas St W, Whitby", "Recommended repeatedly by Durham Region Food Reviews members for bakery.", "https://villagebakeshop.ca/", "Website", 14],
+    ["Bakery", "Maverick's Donuts", "Oshawa", "1383 Wilson Rd N Unit 14, Oshawa", "Recommended repeatedly by Durham Region Food Reviews members for bakery.", "https://mavericksdonuts.com/store-locator/", "Website", 10],
+    ["Bakery", "Sugar Chalet", "Oshawa", "310 Stevenson Rd N, Oshawa", "Recommended repeatedly by Durham Region Food Reviews members for bakery.", "http://www.sugarchalet.ca/", "Website", 6],
+    ["Bakery", "Coffee Time", "Clarington", "2727 Courtice Road, Clarington", "Recommended repeatedly by Durham Region Food Reviews members for bakery.", "https://locations.coffeetime.com/ll/CA/Ontario/Courtice/2727-Courtice-Road", "Website", 5],
+    ["Bakery", "Baked by Kelly", "Ajax", "Ajax", "Recommended repeatedly by Durham Region Food Reviews members for bakery.", "", "", 4],
+    ["Bakery", "Hollywood Donuts", "Ajax", "15 Westney Rd N #9, Ajax", "Recommended repeatedly by Durham Region Food Reviews members for bakery.", "http://hollywooddonuts.ca/", "Website", 4],
+    ["Bakery", "Baker's Table", "Oshawa", "227 Bloor St E, Oshawa", "Recommended repeatedly by Durham Region Food Reviews members for bakery.", "", "", 3],
+    ["Bakery", "Cakes&Co.", "Ajax", "109 Old Kingston Rd, Ajax", "Recommended repeatedly by Durham Region Food Reviews members for bakery.", "http://www.cakesandco.ca/", "Website", 3],
+    ["Bakery", "Choco Moco", "Ajax", "71 Station St #2, Ajax", "Recommended repeatedly by Durham Region Food Reviews members for bakery.", "http://www.choko-mocko.com/", "Website", 3],
 
-    ["Coffee","Jacked Up Coffee","Whitby","132 Brock St N, Whitby","Downtown Whitby café roasting its own beans — flat whites, tea lattes and baked treats.","http://www.jackedupcoffee.com/","Café website"],
-    ["Coffee","Roam Coffee","Bowmanville","62 King St W, Bowmanville","Third-wave coffee shop inside Markets Ontario in historic downtown Bowmanville.","https://www.roamcoffee.ca/find-us","Café website"],
-    ["Coffee","The Bridge Social","Uxbridge","64 Brock St W, Uxbridge","Independent café and artisan market serving organic, locally sourced coffee and baked goods.","https://www.livingindurham.com/blog/the-bridge-social-uxbridge-community-spotlight/","Public listing"],
-    ["Coffee","Bean & Basket","Ajax","62 Old Kingston Rd, Ajax","Pickering Village café and shop — iced lattes and matcha alongside locally made goods.","https://downtownsofdurham.ca/instagrammable-cafes-and-coffees-in-durhams-downtowns/","Downtowns of Durham listing"],
+    ["Coffee", "Jacked Up Coffee", "Whitby", "132 Brock St N, Whitby", "Downtown Whitby café roasting its own beans — flat whites, tea lattes and baked treats.", "http://www.jackedupcoffee.com/", "Café website", 0],
+    ["Coffee", "Roam Coffee", "Bowmanville", "62 King St W, Bowmanville", "Third-wave coffee shop inside Markets Ontario in historic downtown Bowmanville.", "https://www.roamcoffee.ca/find-us", "Café website", 0],
+    ["Coffee", "The Bridge Social", "Uxbridge", "64 Brock St W, Uxbridge", "Independent café and artisan market serving organic, locally sourced coffee and baked goods.", "https://www.livingindurham.com/blog/the-bridge-social-uxbridge-community-spotlight/", "Public listing", 0],
+    ["Coffee", "Bean & Basket", "Ajax", "62 Old Kingston Rd, Ajax", "Pickering Village café and shop — iced lattes and matcha alongside locally made goods.", "https://downtownsofdurham.ca/instagrammable-cafes-and-coffees-in-durhams-downtowns/", "Downtowns of Durham listing", 0],
 
-    ["Ice Cream","Reid's Dairy","Whitby","1200 Rossland Rd E, Whitby","Family dairy and ice cream parlour — hand-scooped ice cream, soft-serve, shakes and sundaes.","https://reidsdairy.com/","Shop website"],
-    ["Ice Cream","Marble Slab Creamery","Oshawa","1445 Harmony Rd N, Unit 800, Oshawa","Ice cream shop mixing flavours and toppings to order.","http://www.marbleslab.ca/","Shop website"],
-    ["Ice Cream","Enniskillen General Store","Bowmanville","46 King St W, Bowmanville","Downtown Bowmanville stop for scooped Kawartha Dairy ice cream, milkshakes and take-home tubs.","https://enniskillengeneralstore.com/bowmanville/","Shop website"],
-    ["Ice Cream","Kawartha Dairy","Uxbridge","304 Toronto St S, Uxbridge","Kawartha Dairy ice cream shop — cones, milkshakes and flavours like campfire s'mores.","http://www.kawarthadairy.com/","Shop website"],
+    ["Ice Cream", "Reid's Dairy", "Whitby", "1200 Rossland Rd E, Whitby", "Family dairy and ice cream parlour — hand-scooped ice cream, soft-serve, shakes and sundaes.", "https://reidsdairy.com/", "Shop website", 5],
+    ["Ice Cream", "Marble Slab Creamery", "Oshawa", "1445 Harmony Rd N, Unit 800, Oshawa", "Ice cream shop mixing flavours and toppings to order.", "http://www.marbleslab.ca/", "Shop website", 0],
+    ["Ice Cream", "Enniskillen General Store", "Bowmanville", "46 King St W, Bowmanville", "Downtown Bowmanville stop for scooped Kawartha Dairy ice cream, milkshakes and take-home tubs.", "https://enniskillengeneralstore.com/bowmanville/", "Shop website", 0],
+    ["Ice Cream", "Kawartha Dairy", "Uxbridge", "304 Toronto St S, Uxbridge", "Kawartha Dairy ice cream shop — cones, milkshakes and flavours like campfire s'mores.", "http://www.kawarthadairy.com/", "Shop website", 0],
+    ["Ice Cream", "Sprinkles and Dip", "Whitby", "25 Thickson Rd N, Whitby", "Recommended repeatedly by Durham Region Food Reviews members for ice cream.", "https://sprinklesanddip.com/", "Website", 3],
 
-    ["Fish & Chips","Schooner Fish & Chips","Oshawa","1337 King St E, Oshawa","Family-owned since 1970 — halibut, haddock and cod and chips, with a gluten-free menu and dedicated fryer.","http://www.schoonerfishandchips.ca/","Restaurant website"],
-    ["Fish & Chips","Captain Georges Fish & Chips","Oshawa","355 Wentworth St W, Oshawa","Oshawa fish and chips shop serving haddock & chips and poutine.","http://www.captaingeorgeoshawa.ca/","Restaurant website"],
-    ["Fish & Chips","Halibut House Fish and Chips","Whitby","5560 Baldwin St S, Whitby","Halibut, cod and haddock and chips with fresh-cut fries in Brooklin.","https://halibuthouse.ca/","Restaurant website"],
-    ["Fish & Chips","The Fisherman Fish & Chips","Courtice","2727 Courtice Rd, Courtice","Courtice fish and chips shop on Courtice Road.","https://www.restaurantji.com/on/courtice/","Public listing"],
+    ["Fish & Chips", "Schooner Fish & Chips", "Oshawa", "1337 King St E, Oshawa", "Family-owned since 1970 — halibut, haddock and cod and chips, with a gluten-free menu and dedicated fryer.", "http://www.schoonerfishandchips.ca/", "Restaurant website", 0],
+    ["Fish & Chips", "Captain Georges Fish & Chips", "Oshawa", "355 Wentworth St W, Oshawa", "Oshawa fish and chips shop serving haddock & chips and poutine.", "http://www.captaingeorgeoshawa.ca/", "Restaurant website", 0],
+    ["Fish & Chips", "Halibut House Fish and Chips", "Whitby", "5560 Baldwin St S, Whitby", "Halibut, cod and haddock and chips with fresh-cut fries in Brooklin.", "https://halibuthouse.ca/", "Restaurant website", 0],
+    ["Fish & Chips", "The Fisherman Fish & Chips", "Courtice", "2727 Courtice Rd, Courtice", "Courtice fish and chips shop on Courtice Road.", "https://www.restaurantji.com/on/courtice/", "Public listing", 0],
+    ["Fish & Chips", "Jaspers Fish and Chips", "Pickering", "1794 Liverpool Rd, Pickering", "Recommended repeatedly by Durham Region Food Reviews members for fish & chips.", "http://jasperfishandchips.ca/", "Website", 3],
+    ["Fish & Chips", "Joys Fish and Chips", "Uxbridge", "307 Toronto St S Unit 15, Uxbridge", "Recommended repeatedly by Durham Region Food Reviews members for fish & chips.", "", "", 3],
 
-    ["Shawarma","Reetaj Middle Eastern Restaurant","Oshawa","7 Nassau St, Oshawa","Syrian shawarma house — chicken shawarma in fresh saj bread, kababs, hummus and garlic sauce.","http://reetajrestaurant.com/","Restaurant website"],
-    ["Shawarma","Tahini's","Whitby","4160 Baldwin St S, Unit K3, Whitby","Halal Mediterranean kitchen — chicken and beef shawarma wraps, rice bowls and shawarma poutine.","http://www.tahinis.com/","Restaurant website"],
-    ["Shawarma","Pita Land","Ajax","314 Harwood Ave S, Ajax","Halal Middle Eastern spot serving chicken and beef shawarma near Harwood Plaza.","https://pitaland.ca/locations/pita-land-ajax-best-shawarma-restaurant-in-ajax/","Restaurant website"],
+    ["Shawarma", "Reetaj Middle Eastern Restaurant", "Oshawa", "7 Nassau St, Oshawa", "Syrian shawarma house — chicken shawarma in fresh saj bread, kababs, hummus and garlic sauce.", "http://reetajrestaurant.com/", "Restaurant website", 5],
+    ["Shawarma", "Tahini's", "Whitby", "4160 Baldwin St S, Unit K3, Whitby", "Halal Mediterranean kitchen — chicken and beef shawarma wraps, rice bowls and shawarma poutine.", "http://www.tahinis.com/", "Restaurant website", 0],
+    ["Shawarma", "Pita Land", "Ajax", "314 Harwood Ave S, Ajax", "Halal Middle Eastern spot serving chicken and beef shawarma near Harwood Plaza.", "https://pitaland.ca/locations/pita-land-ajax-best-shawarma-restaurant-in-ajax/", "Restaurant website", 0],
+    ["Shawarma", "Aleppo Kabob", "Ajax", "605 Church St N, Ajax", "Recommended repeatedly by Durham Region Food Reviews members for shawarma.", "https://aleppokebab.com/", "Website", 4],
 
-    ["BBQ","Big Bone BBQ & Wicked Wings","Whitby","701 Rossland Rd E, Whitby","Southern BBQ cooked for over 20 years — slow-smoked ribs, brisket, pulled pork and wicked wings.","http://www.bigbonebbq.ca/whitby/","Restaurant website"],
-    ["BBQ","Northern Smokes","Whitby","404 Brock St S, Whitby","Halal barbecue spot — brisket sandwiches, Korean short ribs and brisket poutine.","https://www.northernsmokes.com/","Restaurant website"],
-    ["BBQ","Big Ed's Chicken and Ribs","Oshawa","92 Wolfe St, Oshawa","Oshawa barbecue restaurant serving smoky BBQ ribs, BBQ chicken and family meals.","https://www.bigedsrestaurant.com/","Restaurant website"],
-    ["BBQ","Montana's BBQ","Oshawa","1377 Harmony Rd N, Oshawa","Canadian BBQ restaurant and sports bar — in-house smoked ribs and beef brisket.","https://www.montanas.ca/en/locations/on/oshawa/1377-harmony-rd-n","Restaurant website"],
+    ["BBQ", "Big Bone BBQ & Wicked Wings", "Whitby", "701 Rossland Rd E, Whitby", "Southern BBQ cooked for over 20 years — slow-smoked ribs, brisket, pulled pork and wicked wings.", "http://www.bigbonebbq.ca/whitby/", "Restaurant website", 5],
+    ["BBQ", "Northern Smokes", "Whitby", "404 Brock St S, Whitby", "Halal barbecue spot — brisket sandwiches, Korean short ribs and brisket poutine.", "https://www.northernsmokes.com/", "Restaurant website", 8],
+    ["BBQ", "Big Ed's Chicken and Ribs", "Oshawa", "92 Wolfe St, Oshawa", "Oshawa barbecue restaurant serving smoky BBQ ribs, BBQ chicken and family meals.", "https://www.bigedsrestaurant.com/", "Restaurant website", 0],
+    ["BBQ", "Montana's BBQ", "Oshawa", "1377 Harmony Rd N, Oshawa", "Canadian BBQ restaurant and sports bar — in-house smoked ribs and beef brisket.", "https://www.montanas.ca/en/locations/on/oshawa/1377-harmony-rd-n", "Restaurant website", 0],
+    ["BBQ", "Brisket Daddy BBQ", "Ajax", "3 Harwood Ave S Unit 7, Ajax", "Recommended repeatedly by Durham Region Food Reviews members for bbq.", "https://brisketdaddy.ca/", "Website", 17],
+    ["BBQ", "Dickey's BBQ Pit", "Pickering", "1899 Brock Rd, Pickering", "Recommended repeatedly by Durham Region Food Reviews members for bbq.", "https://www.dickeys.com/ca/en-ca/locations/Ontario/Pickering", "Website", 5],
+    ["BBQ", "Stuttering John's Smokehouse", "Bowmanville", "160 Baseline Rd E, Bowmanville", "Recommended repeatedly by Durham Region Food Reviews members for bbq.", "", "", 3],
 
-    ["Onion Rings","Mr Burger","Oshawa","314 Bloor St W, Oshawa","Oshawa diner since 1976, home of homemade burgers and house-made onion rings.","http://www.mrburgeroshawa.ca/","Restaurant website"],
-    ["Onion Rings","The Tap & Tankard","Whitby","224 Brock St S, Whitby","Downtown Whitby pub; onion rings are on the menu as a snack, a side upgrade and a party platter.","https://www.thetapandtankard.com/whitby-downtown-whitby-tap-and-tankard-food-menu","Menu"],
-    ["Onion Rings","Talk of the Town","Bowmanville","62 King St W, Bowmanville","Bowmanville comfort-food spot; public posts show onion rings in its sampler boxes alongside wings and loaded fries.","https://restaurantguru.com/Talk-of-the-Town-Clarington-Ontario","Public listing"]
+    ["Onion Rings", "Mr Burger", "Oshawa", "314 Bloor St W, Oshawa", "Oshawa diner since 1976, home of homemade burgers and house-made onion rings.", "http://www.mrburgeroshawa.ca/", "Restaurant website", 0],
+    ["Onion Rings", "The Tap & Tankard", "Whitby", "224 Brock St S, Whitby", "Downtown Whitby pub; onion rings are on the menu as a snack, a side upgrade and a party platter.", "https://www.thetapandtankard.com/whitby-downtown-whitby-tap-and-tankard-food-menu", "Menu", 0],
+    ["Onion Rings", "Talk of the Town", "Bowmanville", "62 King St W, Bowmanville", "Bowmanville comfort-food spot; public posts show onion rings in its sampler boxes alongside wings and loaded fries.", "https://restaurantguru.com/Talk-of-the-Town-Clarington-Ontario", "Public listing", 0]
   ];
 
   var NOTES = {
@@ -325,7 +383,8 @@
   cats.forEach(function(c){
     var sec = document.createElement('section');
     sec.setAttribute('aria-label', 'Best ' + c);
-    var inCat = PLACES.filter(function(p){ return p[0] === c; });
+    var inCat = PLACES.filter(function(p){ return p[0] === c; })
+      .sort(function(a,b){ return (b[7]||0) - (a[7]||0); });
     var h = document.createElement('h2');
     h.textContent = 'Best ' + c + ' ';
     var chip = document.createElement('span');
@@ -348,7 +407,10 @@
       var meta = document.createElement('div'); meta.className = 'meta';
       var t1 = document.createElement('span'); t1.className = 'tag'; t1.textContent = p[0];
       var t2 = document.createElement('span'); t2.className = 'tag town'; t2.textContent = p[2];
-      meta.appendChild(t1); meta.appendChild(t2); card.appendChild(meta);
+      meta.appendChild(t1); meta.appendChild(t2);
+      if (p[7]) { var t3 = document.createElement('span'); t3.className = 'tag rec';
+        t3.textContent = '★ ' + p[7] + ' recommendations'; meta.appendChild(t3); }
+      card.appendChild(meta);
       var addr = document.createElement('p'); addr.className = 'addr'; addr.textContent = p[3]; card.appendChild(addr);
       var desc = document.createElement('p'); desc.innerHTML = p[4]; card.appendChild(desc);
       if (p[5]) {
