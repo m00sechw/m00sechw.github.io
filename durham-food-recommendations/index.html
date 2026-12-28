@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Curated best-of food recommendations across Durham Region, Ontario — tacos, poutine, pizza, wings, sushi, shawarma, onion rings and more, by category and town.">
+<meta name="description" content="Curated most-recommended food spots across Durham Region, Ontario — tacos, poutine, pizza, wings, sushi, shawarma, onion rings and more, by category and town.">
 <link rel="icon" href="data:,">
 <title>Durham Region Food Recommendations</title>
 <style>
@@ -116,7 +116,7 @@
       </ul>
       <div class="stats" aria-label="Site totals">
         <div><b id="stat-places">–</b><span>category listings</span></div>
-        <div><b id="stat-cats">–</b><span>best-of categories</span></div>
+        <div><b id="stat-cats">–</b><span>categories</span></div>
         <div><b>69</b><span>places with recommendation counts</span></div>
       </div>
       <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdzDK7tQEmDZbiBjnC-bNmXwoeXf05DxxlDU3tk08ER_Dz-HQ/viewform" target="_blank" rel="noopener">Recommend a place ↗</a>
@@ -382,11 +382,13 @@
   var cards = [], sectionEls = [];
   cats.forEach(function(c){
     var sec = document.createElement('section');
-    sec.setAttribute('aria-label', 'Best ' + c);
     var inCat = PLACES.filter(function(p){ return p[0] === c; })
       .sort(function(a,b){ return (b[7]||0) - (a[7]||0); });
+    var hasCount = inCat.some(function(p){ return p[7]; });
+    var label = hasCount ? 'Most Recommended ' + c : c;
+    sec.setAttribute('aria-label', label);
     var h = document.createElement('h2');
-    h.textContent = 'Best ' + c + ' ';
+    h.textContent = label + ' ';
     var chip = document.createElement('span');
     chip.className = 'count-chip';
     chip.textContent = inCat.length + (inCat.length === 1 ? ' place' : ' places to try');
