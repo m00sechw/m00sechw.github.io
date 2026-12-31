@@ -92,12 +92,22 @@ footer{background:#000;color:#bbb;padding:34px 0;font-size:.92rem}footer b{color
 <section class="book" id="book"><div class="wrap"><div>
 <h2>Book your totes</h2><p style="opacity:.9">Tell us your dates and addresses — we'll confirm availability and send a secure Square payment link for your package plus the refundable deposit. Prefer to talk? Call or text <a href="tel:+16479705409" style="color:#ffd21f;font-weight:800">647-970-5409</a> or email <a href="mailto:budgetalleytotes@gmail.com" style="color:#ffd21f;font-weight:800">budgetalleytotes@gmail.com</a>.</p>
 </div>
+<div style="background:#1d1d1d;border:2px solid #333;border-radius:16px;padding:20px;margin-bottom:18px">
+<strong style="font-size:1.05rem">Check availability</strong>
+<p style="opacity:.85;font-size:.92rem;margin:6px 0 12px">Live calendar of booked delivery days — pick a free date, then send your request. (Concept: powered by a shared calendar Budget Alley updates as bookings confirm.)</p>
+<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:.85rem">
+<span style="opacity:.6">S</span><span style="opacity:.6">M</span><span style="opacity:.6">T</span><span style="opacity:.6">W</span><span style="opacity:.6">T</span><span style="opacity:.6">F</span><span style="opacity:.6">S</span>
+<span></span><span></span><span></span><span></span><span></span><span style="background:#ffd21f;color:#111;border-radius:8px;padding:6px 0;font-weight:800">1</span><span style="background:#333;border-radius:8px;padding:6px 0;opacity:.55;text-decoration:line-through">2</span>
+<span style="background:#333;border-radius:8px;padding:6px 0;opacity:.55;text-decoration:line-through">3</span><span style="background:#2b2b2b;border-radius:8px;padding:6px 0">4</span><span style="background:#2b2b2b;border-radius:8px;padding:6px 0">5</span><span style="background:#2b2b2b;border-radius:8px;padding:6px 0">6</span><span style="background:#2b2b2b;border-radius:8px;padding:6px 0">7</span><span style="background:#2b2b2b;border-radius:8px;padding:6px 0">8</span><span style="background:#2b2b2b;border-radius:8px;padding:6px 0">9</span>
+</div><p style="font-size:.82rem;opacity:.75;margin-top:10px">January 2027 · <span style="color:#ffd21f">■</span> today &nbsp; <span style="opacity:.55">■</span> fully booked</p></div>
 <form action="mailto:budgetalleytotes@gmail.com" method="post" enctype="text/plain">
 <label>Package<select name="package"><option>Essential — 20 totes, $90</option><option selected>Plus — 40 totes, $140</option><option>Premium — 60 totes, $180</option></select></label>
 <label>Delivery date<input type="date" name="delivery-date" required></label>
 <label>Delivery address<input name="delivery-address" placeholder="Street, town" required></label>
 <label>Pickup address (if different)<input name="pickup-address" placeholder="Street, town"></label>
-<label>Your name &amp; phone<input name="contact" required></label>
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="905-555-0123" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
 <button type="submit">Request my booking</button>
 </form></div></section>
 <footer><div class="wrap"><b>Budget Alley</b> · Moving tote rentals · Oshawa, Ontario<br>
